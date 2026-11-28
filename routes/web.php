@@ -58,6 +58,15 @@ Route::middleware('auth')->group(function () {
             Route::view('/pengajuan-self-declare', 'simulasi.sihalal.self-declare')->name('self-declare');
             Route::view('/status-permohonan', 'simulasi.sihalal.status')->name('status');
         });
+
+        Route::prefix('simulasi/nib')->name('simulasi.nib.')->group(function () {
+            Route::view('/daftar', 'simulasi.nib.daftar')->name('daftar');
+            Route::view('/aktivasi', 'simulasi.nib.aktivasi')->name('aktivasi');
+            Route::view('/login', 'simulasi.nib.login')->name('login');
+            Route::view('/dashboard', 'simulasi.nib.dashboard')->name('dashboard');
+            Route::view('/formulir', 'simulasi.nib.formulir')->name('formulir');
+            Route::view('/terbit', 'simulasi.nib.terbit')->name('terbit');
+        });
     });
 
     Route::middleware('role:admin')->group(function () {

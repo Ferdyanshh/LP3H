@@ -263,13 +263,19 @@
             </div>
         </div>
 
-            <div class="flex justify-center mt-12 mb-10">
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mt-12 mb-10">
+                <a href="{{ route('simulasi.nib.daftar') }}"
+                   class="btn-purple inline-flex items-center gap-3 px-8 py-4 rounded-full font-bold text-lg shadow-lg hover:shadow-xl transition transform hover:-translate-y-1">
+                    <span>Coba Simulasi Pembuatan NIB</span>
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                    </svg>
+                </a>
                 <a href="https://oss.go.id/id"
-                target="_blank"
-                class="btn-purple inline-flex items-center gap-3 px-10 py-3 rounded-full font-bold text-lg">
-
-                    <span>Kunjungi Website OSS</span>
-
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="inline-flex items-center gap-3 px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-full font-bold text-lg shadow-md hover:shadow-lg transition transform hover:-translate-y-1">
+                    <span>Kunjungi Website OSS Resmi</span>
                     <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
                         <polyline points="15 3 21 3 21 9"></polyline>
