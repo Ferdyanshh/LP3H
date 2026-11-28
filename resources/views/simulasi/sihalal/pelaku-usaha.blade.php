@@ -1,209 +1,198 @@
 @extends('layouts.simulasi')
 
-@section('title', 'Profil Pelaku Usaha')
+@section('title', 'Detail Pelaku Usaha')
 
 @push('styles')
     @include('simulasi.partials.workspace-style')
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <style>
-    .profile-summary { margin-bottom: 20px; padding: 20px; display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center; }
-    .profile-summary h2 { margin: 0 0 5px; font-size: 18px; }
-    .profile-summary p { margin: 0; color: var(--abu); font-size: 13px; }
-    .profile-progress { width: min(320px, 100%); }
-    .profile-progress-head { margin-bottom: 7px; display: flex; justify-content: space-between; color: #554a5e; font-size: 12px; font-weight: 700; }
-    .profile-progress-track { height: 9px; overflow: hidden; border-radius: 999px; background: #ebe7ee; }
-    .profile-progress-bar { width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--u700), #a855c3); transition: width .2s ease; }
-    .profile-form { display: grid; gap: 18px; }
-    .profile-card-head { justify-content: flex-start; }
-    .profile-section-icon { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 10px; background: var(--u100); color: var(--u700); }
-    .profile-section-icon .ik { width: 19px; height: 19px; }
-    .profile-card-head div:last-child p { margin: 3px 0 0; color: var(--abu); font-size: 12px; }
-    .profile-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-    .profile-field.full { grid-column: 1 / -1; }
-    .profile-field label { display: block; margin-bottom: 7px; color: #44384d; font-size: 12px; font-weight: 700; }
-    .profile-field .input { min-height: 44px; }
-    .profile-field textarea.input { min-height: 88px; resize: vertical; }
-    .profile-field small { display: block; margin-top: 5px; color: var(--abu); font-size: 11px; }
-    .profile-field .input[readonly] { background: #f5f3f7; color: #6b6472; cursor: not-allowed; }
-    .profile-actions { position: sticky; bottom: 12px; z-index: 10; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; gap: 14px; border: 1px solid var(--garis); border-radius: 13px; background: rgba(255,255,255,.96); box-shadow: 0 8px 26px rgba(61,22,81,.13); backdrop-filter: blur(8px); }
-    .profile-actions p { margin: 0; color: var(--abu); font-size: 12px; }
-    @media (max-width: 760px) {
-        .profile-summary, .profile-grid { grid-template-columns: 1fr; }
-        .profile-field.full { grid-column: auto; }
-        .profile-actions { align-items: stretch; flex-direction: column; }
-    }
+    .business-page { max-width: 1390px; }
+    .business-heading { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 22px; }
+    .business-heading h1 { margin: 0; padding-left: 12px; border-left: 4px solid var(--u700); color: #25263d; font-size: 23px; }
+    .business-actions { display: flex; gap: 9px; flex-wrap: wrap; }
+    .outline-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 17px; border: 1px solid var(--u700); border-radius: 8px; background: #fff; color: var(--u700); font-size: 13px; font-weight: 700; cursor: pointer; }
+    .outline-button:hover { background: var(--u50); }
+    .outline-button.primary { background: var(--u700); color: #fff; }
+    .outline-button.danger { border-color: #b91c1c; color: #b91c1c; }
+    .business-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(300px, .7fr); gap: 22px; align-items: start; }
+    .business-main, .business-side { display: grid; gap: 22px; }
+    .detail-card { overflow: hidden; border: 1px solid #e9e8ee; border-radius: 13px; background: #fff; box-shadow: 0 4px 16px rgba(61,22,81,.07); }
+    .detail-card-head { min-height: 57px; padding: 17px 19px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid #ededf1; }
+    .detail-card-head h2 { margin: 0; color: #292b43; font-size: 18px; }
+    .detail-card-head h2 small { margin-left: 6px; padding: 3px 8px; border: 1px solid #d2a9d7; border-radius: 99px; color: var(--u700); font-size: 11px; vertical-align: middle; }
+    .detail-card-body { padding: 18px 20px; }
+    .profile-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 36px; }
+    .profile-detail.full { grid-column: 1 / -1; }
+    .detail-label { display: block; margin-bottom: 4px; color: #66708a; font-size: 12px; }
+    .detail-value { display: block; color: #1e3b68; font-size: 15px; line-height: 1.45; }
+    .detail-divider { grid-column: 1 / -1; height: 1px; background: #ececf0; }
+    .edit-field { display: none; width: 100%; min-height: 39px; padding: 8px 10px; border: 1px solid #c8bfd0; border-radius: 7px; color: #283c61; font: inherit; font-size: 13px; }
+    textarea.edit-field { min-height: 72px; resize: vertical; }
+    .edit-field:focus { outline: 2px solid rgba(122,47,148,.18); border-color: var(--u700); }
+    .edit-mode .view-value { display: none; }
+    .edit-mode .edit-field { display: block; }
+    .edit-mode .edit-row { display: table-row; }
+    .edit-row { display: none; }
+    .edit-footer { display: none; margin-top: 20px; padding-top: 16px; justify-content: flex-end; gap: 9px; border-top: 1px solid #ececf0; }
+    .edit-mode .edit-footer { display: flex; }
+    .side-list { max-height: 410px; overflow-y: auto; border: 1px solid #eeeef2; border-radius: 11px; }
+    .side-item { padding: 15px 16px; border-bottom: 1px solid #eeeef2; }
+    .side-item:last-child { border-bottom: 0; }
+    .side-item strong { display: block; margin-bottom: 5px; color: #66708a; font-size: 14px; }
+    .side-item span { display: block; color: #70788c; font-size: 12px; line-height: 1.5; }
+    .side-item b { display: block; margin-top: 4px; color: #6c7080; font-size: 13px; font-weight: 500; }
+    .side-footer { padding-top: 14px; }
+    .wide-button { width: 100%; }
+    .map-box { height: 285px; position: relative; overflow: hidden; border-radius: 11px; background: #dce9ec; }
+    .leaflet-container { z-index: 1; font: inherit; }
+    .coordinates { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 16px; }
+    .data-table-wrap { overflow-x: auto; border: 1px solid #ededf1; border-radius: 11px; }
+    .data-table { width: 100%; min-width: 650px; border-collapse: collapse; color: #70788c; font-size: 13px; }
+    .data-table th { padding: 13px 17px; background: #f5f5f7; color: #4b5163; text-align: left; font-size: 11px; font-weight: 700; text-transform: uppercase; white-space: nowrap; }
+    .data-table td { padding: 14px 17px; border-top: 1px solid #ededf1; vertical-align: top; }
+    .data-table td:first-child { width: 50px; }
+    .data-table .strong { color: #5e236d; font-weight: 700; }
+    .upload-button { padding: 8px 12px; border: 1px solid var(--u700); border-radius: 7px; background: #fff; color: var(--u700); font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .upload-button:hover { background: var(--u50); }
+    .toast { display: none; margin-bottom: 18px; padding: 12px 15px; border: 1px solid #bbf7d0; border-radius: 9px; background: #f0fdf4; color: #166534; font-size: 13px; }
+    .toast.show { display: block; }
+    .oss-modal[hidden] { display: none; }
+    .oss-modal { position: fixed; inset: 0; z-index: 120; display: grid; place-items: center; padding: 20px; background: rgba(31, 30, 46, .55); }
+    .oss-dialog { width: min(885px, 100%); max-height: calc(100vh - 40px); overflow-y: auto; border-radius: 13px; background: #fff; box-shadow: 0 20px 60px rgba(33, 22, 50, .3); }
+    .oss-dialog-head { padding: 18px 20px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #ededf1; }
+    .oss-dialog-head h2 { margin: 0; color: #292b43; font-size: 20px; }
+    .oss-close { border: 0; background: transparent; color: #505468; font-size: 24px; cursor: pointer; }
+    .oss-dialog-body { padding: 18px 20px; }
+    .oss-summary { display: grid; grid-template-columns: 1fr 1fr; gap: 17px 36px; }
+    .oss-summary .full { grid-column: 1 / -1; }
+    .oss-summary-label { display: block; margin-bottom: 4px; color: #66708a; font-size: 12px; }
+    .oss-summary-value { display: block; color: #626a7e; font-size: 14px; line-height: 1.45; }
+    .oss-divider { height: 1px; margin: 18px 0; background: #ececf0; }
+    .oss-kbli-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .oss-kbli-head h3 { margin: 0; color: #34374d; font-size: 15px; }
+    .oss-dialog-foot { padding: 14px 20px; display: flex; justify-content: flex-end; gap: 9px; border-top: 1px solid #ededf1; }
+    @media (max-width: 650px) { .oss-summary { grid-template-columns: 1fr; }.oss-summary .full { grid-column: auto; } }
+    @media (max-width: 1000px) { .business-grid { grid-template-columns: 1fr; } .business-side { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 700px) { .business-heading { align-items: flex-start; flex-direction: column; } .profile-details, .coordinates, .business-side { grid-template-columns: 1fr; } .profile-detail.full { grid-column: auto; } }
 </style>
 @endpush
 
 @section('body')
 <div class="workspace-layout">
     @include('simulasi.partials.workspace-sidebar')
-
     <main class="workspace-main">
         @include('simulasi.partials.workspace-topbar')
-
-        <div class="workspace-page">
-            <div class="workspace-heading">
-                <div>
-                    <span class="workspace-eyebrow">Data Akun</span>
-                    <h1>Pelaku Usaha</h1>
-                    <p>Lengkapi identitas usaha yang akan digunakan pada pengajuan Self Declare.</p>
+        <div class="workspace-page business-page" id="businessPage">
+            <div class="business-heading">
+                <h1>Detail Pelaku Usaha</h1>
+                <div class="business-actions">
+                    <a href="{{ route('simulasi.sihalal.pelaku-usaha-edit') }}" class="outline-button" id="editButton">✎ <span>Ubah</span></a>
+                    <button type="button" class="outline-button" id="ossButton">⟳ <span>Update Data OSS</span></button>
                 </div>
-                <a href="{{ route('simulasi.sihalal.self-declare') }}" class="btn btn-garis">@include('simulasi.partials.ikon', ['nama' => 'id']) Pengajuan Self Declare</a>
             </div>
-
-            <div class="workspace-alert">
-                Gunakan data latihan. Profil hanya disimpan sementara di browser dan tidak dikirim ke server atau BPJPH.
-            </div>
-            <div class="workspace-alert danger" id="profileRoleNotice" hidden>
-                Halaman ini khusus tipe pengguna Pelaku Usaha. Akun Fasilitator tidak mengisi profil usaha.
-            </div>
-            <div class="workspace-alert danger" id="profileNibNotice" hidden>
-                Data NIB belum tersedia. <a href="{{ route('simulasi.sihalal.onboarding.nib') }}">Pilih NIB latihan terlebih dahulu</a> agar legalitas usaha dapat ditampilkan.
-            </div>
-            <div class="workspace-alert success" id="profileSavedNotice" hidden>
-                Profil Pelaku Usaha berhasil disimpan dan siap digunakan pada pengajuan Self Declare.
-            </div>
-
-            <section class="workspace-card profile-summary">
-                <div>
-                    <h2 id="profileBusinessName">Profil usaha belum lengkap</h2>
-                    <p id="profileBusinessMeta">Lengkapi seluruh bagian profil di bawah ini.</p>
+            <div class="toast" id="savedNotice">Perubahan profil berhasil disimpan di browser.</div>
+            <div class="business-grid">
+                <div class="business-main">
+                    <section class="detail-card"><div class="detail-card-head"><h2>Profil</h2><span>⌃</span></div><div class="detail-card-body"><div class="profile-details">
+                        <div class="profile-detail full"><span class="detail-label">Nama Pelaku Usaha</span><span class="detail-value view-value" data-view="nama_perusahaan">-</span><input class="edit-field" data-field="nama_perusahaan" type="text" maxlength="120"></div>
+                        <div class="profile-detail full"><span class="detail-label">Alamat</span><span class="detail-value view-value" data-view="alamat">-</span><textarea class="edit-field" data-field="alamat" maxlength="300"></textarea></div>
+                        <div class="profile-detail"><span class="detail-label">Kota/Kab</span><span class="detail-value view-value" data-view="pabrik_kota">-</span><input class="edit-field" data-field="pabrik_kota" type="text" maxlength="80"></div>
+                        <div class="profile-detail"><span class="detail-label">Provinsi</span><span class="detail-value view-value" data-view="pabrik_provinsi">-</span><input class="edit-field" data-field="pabrik_provinsi" type="text" maxlength="80"></div>
+                        <div class="profile-detail"><span class="detail-label">Kodepos</span><span class="detail-value view-value" data-view="kodepos">-</span><input class="edit-field" data-field="kodepos" type="text" inputmode="numeric" maxlength="6"></div>
+                        <div class="profile-detail"><span class="detail-label">Negara</span><span class="detail-value view-value" data-view="negara">Indonesia</span><input class="edit-field" data-field="negara" type="text" maxlength="60"></div>
+                        <div class="profile-detail"><span class="detail-label">Telepon</span><span class="detail-value view-value" data-view="penanggung_jawab_telepon">-</span><input class="edit-field" data-field="penanggung_jawab_telepon" type="tel" inputmode="numeric" maxlength="15"></div>
+                        <div class="profile-detail"><span class="detail-label">Email</span><span class="detail-value view-value" data-view="penanggung_jawab_email">-</span><input class="edit-field" data-field="penanggung_jawab_email" type="email" maxlength="120"></div>
+                        <div class="detail-divider"></div>
+                        <div class="profile-detail"><span class="detail-label">Jenis Badan Usaha</span><span class="detail-value view-value" data-view="jenis_badan_usaha">Lainnya</span><input class="edit-field" data-field="jenis_badan_usaha" type="text" maxlength="80"></div>
+                        <div class="profile-detail"><span class="detail-label">Tingkat Usaha</span><span class="detail-value view-value" data-view="kategori">-</span><input class="edit-field" data-field="kategori" type="text" maxlength="40"></div>
+                        <div class="profile-detail"><span class="detail-label">Skala Usaha</span><span class="detail-value view-value" data-view="skala">-</span><input class="edit-field" data-field="skala" type="text" maxlength="80"></div>
+                        <div class="profile-detail"><span class="detail-label">Modal Dasar</span><span class="detail-value view-value" data-view="modal_dasar">Rp 0</span><input class="edit-field" data-field="modal_dasar" type="number" min="0" step="1"></div>
+                        <div class="profile-detail"><span class="detail-label">Asal Usaha</span><span class="detail-value view-value" data-view="asal_usaha">Dalam Negeri</span><input class="edit-field" data-field="asal_usaha" type="text" maxlength="60"></div>
+                    </div></div></section>
+                    <section class="detail-card"><div class="detail-card-head"><h2>Koordinat Lokasi Usaha</h2><span>⌃</span></div><div class="detail-card-body"><div class="map-box" id="businessMap"></div><div class="coordinates"><div><span class="detail-label">Latitude</span><span class="detail-value view-value" data-view="latitude">-</span><input class="edit-field" data-field="latitude" type="text" inputmode="decimal"></div><div><span class="detail-label">Longitude</span><span class="detail-value view-value" data-view="longitude">-</span><input class="edit-field" data-field="longitude" type="text" inputmode="decimal"></div></div></div></section>
+                    <section class="detail-card"><div class="detail-card-head"><h2>Penanggung Jawab</h2><span>⌃</span></div><div class="detail-card-body"><div class="profile-details"><div class="profile-detail full"><span class="detail-label">Nama</span><span class="detail-value view-value" data-view="penanggung_jawab_nama">-</span><input class="edit-field" data-field="penanggung_jawab_nama" type="text"></div><div class="profile-detail"><span class="detail-label">Nomor Kontak</span><span class="detail-value view-value" data-view="penanggung_jawab_telepon">-</span><input class="edit-field" data-field="penanggung_jawab_telepon" type="tel"></div><div class="profile-detail"><span class="detail-label">Email</span><span class="detail-value view-value" data-view="penanggung_jawab_email">-</span><input class="edit-field" data-field="penanggung_jawab_email" type="email"></div></div></div></section>
+                    <section class="detail-card"><div class="detail-card-head"><h2>Aspek Legal</h2><span>⌃</span></div><div class="detail-card-body"><div class="data-table-wrap"><table class="data-table"><thead><tr><th>No</th><th>Jenis</th><th>No. Dokumen</th><th>Tanggal</th><th>Instansi Penerbit</th><th>Aksi</th></tr></thead><tbody><tr><td>1</td><td>NIB</td><td class="strong" data-text="nib">-</td><td>12/09/2025</td><td>BPKM</td><td><button type="button" class="upload-button" data-upload="NIB">⇧ Unggah File</button></td></tr><tr><td>2</td><td>NPWP</td><td data-text="npwp">-</td><td>01/01/2001</td><td>DITJEN PAJAK</td><td><button type="button" class="upload-button" data-upload="NPWP">⇧ Unggah File</button></td></tr></tbody></table></div></div></section>
+                    <section class="detail-card"><div class="detail-card-head"><h2>Pabrik</h2><span>⌃</span></div><div class="detail-card-body"><div class="data-table-wrap"><table class="data-table"><thead><tr><th>No</th><th>Nama</th><th>Alamat</th><th>Kecamatan</th><th>Desa/Kelurahan</th></tr></thead><tbody><tr><td>1</td><td data-text="pabrik_nama">-</td><td data-text="pabrik_alamat">-</td><td data-text="pabrik_kecamatan">-</td><td data-text="pabrik_desa">-</td></tr><tr class="edit-row"><td></td><td colspan="4"><div class="profile-details"><input class="edit-field" data-field="pabrik_nama" placeholder="Nama pabrik"><input class="edit-field" data-field="pabrik_alamat" placeholder="Alamat pabrik"><input class="edit-field" data-field="pabrik_kecamatan" placeholder="Kecamatan"><input class="edit-field" data-field="pabrik_desa" placeholder="Desa/Kelurahan"></div></td></tr></tbody></table></div></div></section>
+                    <section class="detail-card"><div class="detail-card-head"><h2>Outlet</h2><span>⌃</span></div><div class="detail-card-body"><div class="data-table-wrap"><table class="data-table"><thead><tr><th>No</th><th>Nama</th><th>Alamat</th><th>Kecamatan</th><th>Desa/Kelurahan</th></tr></thead><tbody><tr><td>1</td><td data-text="outlet_nama">-</td><td data-text="outlet_alamat">-</td><td data-text="outlet_kecamatan">-</td><td data-text="outlet_desa">-</td></tr><tr class="edit-row"><td></td><td colspan="4"><div class="profile-details"><input class="edit-field" data-field="outlet_nama" placeholder="Nama outlet"><input class="edit-field" data-field="outlet_alamat" placeholder="Alamat outlet"><input class="edit-field" data-field="outlet_kecamatan" placeholder="Kecamatan"><input class="edit-field" data-field="outlet_desa" placeholder="Desa/Kelurahan"></div></td></tr></tbody></table></div></div></section>
+                    <section class="detail-card"><div class="detail-card-head"><h2>Penyelia halal</h2><span>⌃</span></div><div class="detail-card-body"><div class="data-table-wrap"><table class="data-table"><thead><tr><th>No</th><th>Nama</th><th>No KTP</th><th>No Kontak</th><th>No/Tgl Sertif Penyelia Halal</th><th>No/Tanggal SK</th></tr></thead><tbody><tr><td>1</td><td data-text="penyelia_nama">-</td><td data-text="penyelia_ktp">-</td><td data-text="penyelia_telepon">-</td><td data-text="penyelia_sertifikat">-</td><td data-text="penyelia_sk">-</td></tr><tr class="edit-row"><td></td><td colspan="5"><div class="profile-details"><input class="edit-field" data-field="penyelia_nama" placeholder="Nama penyelia halal"><input class="edit-field" data-field="penyelia_ktp" placeholder="Nomor KTP"><input class="edit-field" data-field="penyelia_telepon" placeholder="Nomor kontak"><input class="edit-field" data-field="penyelia_sertifikat" placeholder="Nomor/tanggal sertifikat"><input class="edit-field" data-field="penyelia_sk" placeholder="Nomor/tanggal SK"></div></td></tr></tbody></table></div></div></section>
                 </div>
-                <div class="profile-progress">
-                    <div class="profile-progress-head"><span>Kelengkapan profil</span><span id="profilePercentage">0%</span></div>
-                    <div class="profile-progress-track"><div class="profile-progress-bar" id="profileProgressBar"></div></div>
+                <div class="business-side">
+                    <section class="detail-card"><div class="detail-card-head"><h2>Perizinan <small>7</small></h2><span>⌃</span></div><div class="detail-card-body"><div class="side-list"><div class="side-item"><strong>Sertifikat Standar</strong><span>Kementerian Perindustrian</span><b>12092500546720001 · 12/09/2025</b></div><div class="side-item"><strong>Persetujuan PKPLH</strong><span>Kementerian Lingkungan Hidup dan Kehutanan</span><b>12092501132040134 · 12/09/2025</b></div><div class="side-item"><strong>SPPL</strong><span>Kementerian Lingkungan Hidup dan Kehutanan</span><b>12/09/2025</b></div><div class="side-item"><strong>WLKP</strong><span>Kementerian Ketenagakerjaan</span></div></div><div class="side-footer"><button type="button" class="outline-button wide-button">Lihat Data&nbsp; →</button></div></div></section>
+                    <section class="detail-card"><div class="detail-card-head"><h2>KBLI <small>1</small></h2><span>⌃</span></div><div class="detail-card-body"><div class="side-item" style="border:1px solid #eeeef2;border-radius:11px"><strong class="strong" data-text="kbli">-</strong><span data-text="kbli_nama">-</span><b data-text="kbli_alamat">-</b></div><div class="side-footer"><button type="button" class="outline-button wide-button">Lihat Data&nbsp; →</button></div></div></section>
                 </div>
-            </section>
-
-            <form class="profile-form" id="businessProfileForm">
-                <section class="workspace-card">
-                    <div class="workspace-card-head profile-card-head">
-                        <span class="profile-section-icon">@include('simulasi.partials.ikon', ['nama' => 'user'])</span>
-                        <div><h2>Penanggung Jawab</h2><p>Kontak utama yang mewakili pelaku usaha.</p></div>
+            </div>
+        </div>
+        <div class="oss-modal" id="ossModal" hidden>
+            <div class="oss-dialog" role="dialog" aria-modal="true" aria-labelledby="ossTitle">
+                <div class="oss-dialog-head"><h2 id="ossTitle">Data Nomor Induk Berusaha</h2><button type="button" class="oss-close" id="closeOssModal" aria-label="Tutup">×</button></div>
+                <div class="oss-dialog-body">
+                    <div class="oss-summary">
+                        <div><span class="oss-summary-label">Nomor Induk Berusaha</span><span class="oss-summary-value" data-oss="nib">-</span></div>
+                        <div><span class="oss-summary-label">Nama Perusahaan</span><span class="oss-summary-value" data-oss="nama_perusahaan">-</span></div>
+                        <div class="full"><span class="oss-summary-label">Alamat</span><span class="oss-summary-value" data-oss="alamat">-</span></div>
+                        <div><span class="oss-summary-label">NPWP</span><span class="oss-summary-value" data-oss="npwp">-</span></div>
+                        <div><span class="oss-summary-label">Status NIB</span><span class="oss-summary-value" data-oss="status">-</span></div>
+                        <div><span class="oss-summary-label">Kategori Pelaku Usaha</span><span class="oss-summary-value" data-oss="kategori">-</span></div>
+                        <div><span class="oss-summary-label">Modal Dasar</span><span class="oss-summary-value" data-oss="modal_dasar">-</span></div>
                     </div>
-                    <div class="workspace-card-body profile-grid">
-                        <div class="profile-field"><label for="responsibleName">Nama Lengkap</label><input class="input" id="responsibleName" data-profile="penanggung_jawab_nama" type="text" maxlength="100" required></div>
-                        <div class="profile-field"><label for="responsiblePosition">Jabatan</label><input class="input" id="responsiblePosition" data-profile="penanggung_jawab_jabatan" type="text" maxlength="80" placeholder="Contoh: Pemilik Usaha" required></div>
-                        <div class="profile-field"><label for="responsibleEmail">Email</label><input class="input" id="responsibleEmail" data-profile="penanggung_jawab_email" type="email" maxlength="120" required></div>
-                        <div class="profile-field"><label for="responsiblePhone">Nomor HP</label><input class="input" id="responsiblePhone" data-profile="penanggung_jawab_telepon" type="tel" inputmode="numeric" maxlength="15" placeholder="08xxxxxxxxxx" required></div>
-                    </div>
-                </section>
-
-                <section class="workspace-card">
-                    <div class="workspace-card-head profile-card-head">
-                        <span class="profile-section-icon">@include('simulasi.partials.ikon', ['nama' => 'home'])</span>
-                        <div><h2>Data Pabrik</h2><p>Legalitas dan lokasi fasilitas produksi.</p></div>
-                    </div>
-                    <div class="workspace-card-body profile-grid">
-                        <div class="profile-field"><label for="businessName">Nama Usaha</label><input class="input" id="businessName" data-profile="nama_perusahaan" type="text" readonly></div>
-                        <div class="profile-field"><label for="businessNib">NIB</label><input class="input" id="businessNib" data-profile="nib" type="text" readonly></div>
-                        <div class="profile-field"><label for="businessNpwp">NPWP</label><input class="input" id="businessNpwp" data-profile="npwp" type="text" readonly></div>
-                        <div class="profile-field"><label for="factoryName">Nama Pabrik/Fasilitas</label><input class="input" id="factoryName" data-profile="pabrik_nama" type="text" maxlength="120" required></div>
-                        <div class="profile-field full"><label for="factoryAddress">Alamat Pabrik/Fasilitas Produksi</label><textarea class="input" id="factoryAddress" data-profile="pabrik_alamat" maxlength="300" required></textarea></div>
-                        <div class="profile-field"><label for="factoryProvince">Provinsi</label><input class="input" id="factoryProvince" data-profile="pabrik_provinsi" type="text" maxlength="80" required></div>
-                        <div class="profile-field"><label for="factoryCity">Kabupaten/Kota</label><input class="input" id="factoryCity" data-profile="pabrik_kota" type="text" maxlength="80" required></div>
-                    </div>
-                </section>
-
-                <section class="workspace-card">
-                    <div class="workspace-card-head profile-card-head">
-                        <span class="profile-section-icon">@include('simulasi.partials.ikon', ['nama' => 'grid'])</span>
-                        <div><h2>Data Outlet</h2><p>Lokasi penjualan atau penyajian produk.</p></div>
-                    </div>
-                    <div class="workspace-card-body profile-grid">
-                        <div class="profile-field"><label for="outletName">Nama Outlet</label><input class="input" id="outletName" data-profile="outlet_nama" type="text" maxlength="120" required></div>
-                        <div class="profile-field"><label for="outletPhone">Nomor Telepon Outlet</label><input class="input" id="outletPhone" data-profile="outlet_telepon" type="tel" inputmode="numeric" maxlength="15" required></div>
-                        <div class="profile-field full"><label for="outletAddress">Alamat Outlet</label><textarea class="input" id="outletAddress" data-profile="outlet_alamat" maxlength="300" required></textarea></div>
-                    </div>
-                </section>
-
-                <section class="workspace-card">
-                    <div class="workspace-card-head profile-card-head">
-                        <span class="profile-section-icon">@include('simulasi.partials.ikon', ['nama' => 'shield'])</span>
-                        <div><h2>Penyelia Halal</h2><p>Petugas internal yang mengawasi proses produk halal.</p></div>
-                    </div>
-                    <div class="workspace-card-body profile-grid">
-                        <div class="profile-field"><label for="supervisorName">Nama Penyelia Halal</label><input class="input" id="supervisorName" data-profile="penyelia_nama" type="text" maxlength="100" required></div>
-                        <div class="profile-field"><label for="supervisorPhone">Nomor HP</label><input class="input" id="supervisorPhone" data-profile="penyelia_telepon" type="tel" inputmode="numeric" maxlength="15" required></div>
-                        <div class="profile-field"><label for="supervisorPosition">Jabatan</label><input class="input" id="supervisorPosition" data-profile="penyelia_jabatan" type="text" maxlength="80" required></div>
-                        <div class="profile-field"><label for="supervisorCertificate">Nomor Sertifikat Pelatihan</label><input class="input" id="supervisorCertificate" data-profile="penyelia_sertifikat" type="text" maxlength="80" placeholder="Nomor contoh untuk latihan" required></div>
-                    </div>
-                </section>
-
-                <div class="profile-actions">
-                    <p>Perubahan baru digunakan oleh pengajuan setelah profil disimpan.</p>
-                    <button type="submit" class="btn btn-primer" id="saveBusinessProfile">Simpan Profil Pelaku Usaha</button>
+                    <div class="oss-divider"></div>
+                    <div class="oss-kbli-head"><h3>Daftar Usaha / Kegiatan</h3><button type="button" class="outline-button" id="addKbli">＋ Tambah KBLI</button></div>
+                    <div class="data-table-wrap"><table class="data-table"><thead><tr><th>No</th><th>KBLI</th><th>Nama Usaha</th><th>Alamat</th><th>Modal Usaha</th></tr></thead><tbody id="ossKbliRows"><tr><td>1</td><td>-</td><td>-</td><td>-</td><td>Rp 0</td></tr></tbody></table></div>
                 </div>
-            </form>
+                <div class="oss-dialog-foot"><button type="button" class="outline-button" id="backOssModal">Kembali</button><button type="button" class="outline-button primary" id="submitOssModal">Kirim</button></div>
+            </div>
         </div>
     </main>
 </div>
 @endsection
 
 @push('scripts')
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
     (function () {
-        var storageKey = 'sim_sihalal_profil';
-        var account = readJson('sim_sihalal') || {};
-        var profile = readJson(storageKey) || {};
-        var nibData = readJson('sim_sihalal_nib') || {};
-        var fields = Array.from(document.querySelectorAll('[data-profile]'));
-        var requiredFields = fields.filter(function (field) { return field.required; });
-        var form = document.getElementById('businessProfileForm');
+        function readJson(key) { try { return JSON.parse(sessionStorage.getItem(key) || 'null'); } catch (error) { return null; } }
+        function displayValue(value, fallback) { return value === null || value === undefined || String(value).trim() === '' ? (fallback || '-') : String(value); }
+        function formatMoney(value) { return 'Rp ' + Number(value || 0).toLocaleString('id-ID'); }
+        var profile = readJson('sim_sihalal_profil') || {};
+        var nib = readJson('sim_sihalal_nib') || {};
+        var activity = nib.kegiatan && nib.kegiatan[0] ? nib.kegiatan[0] : {};
+        var data = Object.assign({ nama_perusahaan: nib.nama_perusahaan || 'WARUNG MAKAN BU SARI (CONTOH)', nib: nib.nib || '1001000000001', npwp: nib.npwp || '-', alamat: nib.alamat || 'Jl. Contoh Raya No. 1, Kota Bandung, Jawa Barat', kategori: nib.kategori || 'UMK', skala: nib.skala || 'Usaha Mikro', modal_dasar: nib.modal_dasar || 0, negara: 'Indonesia', jenis_badan_usaha: 'Lainnya', asal_usaha: 'Dalam Negeri', kbli: activity.kbli || '56101', kbli_nama: activity.nama || 'Restoran dan Rumah Makan', kbli_alamat: activity.alamat || '-', pabrik_nama: 'rumah produksi', pabrik_alamat: nib.alamat || 'Jl. Contoh Raya No. 1', outlet_nama: 'rumah produksi', outlet_alamat: nib.alamat || 'Jl. Contoh Raya No. 1', penyelia_nama: '', penyelia_ktp: '', penyelia_telepon: '', penyelia_sertifikat: '', penyelia_sk: '' }, profile);
 
-        function readJson(key) {
-            try { return JSON.parse(sessionStorage.getItem(key) || 'null'); } catch (error) { return null; }
+        function render() {
+            document.querySelectorAll('[data-view]').forEach(function (element) { var value = data[element.dataset.view]; element.textContent = element.dataset.view === 'modal_dasar' ? formatMoney(value) : displayValue(value); });
+            document.querySelectorAll('[data-text]').forEach(function (element) { element.textContent = displayValue(data[element.dataset.text]); });
         }
 
-        function mergedValue(key) {
-            if (profile[key]) return profile[key];
-            if (nibData[key]) return nibData[key];
-            if (key === 'pabrik_nama') return profile.nama_perusahaan || nibData.nama_perusahaan || '';
-            if (key === 'pabrik_alamat' || key === 'outlet_alamat') return profile.alamat || nibData.alamat || '';
-            if (key === 'outlet_nama') return profile.nama_perusahaan || nibData.nama_perusahaan || '';
-            return '';
+        function initializeMap() {
+            if (!window.L) return;
+            var latitude = Number(data.latitude) || -6.596356;
+            var longitude = Number(data.longitude) || 106.797319;
+            var map = window.L.map('businessMap', { scrollWheelZoom: false }).setView([latitude, longitude], data.latitude && data.longitude ? 14 : 8);
+            window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap contributors', maxZoom: 19 }).addTo(map);
+            window.L.marker([latitude, longitude]).addTo(map);
         }
 
-        function updateSummary() {
-            var completed = requiredFields.filter(function (field) { return field.value.trim() !== ''; }).length;
-            var percentage = requiredFields.length ? Math.round((completed / requiredFields.length) * 100) : 0;
-            document.getElementById('profilePercentage').textContent = percentage + '%';
-            document.getElementById('profileProgressBar').style.width = percentage + '%';
-            document.getElementById('profileBusinessName').textContent = document.getElementById('businessName').value || 'Profil usaha belum lengkap';
-            document.getElementById('profileBusinessMeta').textContent = document.getElementById('businessNib').value
-                ? 'NIB ' + document.getElementById('businessNib').value + ' · ' + completed + ' dari ' + requiredFields.length + ' data wajib terisi'
-                : 'Pilih NIB latihan lalu lengkapi seluruh bagian profil.';
-        }
-
-        fields.forEach(function (field) {
-            field.value = mergedValue(field.dataset.profile);
-            field.addEventListener('input', updateSummary);
-        });
-
-        if (account.tipe && account.tipe !== 'Pelaku Usaha') {
-            document.getElementById('profileRoleNotice').hidden = false;
-            form.querySelectorAll('input, textarea, button').forEach(function (element) { element.disabled = true; });
-        }
-
-        if (!document.getElementById('businessNib').value) {
-            document.getElementById('profileNibNotice').hidden = false;
-            document.getElementById('saveBusinessProfile').disabled = true;
-        }
-
-        form.addEventListener('submit', function (event) {
-            event.preventDefault();
-            if (!form.reportValidity()) return;
-            fields.forEach(function (field) { profile[field.dataset.profile] = field.value.trim(); });
-            ['kategori', 'skala', 'modal_dasar', 'alamat'].forEach(function (key) {
-                if (!profile[key] && nibData[key]) profile[key] = nibData[key];
+        function closeOssModal() { document.getElementById('ossModal').hidden = true; }
+        function renderOssModal() {
+            document.querySelectorAll('[data-oss]').forEach(function (element) { var value = nib[element.dataset.oss]; element.textContent = element.dataset.oss === 'modal_dasar' ? formatMoney(value) : displayValue(value); });
+            var rows = document.getElementById('ossKbliRows');
+            rows.replaceChildren();
+            var activities = nib.kegiatan || [];
+            (activities.length ? activities : [{}]).forEach(function (item, index) {
+                var row = document.createElement('tr');
+                [index + 1, item.kbli || '-', item.nama || '-', item.alamat || '-', formatMoney(item.modal || 0)].forEach(function (value) { var cell = document.createElement('td'); cell.textContent = value; row.appendChild(cell); });
+                rows.appendChild(row);
             });
-            sessionStorage.setItem(storageKey, JSON.stringify(profile));
-            document.getElementById('profileSavedNotice').hidden = false;
-            updateSummary();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
+        }
 
-        updateSummary();
+        render();
+        initializeMap();
+        document.getElementById('ossButton').addEventListener('click', function () { nib = readJson('sim_sihalal_nib') || {}; renderOssModal(); document.getElementById('ossModal').hidden = false; });
+        document.getElementById('closeOssModal').addEventListener('click', closeOssModal);
+        document.getElementById('backOssModal').addEventListener('click', closeOssModal);
+        document.getElementById('submitOssModal').addEventListener('click', function () { data = Object.assign({}, data, nib); sessionStorage.setItem('sim_sihalal_profil', JSON.stringify(data)); render(); closeOssModal(); var notice = document.getElementById('savedNotice'); notice.textContent = 'Data OSS berhasil dikirim ke profil simulasi.'; notice.classList.add('show'); });
+        document.getElementById('addKbli').addEventListener('click', function () { window.alert('Tambah KBLI tersedia pada simulasi ini.'); });
+        document.querySelectorAll('[data-upload]').forEach(function (button) { button.addEventListener('click', function () { window.alert('Unggah ' + button.dataset.upload + ' tersedia pada simulasi ini.'); }); });
     })();
 </script>
 @endpush

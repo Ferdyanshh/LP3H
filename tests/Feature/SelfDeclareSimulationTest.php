@@ -64,10 +64,14 @@ class SelfDeclareSimulationTest extends TestCase
         $response
             ->assertOk()
             ->assertViewIs('simulasi.sihalal.pelaku-usaha')
+            ->assertSee('Detail Pelaku Usaha')
+            ->assertSee('Ubah')
+            ->assertSee('Update Data OSS')
+            ->assertSee('Data Nomor Induk Berusaha')
             ->assertSee('Penanggung Jawab')
-            ->assertSee('Data Pabrik')
-            ->assertSee('Data Outlet')
-            ->assertSee('Penyelia Halal');
+            ->assertSee('Pabrik')
+            ->assertSee('Outlet')
+            ->assertSee('Penyelia halal');
     }
 
     public function test_admin_is_redirected_from_business_owner_profile_to_dashboard(): void
@@ -78,6 +82,21 @@ class SelfDeclareSimulationTest extends TestCase
             ->get(route('simulasi.sihalal.pelaku-usaha'));
 
         $response->assertRedirect(route('dashboard'));
+    }
+
+    public function test_peserta_can_open_business_owner_edit_form(): void
+    {
+        $peserta = User::factory()->peserta()->create();
+
+        $response = $this->actingAs($peserta)
+            ->get(route('simulasi.sihalal.pelaku-usaha-edit'));
+
+        $response
+            ->assertOk()
+            ->assertViewIs('simulasi.sihalal.pelaku-usaha-edit')
+            ->assertSee('Ubah Pelaku Usaha')
+            ->assertDontSee('Update Data OSS')
+            ->assertSee('Simpan');
     }
 
     public function test_registration_only_offers_business_owner_and_facilitator_types(): void

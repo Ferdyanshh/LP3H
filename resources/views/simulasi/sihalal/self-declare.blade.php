@@ -24,6 +24,7 @@
     .question-list { display: grid; gap: 13px; }
     .question { padding: 15px; border: 1px solid var(--garis); border-radius: 11px; background: #fcfbfd; }
     .question strong { display: block; margin-bottom: 10px; font-size: 13px; }
+    .question .choice-row { gap: 0; flex-shrink: 0; border: 1px solid #dfe0e7; border-radius: 8px; overflow: hidden; background:#fff; }.question .choice-row label { min-width: 62px; justify-content:center; padding: 9px 10px; border-left:1px solid #dfe0e7; }.question .choice-row label:first-child { border-left:0; }.question .choice-row input { accent-color: var(--u700); }
     .choice-row { display: flex; gap: 18px; flex-wrap: wrap; }
     .choice-row label { display: inline-flex; align-items: center; gap: 7px; color: #51475a; font-size: 13px; cursor: pointer; }
     .document-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 20px; }
@@ -48,10 +49,37 @@
     .review-item.missing span:last-child { color: #b91c1c; }
     .declaration-box { padding: 18px; border: 1px solid var(--u200); border-radius: 12px; background: var(--u50); color: #4c4055; font-size: 13px; line-height: 1.7; }
     .declaration-choice { margin-top: 15px; display: flex; align-items: flex-start; gap: 9px; font-weight: 600; }
+    .submission-menu { position:relative; width:max-content; }.submission-menu summary { list-style:none; cursor:pointer; padding:2px 8px; border-radius:50%; font-size:20px; }.submission-menu summary::-webkit-details-marker { display:none; }.submission-menu[open] summary { background:#efedf1; }.submission-menu div { position:absolute; right:0; z-index:5; display:grid; min-width:130px; padding:5px; border:1px solid var(--garis); border-radius:9px; background:white; box-shadow:0 7px 18px rgba(35,20,45,.14); }.submission-menu button { padding:8px 10px; border:0; border-radius:5px; background:white; color:#44384d; text-align:left; cursor:pointer; }.submission-menu button:hover { background:var(--u50); }.submission-pagination { display:flex; justify-content:flex-end; align-items:center; gap:12px; padding:16px 8px 0; color:var(--abu); font-size:12px; }.submission-pagination label { display:flex; align-items:center; gap:8px; }.submission-pagination select { padding:7px 10px; border:1px solid var(--garis); border-radius:6px; background:#fff; }.submission-pagination button { border:0; padding:6px; background:transparent; color:var(--abu); font-size:18px; cursor:pointer; }.submission-pagination button:disabled { opacity:.4; cursor:default; }
+    .detail-breadcrumb { display:flex; align-items:center; gap:12px; margin:4px 0 18px; color:var(--abu); font-size:12px; }.detail-breadcrumb button { border:0; padding:0; color:inherit; background:transparent; cursor:pointer; }.detail-heading h1 { display:flex; align-items:center; gap:9px; }.detail-heading p { margin:4px 0 0; color:var(--abu); font-size:12px; }.detail-delete { color:#ef4444!important; border-color:#fecaca!important; }
+    .application-detail-grid { display:grid; grid-template-columns:minmax(0,2.15fr) minmax(235px,.9fr); gap:16px; align-items:start; }.application-detail-main, .application-detail-sidebar { display:grid; gap:16px; }.application-detail-sidebar { gap:12px; }.application-detail-grid .workspace-card { margin:0; padding:18px; }.application-detail-grid .workspace-card-head { margin:-18px -18px 16px; padding:15px 18px; }.application-detail-grid small { color:var(--abu); }.application-detail-grid p { margin:5px 0 0; }.detail-data-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 20px; }.detail-data-grid small,.sidebar-data span { display:block; color:var(--abu); font-size:11px; }.detail-data-grid p { font-size:13px; }.application-detail-main .workspace-card h3 { margin:15px 0 10px; font-size:13px; }.application-detail-main .workspace-card hr { margin:18px 0; border:0; border-top:1px solid var(--garis); }.detail-kbli { display:flex; align-items:end; gap:8px; width:min(100%,440px); margin-top:16px; }.detail-kbli label { flex:1; display:grid; gap:5px; color:var(--abu); font-size:11px; }.detail-kbli select { height:40px; padding:8px; border:1px solid var(--garis); border-radius:7px; background:white; }.sidebar-data { display:grid; gap:0; margin-top:12px; }.sidebar-data>div { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid #f0edf2; font-size:11px; }.sidebar-data>div:last-child { border-bottom:0; }.sidebar-data b { text-align:right; font-weight:600; }.download-list { display:grid; margin-top:10px; }.download-item { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 0; border-bottom:1px solid #f0edf2; font-size:11px; }.download-item small { display:block; }.download-item button { white-space:nowrap; }.detail-timeline { display:flex; gap:11px; margin-top:12px; font-size:11px; }.detail-timeline i { width:12px; height:12px; flex:0 0 12px; border:3px solid #e9d5f0; border-radius:50%; background:var(--u700); }.detail-timeline small { display:block; margin-top:4px; }
+    .application-editor { padding:24px; }.editor-title { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }.editor-title h1 { margin:4px 0 0; font-size:22px; }.editor-back { border:0; padding:0; background:transparent; color:var(--abu); cursor:pointer; }.editor-layout { display:grid; grid-template-columns:minmax(0,1fr) 230px; gap:18px; align-items:start; }.editor-main { min-width:0; }.editor-tabs { display:flex; gap:10px; overflow-x:auto; border-bottom:1px solid var(--garis); margin-bottom:16px; counter-reset:editor-tab; }.editor-tab { flex:0 0 auto; padding:12px 14px; border:0; border-bottom:2px solid transparent; background:transparent; color:var(--abu); font:inherit; font-size:12px; cursor:pointer; }.editor-tab::before { counter-increment:editor-tab; content:counter(editor-tab); display:inline-grid; place-items:center; width:18px; height:18px; margin-right:7px; border:1px solid currentColor; border-radius:50%; font-size:10px; }.editor-tab.active { border-color:var(--u700); color:var(--u700); font-weight:700; }.editor-panel { display:none; }.editor-panel.active { display:grid; gap:14px; }.editor-panel .workspace-card { padding:18px; }.editor-data-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }.editor-data-grid div { display:grid; gap:4px; }.editor-data-grid strong { font-size:13px; font-weight:500; }.editor-form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 18px; align-items:start; }.editor-form-grid label,.application-editor .wizard-grid label { display:grid; grid-template-rows:auto 44px; align-content:start; gap:6px; min-width:0; color:#5d6274; font-size:12px; line-height:1.4; }.editor-form-grid .input { display:block; width:100%; min-width:0; height:44px; min-height:44px; margin:0; padding:9px 13px; border-radius:7px; font-size:13px; line-height:1.3; }.editor-document-actions { display:flex; gap:8px; }.editor-sidebar { display:grid; gap:12px; align-content:start; }.editor-sidebar .workspace-card { padding:16px; }.editor-sidebar h3 { margin:0 0 12px; font-size:14px; }.editor-sidebar p { margin:0; color:var(--abu); font-size:12px; line-height:1.55; overflow-wrap:anywhere; }.editor-tracking-row { display:flex; gap:10px; align-items:flex-start; font-size:12px; }.editor-tracking-dot { flex:0 0 12px; width:12px; height:12px; margin-top:3px; border:3px solid #e9d5f0; border-radius:50%; background:var(--u700); }.editor-tracking-row small { display:block; margin-top:4px; color:var(--abu); }.editor-code-field { display:grid; gap:7px; max-width:380px; color:#5d6274; font-size:12px; }.editor-help { color:var(--abu); font-size:12px; }.editor-panel .workspace-alert { margin:14px 0; }.editor-modal-dialog { width:min(680px,100%); }.editor-modal-field { display:grid; gap:6px; margin-bottom:13px; color:#52576b; font-size:12px; }.editor-modal-field input,.editor-modal-field select,.editor-modal-field textarea { min-height:42px; padding:9px 12px; border:1px solid #dfe0e7; border-radius:7px; font:inherit; }.editor-modal-field textarea { min-height:85px; }
+    .editor-invalid { border-color:#dc2626 !important; box-shadow:0 0 0 1px #dc2626; }
     .submitted-card { padding: 55px 24px; text-align: center; }
     .submitted-card .workspace-empty-icon { background: var(--ok-bg); color: var(--ok); }
+    .submission-card { overflow: hidden; border-radius: 14px; background: #fff; box-shadow: 0 4px 16px rgba(61,22,81,.07); }
+    .submission-head { padding: 15px 20px; background: linear-gradient(110deg, #762788, #54205e); color: #fff; font-weight: 700; }
+    .submission-body { padding: 20px; }.submission-search { margin-bottom: 16px; }.submission-search input { width: 360px; max-width: 100%; min-height: 42px; padding: 9px 13px 9px 39px; border: 1px solid #dfe0e7; border-radius: 7px; font: inherit; }
+    .submission-table-wrap { overflow-x: auto; border: 1px solid #ededf1; border-radius: 10px; }.submission-table { width: 100%; min-width: 850px; border-collapse: collapse; color: #70788c; font-size: 13px; }.submission-table th { padding: 14px 17px; background: #f5f5f7; color: #4b5163; text-align: left; font-size: 11px; text-transform: uppercase; }.submission-table td { padding: 14px 17px; border-top: 1px solid #ededf1; }.submission-empty-cell { padding: 45px !important; text-align: center; color: #8a8fa0; }
+    .submission-actions { display:flex; justify-content:flex-end; gap:10px; margin-bottom:18px; }
+    #wizard[hidden] { display:none; }
+    .wizard-progress { grid-template-columns: repeat(6, minmax(110px, 1fr)); }
+    #wizard { position: relative; display: block; overflow: hidden; padding: 0; background: #fff; }
+    #wizard > .workspace-card-head, #wizard > .wizard-progress, #wizard > .wizard-panel, #wizard > .step-error, #wizard > .wizard-actions { width: 100%; margin-left: 0; margin-right: 0; }
+    #wizard.questionnaire-mode { position: fixed; inset: 0; z-index: 1100; display: block; overflow-y: auto; padding: 24px; border: 0; border-radius: 0; background: rgba(31,28,51,.56); box-shadow: none; }
+    #wizard.questionnaire-mode > .workspace-card-head, #wizard.questionnaire-mode > .wizard-progress, #wizard.questionnaire-mode > .wizard-panel:not([data-panel="0"]) { display: none; }
+    #wizard.questionnaire-mode > .wizard-panel[data-panel="0"], #wizard.questionnaire-mode > .wizard-actions, #wizard.questionnaire-mode > .step-error { width: min(680px, 100%); margin-left: auto; margin-right: auto; background: #fff; }
+    #wizard.questionnaire-mode > .wizard-panel[data-panel="0"] { margin-top: max(0px, calc((100vh - 820px) / 2)); border-radius: 12px 12px 0 0; }
+    #wizard.questionnaire-mode > .step-error { margin-bottom: 0; padding: 10px 24px; }
+    #wizard.questionnaire-mode > .wizard-actions { margin-bottom: max(0px, calc((100vh - 820px) / 2)); border-radius: 0 0 12px 12px; }
+    #wizard.questionnaire-mode .wizard-actions #previousStep { margin-left: auto; }
+    .questionnaire-title { display:flex; align-items:center; justify-content:space-between; gap:12px; }.questionnaire-title button { border:0; background:transparent; color:#5a5d70; font-size:24px; line-height:1; cursor:pointer; }
+    .service-modal[hidden] { display:none; }.service-modal { position: fixed; inset: 0; z-index: 1200; display:grid; place-items:center; padding:20px; background:rgba(31,28,51,.56); }.service-dialog { width:min(680px,100%); max-height:calc(100vh - 40px); overflow:auto; border-radius:14px; background:#fff; box-shadow:0 20px 60px rgba(35,20,51,.25); }.service-head { display:flex; justify-content:space-between; padding:20px 24px; border-bottom:1px solid var(--garis); }.service-head h2 { margin:0; font-size:20px; }.service-head p { margin:6px 0 0; color:var(--abu); font-size:13px; }.service-body { padding:22px 24px; }.service-option { padding:20px; border:1px solid #ece8ef; border-radius:12px; box-shadow:0 5px 16px rgba(61,22,81,.08); text-align:center; }.service-option h3 { margin:0 0 8px; font-size:20px; }.service-option p { margin:0 0 18px; color:var(--abu); font-size:13px; }.service-option .btn { width:100%; }.service-field { margin-top:24px; }.service-field label { display:block; margin-bottom:7px; color:#44384d; font-size:12px; font-weight:700; }.service-field select { width:100%; min-height:44px; padding:9px 12px; border:1px solid #dfe0e7; border-radius:7px; font:inherit; }.service-foot { display:flex; justify-content:flex-end; gap:10px; padding:16px 24px; border-top:1px solid var(--garis); }
+    .service-head .modal-close { border:0; background:transparent; color:#41465e; font-size:24px; cursor:pointer; }
+    .sim-banner[hidden] { display:none; }
     @media (max-width: 760px) {
         .wizard-grid, .wizard-grid.three, .document-grid, .review-grid { grid-template-columns: 1fr; }
+        .application-detail-grid { grid-template-columns:1fr; }
+        .editor-layout { grid-template-columns:1fr; }.editor-tracking { position:static; }.editor-data-grid,.editor-form-grid { grid-template-columns:1fr; }.editor-title { align-items:flex-start; }
         .material-picks { grid-template-columns: 1fr; }
         .wizard-panel { padding: 18px; }
         .wizard-actions { padding: 14px 18px; }
@@ -67,7 +95,7 @@
         @include('simulasi.partials.workspace-topbar')
 
         <div class="workspace-page">
-            <div class="workspace-heading">
+            <div class="workspace-heading" id="selfDeclareHeading">
                 <div>
                     <span class="workspace-eyebrow">Sertifikasi Halal</span>
                     <h1>Pengajuan Self Declare</h1>
@@ -84,13 +112,9 @@
             </div>
             <div class="workspace-alert danger" id="businessNotice" hidden></div>
 
-            <section class="workspace-card" id="emptyState">
-                <div class="workspace-empty">
-                    <div class="workspace-empty-icon">@include('simulasi.partials.ikon', ['nama' => 'doc'])</div>
-                    <h2>Belum ada pengajuan</h2>
-                    <p>Mulai dengan menjawab kuesioner kelayakan, lalu lengkapi data pengajuan, bahan, produk, proses produksi, dan pernyataan pelaku usaha.</p>
-                    <button type="button" class="btn btn-primer" id="startApplication">Buat Pengajuan Baru</button>
-                </div>
+            <section class="submission-card" id="emptyState">
+                <div class="submission-head">▣ &nbsp; Daftar Pengajuan</div>
+                <div class="submission-body"><div class="submission-actions"><button type="button" class="btn btn-primer" id="startApplication">＋ &nbsp;Buat Pengajuan</button></div><div class="submission-search"><input id="submissionSearch" type="search" placeholder="⌕  Cari Data"></div><div class="submission-table-wrap"><table class="submission-table"><thead><tr><th>No</th><th>Nomor Daftar</th><th>Tanggal</th><th>Nama PU</th><th>Jenis Produk</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="submissionRows"><tr><td colspan="7" class="submission-empty-cell">Belum ada pengajuan.</td></tr></tbody></table></div><div class="submission-pagination"><label>Baris per halaman <select id="pageSize"><option>10</option><option>25</option><option>50</option></select></label><span id="pageSummary">0–0 dari 0</span><button type="button" id="firstPage" aria-label="Halaman pertama">|‹</button><button type="button" id="previousPage" aria-label="Halaman sebelumnya">‹</button><button type="button" id="nextPage" aria-label="Halaman berikutnya">›</button><button type="button" id="lastPage" aria-label="Halaman terakhir">›|</button></div></div>
             </section>
 
             <section class="workspace-card submitted-card" id="submittedState" hidden>
@@ -100,60 +124,76 @@
                 <a href="{{ route('simulasi.sihalal.status') }}" class="btn btn-primer">Lihat Status Permohonan</a>
             </section>
 
+            <section class="application-detail-state" id="detailState" hidden>
+                <div class="detail-breadcrumb"><button type="button" id="backToSubmissions">‹ Kembali</button><span>Sertifikasi Halal / Pengajuan Self Declare / Detail</span></div>
+                <div class="workspace-heading detail-heading" style="margin:0 0 20px">
+                    <div><h1>Detail Pengajuan Self Declare <span class="workspace-badge warning" id="detailStatus">Draft PU</span></h1><p id="detailNumber"></p></div>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn btn-garis detail-delete" id="deleteDraft" aria-label="Hapus pengajuan">🗑</button><button type="button" class="btn btn-garis" id="editApplication">Ubah ✎</button><button type="button" class="btn btn-primer" id="submitDraft">Kirim ➤</button></div>
+                </div>
+                <div class="application-detail-grid">
+                    <div class="application-detail-main">
+                        <article class="workspace-card"><div class="workspace-card-head"><h2>Pengajuan Sertifikasi Halal</h2><span class="detail-chevron">⌃</span></div><h3>Data Pengajuan</h3><div class="detail-data-grid"><div><small>No. ID</small><p id="detailNumberValue">-</p></div><div><small>Tanggal</small><p id="detailDate">-</p></div><div><small>No. Surat Permohonan</small><p id="detailRequestNumber">-</p></div><div><small>Tanggal Permohonan</small><p id="detailRequestDate">-</p></div><div><small>Jenis Layanan</small><p id="detailServiceType">-</p></div><div><small>Jenis Produk</small><p id="detailProductType">-</p></div><div><small>Merk Dagang</small><p id="detailBrand">-</p></div><div><small>Area Pemasaran</small><p id="detailMarket">-</p></div><div><small>Pendamping</small><p id="detailMentor">-</p></div><div><small>Lembaga Pendamping</small><p id="detailCompanion">-</p></div></div><div class="detail-kbli"><label for="detailKbli">KBLI</label><select id="detailKbli"><option value="">Pilih KBLI</option>@foreach (config('sihalal.nib_contoh') as $usaha) @foreach ($usaha['kegiatan'] as $kegiatan)<option value="{{ $kegiatan['kbli'] }}">{{ $kegiatan['nama'] }}</option>@endforeach @endforeach</select><button type="button" class="btn btn-garis btn-kecil" id="updateDetailKbli">Update</button></div><hr><h3>Data Perusahaan</h3><div class="detail-data-grid"><div><small>Nama Perusahaan</small><p id="detailBusiness">-</p></div><div style="grid-column:1/-1"><small>Alamat</small><p id="detailAddress">-</p></div><div><small>Kota / Kab</small><p id="detailCity">-</p></div><div><small>Provinsi</small><p id="detailProvince">-</p></div><div><small>Kode Pos</small><p id="detailPostal">-</p></div><div><small>Negara</small><p id="detailCountry">Indonesia</p></div><div><small>Telepon</small><p id="detailPhone">-</p></div><div><small>Email</small><p id="detailEmail">-</p></div></div><hr><h3>Profil Usaha</h3><div class="detail-data-grid"><div><small>Jenis Badan Usaha</small><p id="detailBusinessType">-</p></div><div><small>Skala Usaha</small><p id="detailBusinessScale">-</p></div><div><small>Tingkat Usaha</small><p id="detailScale">-</p></div><div><small>Modal Dasar</small><p id="detailCapital">Rp 0</p></div><div><small>Asal Usaha</small><p id="detailOrigin">-</p></div></div></article>
+                        <article class="workspace-card"><div class="workspace-card-head"><h2>Penanggung Jawab</h2><span class="detail-chevron">⌃</span></div><div class="detail-data-grid"><div><small>Nama</small><p id="detailResponsibleName">-</p></div><div><small>Nomor Kontak</small><p id="detailResponsiblePhone">-</p></div><div><small>Email</small><p id="detailResponsibleEmail">-</p></div></div></article>
+                        <article class="workspace-card"><div class="workspace-card-head"><h2>Aspek Legal</h2><span class="detail-chevron">⌃</span></div><div class="workspace-table-wrap"><table class="workspace-table"><thead><tr><th>No</th><th>Jenis</th><th>No. Dokumen</th><th>Tanggal</th><th>Masa Berlaku</th><th>Instansi Penerbit</th></tr></thead><tbody id="detailLegalRows"></tbody></table></div></article>
+                        <article class="workspace-card"><div class="workspace-card-head"><h2>Pabrik</h2><span class="detail-chevron">⌃</span></div><div class="workspace-table-wrap"><table class="workspace-table"><thead><tr><th>No</th><th>Nama</th><th>Alamat</th></tr></thead><tbody id="detailFactoryRows"></tbody></table></div></article>
+                        <article class="workspace-card"><div class="workspace-card-head"><h2>Outlet</h2><span class="detail-chevron">⌃</span></div><div class="workspace-table-wrap"><table class="workspace-table"><thead><tr><th>No</th><th>Nama</th><th>Alamat</th></tr></thead><tbody id="detailOutletRows"></tbody></table></div></article>
+                        <article class="workspace-card"><div class="workspace-card-head"><h2>Penyelia Halal</h2><span class="detail-chevron">⌃</span></div><div class="workspace-table-wrap"><table class="workspace-table"><thead><tr><th>No</th><th>Nama</th><th>No. KTP</th><th>No. Kontak</th><th>No./Tgl Sertifikat Penyelia Halal</th></tr></thead><tbody id="detailSupervisorRows"></tbody></table></div><div class="form-actions"><button type="button" class="btn btn-garis btn-kecil">Download SK Penyelia ↓</button></div></article>
+                        <article class="workspace-card"><div class="workspace-card-head"><h2>Daftar Nama Bahan</h2><span class="detail-chevron">⌃</span></div><div id="detailMaterials">Belum ada bahan.</div></article>
+                        <article class="workspace-card"><div class="workspace-card-head"><h2>Daftar Nama Produk</h2><span class="detail-chevron">⌃</span></div><div class="workspace-table-wrap"><table class="workspace-table"><thead><tr><th>No.</th><th>Nama Produk</th><th>Foto</th><th>Jumlah Bahan Digunakan</th></tr></thead><tbody id="detailProductRows"></tbody></table></div></article>
+                        <article class="workspace-card"><div class="workspace-card-head"><h2>Proses Produksi</h2><span class="detail-chevron">⌃</span></div><div id="detailProcesses">-</div></article>
+                    </div>
+                    <aside class="application-detail-sidebar"><div class="workspace-card"><h3>Pendaftaran <span class="detail-chevron">⌃</span></h3><div class="sidebar-data"><div><span>Nomor Daftar</span><b>-</b></div><div><span>Tanggal</span><b id="sideRegistrationDate">-</b></div><div><span>Tempat Pendaftaran</span><b id="sideRegistrationPlace">-</b></div><div><span>Jenis Pengajuan</span><b>Baru</b></div><div><span>Status</span><b><span class="workspace-badge warning" id="sideStatus">Draft PU</span></b></div><div><span>Channel Pendaftaran</span><b>Pendaftaran Self Declare</b></div><div><span>Fasilitator</span><b>-</b></div></div></div><div class="workspace-card"><h3>Formulir Unduhan <span class="detail-chevron">⌃</span></h3><small id="detailFormStatus">3 dari 9 dokumen tersedia</small><div class="download-list" id="detailDownloadList"></div></div><div class="workspace-card"><h3>Sidang Fatwa <span class="detail-chevron">⌃</span></h3><div class="sidebar-data"><div><span>Nomor Penetapan</span><b>-</b></div><div><span>Tanggal Penetapan</span><b>-</b></div><div><span>Penetapan</span><b>-</b></div><div><span>Dokumen</span><b>-</b></div></div></div><div class="workspace-card"><h3>Sertifikat Halal <span class="detail-chevron">⌃</span></h3><div class="sidebar-data"><div><span>Nomor Sertifikat</span><b>-</b></div><div><span>Tanggal Sertifikat</span><b>-</b></div></div></div><div class="workspace-card"><h3>Melacak <span class="detail-chevron">⌃</span></h3><div class="detail-timeline"><i></i><div><b id="detailTracking">Draft</b><small id="detailTrackingMeta"></small><small>Draft</small></div></div></div></aside>
+                </div>
+            </section>
+
+            <div class="service-modal" id="serviceModal" hidden>
+                <div class="service-dialog" role="dialog" aria-modal="true" aria-labelledby="serviceModalTitle">
+                    <div class="service-head"><div><h2 id="serviceModalTitle">Layanan Sertifikasi Halal</h2><p>Ajukan permohonan Anda untuk mendapatkan sertifikat halal dari BPJPH dengan memilih salah satu layanan dibawah ini:</p></div><button type="button" class="modal-close" id="closeServiceModal">×</button></div>
+                    <div class="service-body"><div class="service-option"><h3>Baru</h3><p>Proses sertifikasi halal untuk produk baru yang belum pernah atau belum memiliki sertifikat halal sebelumnya.</p><button type="button" class="btn btn-primer" id="chooseNewService">Daftar</button></div><div class="service-field"><label for="serviceKbli">Pilih KBLI/Usaha/Kegiatan</label><select id="serviceKbli"><option value="">Pilih KBLI/Usaha/Kegiatan</option>@foreach (config('sihalal.nib_contoh') as $usaha) @foreach ($usaha['kegiatan'] as $kegiatan)<option value="{{ $kegiatan['kbli'] }}">{{ $kegiatan['nama'] }}</option>@endforeach @endforeach</select></div></div>
+                    <div class="service-foot"><button type="button" class="btn btn-garis" id="cancelServiceModal">Batal</button></div>
+                </div>
+            </div>
+
+            <section class="application-editor" id="applicationEditor" hidden>
+                <div class="editor-title"><div><button type="button" class="editor-back" id="editorBack">‹ Kembali</button><h1>Ubah Pengajuan Self Declare</h1></div><span class="workspace-badge warning" id="editorStatus">Draft PU</span></div>
+                <div class="editor-layout"><div class="editor-main">
+                    <nav class="editor-tabs" aria-label="Bagian pengajuan"><button type="button" class="editor-tab active" data-editor-tab="business">Pelaku Usaha</button><button type="button" class="editor-tab" data-editor-tab="application">Pengajuan</button><button type="button" class="editor-tab" data-editor-tab="facilities">Pabrik &amp; Outlet</button><button type="button" class="editor-tab" data-editor-tab="materials">Bahan</button><button type="button" class="editor-tab" data-editor-tab="products">Produk</button><button type="button" class="editor-tab" data-editor-tab="process">Proses Produksi Halal</button></nav>
+                    <section class="editor-panel active" data-editor-panel="business"><article class="workspace-card"><div class="workspace-card-head"><h2>Data Pelaku Usaha</h2></div><div class="editor-data-grid" id="editorBusinessSummary"></div></article><article class="workspace-card"><div class="workspace-card-head"><h2>Penanggung Jawab</h2></div><div class="wizard-grid"><label>Nama<input class="input" data-editor-group="responsible" data-editor-field="name"></label><label>Nomor Handphone<input class="input" data-editor-group="responsible" data-editor-field="phone"></label><label>Email<input class="input" data-editor-group="responsible" data-editor-field="email"></label></div><div class="form-actions"><button class="btn btn-primer btn-kecil" type="button" data-save-editor>Simpan Perubahan</button></div></article><article class="workspace-card"><div class="workspace-card-head"><h2>Aspek Legal</h2><button type="button" class="btn btn-garis btn-kecil" data-add-record="legal">＋ Tambah</button></div><div class="workspace-table-wrap"><table class="workspace-table"><thead><tr><th>No</th><th>Jenis</th><th>No. Dokumen</th><th>Tanggal</th><th>Masa Berlaku</th><th>Instansi Penerbit</th><th>Aksi</th></tr></thead><tbody id="legalTable"></tbody></table></div></article><article class="workspace-card"><div class="workspace-card-head"><h2>Penyelia Halal</h2><button type="button" class="btn btn-garis btn-kecil" data-add-record="supervisors">＋ Tambah</button></div><div class="workspace-table-wrap"><table class="workspace-table"><thead><tr><th>No</th><th>Nama</th><th>No. KTP</th><th>No. Kontak</th><th>No./Tgl Sertifikat Penyelia Halal</th><th>Aksi</th></tr></thead><tbody id="supervisorTable"></tbody></table></div></article></section>
+                    <section class="editor-panel" data-editor-panel="application"><article class="workspace-card"><div class="workspace-card-head"><h2>Data Pengajuan</h2><div class="editor-document-actions"><button type="button" class="btn btn-garis btn-kecil" data-document="request">Surat Permohonan</button><button type="button" class="btn btn-garis btn-kecil" data-document="statement">Surat Pernyataan</button></div></div><div class="editor-form-grid">
+                        <label>Tanggal<input type="date" class="input" data-editor-group="application" data-editor-field="date"></label><label>Jenis Pengajuan<select class="input" data-editor-group="application" data-editor-field="service"><option>Baru</option></select></label><label>Nomor Surat Permohonan<input class="input" data-editor-group="application" data-editor-field="requestNumber"></label><label>Tanggal Surat Permohonan<input type="date" class="input" data-editor-group="application" data-editor-field="requestDate"></label><label>Jenis Layanan<select class="input" data-editor-group="application" data-editor-field="serviceType"><option value="">Pilih jenis layanan</option><option>Self Declare</option><option>Self Declare (Halalmax)</option><option>Self Declare Mandiri</option></select></label><label>Jenis Produk<select class="input" data-editor-group="application" data-editor-field="productType"><option value="">Pilih jenis produk</option><option>Makanan</option><option>Minuman</option><option>Jasa penyediaan makanan</option></select></label><label>Nama Usaha / Merek Dagang<input class="input" data-editor-group="application" data-editor-field="brand"></label><label>Area Pemasaran<select class="input" data-editor-group="application" data-editor-field="market"><option value="">Pilih area pemasaran</option><option>Lokal</option><option>Nasional</option><option>Ekspor</option></select></label><label>Lokasi Pendamping<select class="input" data-editor-group="application" data-editor-field="province"><option value="">Pilih Provinsi</option><option>Jawa Barat</option><option>DKI Jakarta</option><option>Jawa Tengah</option><option>Jawa Timur</option></select></label><label>Lembaga Pendamping<select class="input" data-editor-group="application" data-editor-field="companion"><option value="">Pilih lembaga pendamping</option><option>LP3H</option><option>Mandiri</option></select></label><label>Pendamping<input class="input" data-editor-group="application" data-editor-field="mentor"></label>
+                    </div><div class="form-actions"><button type="button" class="btn btn-primer btn-kecil" data-save-editor>Simpan Perubahan</button></div><hr><h3>Kode Fasilitasi</h3><div class="workspace-alert" id="facilitationCodeNotice">Simpan data pengajuan terlebih dahulu. Lengkapi dan simpan data di atas sebelum mengisi Kode Fasilitasi.</div><label class="editor-code-field">Kode Daftar / Fasilitasi<select class="input" data-editor-group="application" data-editor-field="facilitationCode" id="facilitationCode" disabled><option value="">Pilih kode fasilitasi</option><option>Lainnya</option><option>Fasilitator</option></select></label><p class="editor-help">Kode unik yang diterbitkan BPJPH dan diberikan kepada fasilitator untuk mendaftarkan sertifikasi halal gratis.</p></article></section>
+                    <section class="editor-panel" data-editor-panel="facilities"><article class="workspace-card"><div class="workspace-card-head"><h2>Pabrik</h2><button type="button" class="btn btn-garis btn-kecil" data-add-record="factories">＋ Tambah</button></div><div class="workspace-table-wrap"><table class="workspace-table"><thead><tr><th>No</th><th>Nama</th><th>Alamat</th><th>Aksi</th></tr></thead><tbody id="factoryTable"></tbody></table></div></article><article class="workspace-card"><div class="workspace-card-head"><h2>Outlet</h2><button type="button" class="btn btn-garis btn-kecil" data-add-record="outlets">＋ Tambah</button></div><div class="workspace-table-wrap"><table class="workspace-table"><thead><tr><th>No</th><th>Nama</th><th>Alamat</th><th>Aksi</th></tr></thead><tbody id="outletTable"></tbody></table></div></article></section>
+                    <section class="editor-panel" data-editor-panel="materials"><article class="workspace-card"><div class="workspace-card-head"><h2>Daftar Nama Bahan dan Kemasan</h2><div class="editor-document-actions"><button type="button" class="btn btn-garis btn-kecil" data-add-record="materialUploads">↑ Upload</button><button type="button" class="btn btn-garis btn-kecil" data-add-record="materials">＋ Tambah</button></div></div><div class="declaration-box material-minimum"><b>Lengkapi syarat minimal bahan untuk lanjut ke tab Produk</b><p>Masih perlu <strong>3 Bahan, 1 Kemasan dan 1 Cleaning Agent</strong> lagi.</p><div class="material-picks"><span>◯ Bahan<br>0/3 · kurang 3</span><span>◯ Kemasan<br>0/1 · kurang 1</span><span>◯ Cleaning Agent<br>0/1 · kurang 1</span></div><small>Jumlah di atas hanya syarat minimal agar bisa mengisi tab Produk. Tetap masukkan semua bahan, kemasan, dan cleaning agent yang benar-benar dipakai dalam proses produksi.</small></div><div class="workspace-table-wrap"><table class="workspace-table"><thead><tr><th>No</th><th>Verifikasi Pendamping</th><th>Jenis Bahan</th><th>Nama Bahan</th><th>Kelompok</th><th>Merek</th><th>Aksi</th></tr></thead><tbody id="editorMaterialTable"></tbody></table></div><h3>Berkas Bahan</h3><div class="workspace-table-wrap"><table class="workspace-table"><thead><tr><th>No</th><th>Nama Berkas</th><th>Keterangan</th><th>Aksi</th></tr></thead><tbody id="materialUploadTable"></tbody></table></div></article></section>
+                    <section class="editor-panel" data-editor-panel="products"><article class="workspace-card"><div class="workspace-card-head"><h2>Daftar Produk</h2><button type="button" class="btn btn-garis btn-kecil" data-add-record="products">＋ Tambah</button></div><div class="workspace-table-wrap"><table class="workspace-table"><thead><tr><th>No</th><th>Nama Produk</th><th>Jenis</th><th>Foto</th><th>Aksi</th></tr></thead><tbody id="editorProductTable"></tbody></table></div></article></section>
+                    <section class="editor-panel" data-editor-panel="process"><article class="workspace-card"><div class="workspace-card-head"><h2>Proses Produksi Halal</h2><button type="button" class="btn btn-garis btn-kecil" data-add-record="processes">＋ Tambah</button></div><div class="workspace-table-wrap"><table class="workspace-table"><thead><tr><th>No</th><th>Tahap Proses</th><th>Uraian</th><th>Aksi</th></tr></thead><tbody id="editorProcessTable"></tbody></table></div><div class="form-actions"><button type="button" class="btn btn-primer btn-kecil" data-save-editor>Simpan Perubahan</button></div></article></section>
+                </div><aside class="editor-sidebar"><article class="workspace-card"><h3>Melacak</h3><div class="editor-tracking-row"><i class="editor-tracking-dot"></i><div><span class="workspace-badge">Draft</span><small id="editorTracking"></small><small>Draft</small></div></div></article></aside></div>
+            </section>
+            <div class="service-modal" id="editorModal" hidden><div class="service-dialog editor-modal-dialog" role="dialog" aria-modal="true"><div class="service-head"><div><h2 id="editorModalTitle">Tambah Data</h2><p id="editorModalDescription"></p><button type="button" class="btn btn-garis btn-kecil" id="downloadEditorTemplate" hidden>Unduh Template</button></div><button type="button" class="modal-close" id="closeEditorModal">×</button></div><form id="editorModalForm"><div class="service-body" id="editorModalFields"></div><div class="service-foot"><button type="button" class="btn btn-garis" id="cancelEditorModal">Batal</button><button type="submit" class="btn btn-primer" id="saveEditorModal">Tambah</button></div></form></div></div>
+
             <section class="workspace-card wizard" id="wizard" hidden>
                 <div class="workspace-card-head">
                     <div>
                         <h2 id="applicationNumber">Pengajuan Baru</h2>
-                        <span class="workspace-badge warning" id="applicationBadge">Draf</span>
                     </div>
-                    <span class="workspace-badge" id="savedIndicator">Tersimpan di browser</span>
                 </div>
-
-                <div class="wizard-progress" id="wizardProgress">
-                    <button type="button" class="wizard-step-button active" data-step="0"><span>1</span>Kuesioner</button>
-                    <button type="button" class="wizard-step-button" data-step="1"><span>2</span>Data Pengajuan</button>
-                    <button type="button" class="wizard-step-button" data-step="2"><span>3</span>Bahan</button>
-                    <button type="button" class="wizard-step-button" data-step="3"><span>4</span>Produk</button>
-                    <button type="button" class="wizard-step-button" data-step="4"><span>5</span>Proses PPH</button>
-                    <button type="button" class="wizard-step-button" data-step="5"><span>6</span>Pernyataan</button>
-                    <button type="button" class="wizard-step-button" data-step="6"><span>7</span>Kirim</button>
-                </div>
+                <nav class="wizard-progress" aria-label="Bagian pengajuan">
+                    <button type="button" class="wizard-step-button" data-step="1">Pengajuan</button>
+                    <button type="button" class="wizard-step-button" data-step="2">Bahan</button>
+                    <button type="button" class="wizard-step-button" data-step="3">Produk</button>
+                    <button type="button" class="wizard-step-button" data-step="4">Proses</button>
+                    <button type="button" class="wizard-step-button" data-step="5">Pernyataan</button>
+                    <button type="button" class="wizard-step-button" data-step="6">Pemeriksaan</button>
+                </nav>
 
                 <div class="wizard-panel active" data-panel="0">
-                    <h2>Kuesioner Self Declare</h2>
-                    <p class="wizard-intro">Jawab seluruh pertanyaan untuk memastikan usaha contoh memenuhi jalur Self Declare.</p>
+                    <div class="questionnaire-title"><h2>Kuesioner Self Declare</h2><button type="button" id="closeQuestionnaire" aria-label="Tutup kuisioner">×</button></div><div id="questionProgress" style="margin:10px 0 18px;color:var(--abu);font-size:12px">0 dari 7 terjawab <span style="display:block;height:4px;margin-top:8px;background:#e5e3e7;border-radius:99px"><i id="questionProgressBar" style="display:block;width:0;height:100%;background:var(--u700);border-radius:99px"></i></span></div>
+                    <p class="wizard-intro">Jawab semua pertanyaan berikut untuk memastikan usaha Anda memenuhi kriteria Self Declare.</p>
                     <div class="question-list">
-                        <div class="question">
-                            <strong>Apakah usaha termasuk kategori Usaha Mikro atau Kecil (UMK)?</strong>
-                            <div class="choice-row">
-                                <label><input type="radio" name="questionUmk" value="ya"> Ya</label>
-                                <label><input type="radio" name="questionUmk" value="tidak"> Tidak</label>
-                            </div>
-                        </div>
-                        <div class="question">
-                            <strong>Apakah bahan yang digunakan dapat dipastikan kehalalannya?</strong>
-                            <div class="choice-row">
-                                <label><input type="radio" name="questionMaterial" value="ya"> Ya</label>
-                                <label><input type="radio" name="questionMaterial" value="tidak"> Tidak</label>
-                            </div>
-                        </div>
-                        <div class="question">
-                            <strong>Apakah proses produksi sederhana dan dapat dipisahkan dari bahan tidak halal?</strong>
-                            <div class="choice-row">
-                                <label><input type="radio" name="questionProcess" value="ya"> Ya</label>
-                                <label><input type="radio" name="questionProcess" value="tidak"> Tidak</label>
-                            </div>
-                        </div>
-                        <div class="wizard-field">
-                            <label for="businessSelect">Pilih usaha contoh yang akan didaftarkan</label>
-                            <select id="businessSelect" class="input">
-                                <option value="">Pilih data usaha</option>
-                                @foreach (config('sihalal.nib_contoh') as $usaha)
-                                    <option value="{{ $usaha['nib'] }}" data-category="{{ $usaha['kategori'] }}" data-status="{{ $usaha['status'] }}">{{ $usaha['nama_perusahaan'] }} &mdash; {{ $usaha['nib'] }}</option>
-                                @endforeach
-                            </select>
-                            <small id="businessDescription">Gunakan salah satu NIB fiktif yang tersedia.</small>
-                        </div>
+                        @php($questions = ['Saya tidak pernah mendapatkan fasilitas sertifikasi halal sebelumnya', 'Aktivitas produksi yang dilakukan merupakan usaha rumahan (bukan usaha pabrikan)', 'Proses produksi menggunakan bahan-bahan halal. (contoh bahan halal: bahan bersertifikat halal atau bahan berasal dari alam)', 'Jika ada proses produksi produk lain yang menggunakan bahan non-halal, dilakukan pada tempat terpisah dan menggunakan alat yang berbeda.', 'Proses produksi tidak menggunakan bahan berbahaya (contoh bahan berbahaya tertuang dalam Peraturan BPOM Nomor 7 Tahun 2018)', 'Proses pengawetan produk sederhana dan tidak menggunakan kombinasi lebih dari 1 metode pengawetan', 'Proses produksi menggunakan peralatan manual/ semi otomatis'])
+                        @foreach ($questions as $index => $question)
+                            <div class="question"><div style="display:flex;align-items:flex-start;gap:12px"><span class="workspace-badge">{{ $index + 1 }}</span><strong style="margin:0;flex:1">{{ $question }}</strong><div class="choice-row"><label><input type="radio" name="question{{ $index + 1 }}" value="ya"> Ya</label><label><input type="radio" name="question{{ $index + 1 }}" value="tidak"> Tidak</label></div></div></div>
+                        @endforeach
+                        <select id="businessSelect" hidden><option value="{{ config('sihalal.nib_contoh.0.nib') }}" selected></option></select>
                     </div>
                 </div>
 
@@ -331,7 +371,7 @@
 
                 <div class="step-error" id="stepError" role="alert"></div>
                 <div class="wizard-actions">
-                    <button type="button" class="btn btn-garis" id="previousStep">Sebelumnya</button>
+                    <button type="button" class="btn btn-garis" id="previousStep">Batal</button>
                     <button type="button" class="btn btn-primer" id="nextStep">Simpan &amp; Lanjut</button>
                 </div>
             </section>
@@ -344,15 +384,37 @@
 <script>
     (function () {
         var storageKey = 'sim_sihalal_self_declare';
+        var submissionsKey = 'sim_sihalal_submissions';
+        var draftsKey = 'sim_sihalal_self_declare_drafts';
         var statusUrl = @json(route('simulasi.sihalal.status'));
         var businesses = @json(config('sihalal.nib_contoh'));
-        var state = readJson(storageKey);
         var account = readJson('sim_sihalal') || {};
         var profile = readJson('sim_sihalal_profil') || {};
-        var currentStep = state ? Number(state.step || 0) : 0;
+        var state = normalizeState(readJson(storageKey));
+        var currentStep = state ? (state.status === 'questionnaire' ? 0 : Math.max(1, Number(state.step || 1))) : 1;
+        var submissions = readJson(submissionsKey) || [];
+        var drafts = readJson(draftsKey) || [];
+        var currentSubmissionPage = 1;
+        var submissionPageSize = 10;
 
         function readJson(key) {
             try { return JSON.parse(sessionStorage.getItem(key) || 'null'); } catch (error) { return null; }
+        }
+
+        function normalizeState(value) {
+            if (!value) return value;
+            value.data = value.data || {};
+            value.data.responsible = value.data.responsible || { name: profile.penanggung_jawab_nama || '', phone: profile.penanggung_jawab_telepon || '', email: profile.penanggung_jawab_email || '' };
+            value.data.application = value.data.application || { date: value.createdAt || new Date().toISOString().slice(0, 10), service: 'Baru', requestNumber: '', requestDate: '', serviceType: 'Self Declare', productType: '', brand: '', market: '', companionType: '', companion: '', mentor: '', province: profile.pabrik_provinsi || '', district: profile.pabrik_kota || '', facilitationCode: value.data.facilitationCode || '' };
+            value.legal = value.legal || [];
+            value.supervisors = value.supervisors || [];
+            value.factories = value.factories || [];
+            value.outlets = value.outlets || [];
+            value.materials = value.materials || [];
+            value.materialUploads = value.materialUploads || [];
+            value.products = value.products || [];
+            value.processes = value.processes || [];
+            return value;
         }
 
         function createState() {
@@ -360,20 +422,31 @@
             var profileBusiness = businesses.find(function (item) { return item.nib === profile.nib; }) || null;
             return {
                 number: 'SD-' + new Date().getFullYear() + '-' + suffix,
-                status: 'draft',
-                step: 0,
-                questionnaire: { umk: '', material: '', process: '' },
+                createdAt: new Date().toLocaleDateString('id-ID'),
+                status: 'questionnaire',
+                step: 1,
+                questionnaire: { umk: '', material: '', process: '', answers: ['', '', '', '', '', '', ''] },
                 business: profileBusiness,
                 data: {
                     facilitationCode: '',
                     supervisorName: profile.penyelia_nama || '',
                     productCategory: '',
-                    businessAddress: profile.pabrik_alamat || profile.alamat || ''
+                    businessAddress: profile.pabrik_alamat || profile.alamat || '',
+                    responsible: { name: profile.penanggung_jawab_nama || '', phone: profile.penanggung_jawab_telepon || '', email: profile.penanggung_jawab_email || '' },
+                    application: { date: new Date().toISOString().slice(0, 10), service: 'Baru', requestNumber: '', requestDate: '', serviceType: 'Self Declare', productType: '', brand: '', market: '', companionType: '', companion: '', mentor: '', province: profile.pabrik_provinsi || '', district: profile.pabrik_kota || '', facilitationCode: '' }
                 },
                 documents: { request: false, statement: false },
                 materials: [],
+                materialUploads: [],
                 products: [],
                 processes: [],
+                legal: [
+                    { type: 'NIB', number: profile.nib || '-', date: '', validity: '-', issuer: 'BKPM' },
+                    { type: 'NPWP', number: profile.npwp || '-', date: '', validity: '-', issuer: 'DITJEN PAJAK' }
+                ],
+                supervisors: profile.penyelia_nama ? [{ name: profile.penyelia_nama, ktp: profile.penyelia_ktp || '-', contact: profile.penyelia_telepon || '-', certificate: profile.penyelia_sertifikat || '-', sk: profile.penyelia_sk || '-' }] : [],
+                factories: profile.pabrik_nama ? [{ name: profile.pabrik_nama, address: profile.pabrik_alamat || '-', status: profile.pabrik_status || 'Milik Sendiri' }] : [],
+                outlets: profile.outlet_nama ? [{ name: profile.outlet_nama, address: profile.outlet_alamat || '-' }] : [],
                 declaration: { agreed: false, pledgeDownloaded: false },
                 submittedAt: null
             };
@@ -383,8 +456,261 @@
             state.step = currentStep;
             sessionStorage.setItem(storageKey, JSON.stringify(state));
             var indicator = document.getElementById('savedIndicator');
-            indicator.textContent = 'Tersimpan di browser';
-            indicator.className = 'workspace-badge success';
+            if (indicator) {
+                indicator.textContent = 'Tersimpan di browser';
+                indicator.className = 'workspace-badge success';
+            }
+            if (state.status !== 'questionnaire') {
+                var savedDraftIndex = drafts.findIndex(function (item) { return item.number === state.number; });
+                if (savedDraftIndex === -1) drafts.push(state); else drafts[savedDraftIndex] = state;
+                sessionStorage.setItem(draftsKey, JSON.stringify(drafts));
+                var existing = submissions.find(function (item) { return item.number === state.number; });
+                var row = { number: state.number, date: state.createdAt || new Date().toLocaleDateString('id-ID'), business: state.business ? state.business.nama_perusahaan : (profile.nama_usaha || '-'), product: state.data.productCategory || '-', status: state.status === 'submitted' ? 'Diajukan' : 'Draft PU' };
+                if (existing) Object.assign(existing, row); else submissions.push(row);
+                sessionStorage.setItem(submissionsKey, JSON.stringify(submissions));
+                renderSubmissionRows();
+            }
+        }
+
+        function renderSubmissionRows() { var body = document.getElementById('submissionRows'); if (!body) return; var query = (document.getElementById('submissionSearch') ? document.getElementById('submissionSearch').value : '').toLowerCase(); var rows = submissions.filter(function (item) { return [item.number, item.business, item.product, item.status].join(' ').toLowerCase().indexOf(query) !== -1; }); body.replaceChildren(); if (rows.length === 0) { var empty = document.createElement('tr'); var cell = document.createElement('td'); cell.colSpan = 7; cell.className = 'submission-empty-cell'; cell.textContent = 'Belum ada pengajuan.'; empty.appendChild(cell); body.appendChild(empty); return; } rows.forEach(function (item, index) { var row = document.createElement('tr'); [String(index + 1), item.number || '-', item.date || '-', item.business || '-', item.product || '-'].forEach(function (value) { var cell = document.createElement('td'); cell.textContent = value; row.appendChild(cell); }); var status = document.createElement('td'); var badge = document.createElement('span'); badge.className = 'workspace-badge warning'; badge.textContent = item.status || 'Draft PU'; status.appendChild(badge); row.appendChild(status); var action = document.createElement('td'); action.innerHTML = '<details class="submission-menu"><summary aria-label="Aksi pengajuan">⋮</summary><div><button type="button" data-submission-action="detail" data-number="' + item.number + '">Lihat Detail</button><button type="button" data-submission-action="edit" data-number="' + item.number + '">Ubah</button><button type="button" data-submission-action="delete" data-number="' + item.number + '">Hapus</button></div></details>'; row.appendChild(action); body.appendChild(row); }); }
+
+        function renderSubmissionRows() {
+            var body = document.getElementById('submissionRows');
+            if (!body) return;
+            var query = (document.getElementById('submissionSearch').value || '').toLowerCase();
+            var filtered = submissions.filter(function (item) { return [item.number, item.business, item.product, item.status].join(' ').toLowerCase().indexOf(query) !== -1; });
+            var pageCount = Math.max(1, Math.ceil(filtered.length / submissionPageSize));
+            currentSubmissionPage = Math.min(currentSubmissionPage, pageCount);
+            var start = (currentSubmissionPage - 1) * submissionPageSize;
+            var pageItems = filtered.slice(start, start + submissionPageSize);
+            body.replaceChildren();
+            if (!filtered.length) { var empty = document.createElement('tr'); var cell = createCell('Belum ada pengajuan.'); cell.colSpan = 7; cell.className = 'submission-empty-cell'; empty.appendChild(cell); body.appendChild(empty); }
+            pageItems.forEach(function (item, index) {
+                var row = document.createElement('tr');
+                [String(start + index + 1), item.number || '-', item.date || '-', item.business || '-', item.product || '-'].forEach(function (value) { row.appendChild(createCell(value)); });
+                var statusCell = document.createElement('td'); var badge = document.createElement('span'); badge.className = 'workspace-badge warning'; badge.textContent = item.status || 'Draft PU'; statusCell.appendChild(badge); row.appendChild(statusCell);
+                var actionCell = document.createElement('td'); actionCell.innerHTML = '<details class="submission-menu"><summary aria-label="Aksi pengajuan">⋮</summary><div><button type="button" data-submission-action="detail" data-number="' + item.number + '">Lihat Detail</button><button type="button" data-submission-action="edit" data-number="' + item.number + '">Ubah</button><button type="button" data-submission-action="delete" data-number="' + item.number + '">Hapus</button></div></details>'; row.appendChild(actionCell); body.appendChild(row);
+            });
+            document.getElementById('pageSummary').textContent = filtered.length ? (start + 1) + '–' + Math.min(start + submissionPageSize, filtered.length) + ' dari ' + filtered.length : '0–0 dari 0';
+            document.getElementById('firstPage').disabled = currentSubmissionPage === 1;
+            document.getElementById('previousPage').disabled = currentSubmissionPage === 1;
+            document.getElementById('nextPage').disabled = currentSubmissionPage === pageCount;
+            document.getElementById('lastPage').disabled = currentSubmissionPage === pageCount;
+        }
+
+        function renderDetails() {
+            if (!state) return;
+            document.getElementById('detailNumber').textContent = 'Nomor Pengajuan: ' + state.number;
+            document.getElementById('detailStatus').textContent = state.status === 'submitted' ? 'Diajukan' : 'Draft PU';
+            document.getElementById('detailTracking').textContent = state.status === 'submitted' ? 'Dalam pemeriksaan' : 'Draft PU';
+            document.getElementById('detailNumberValue').textContent = state.number;
+            var application = state.data.application || {};
+            document.getElementById('detailDate').textContent = application.date || state.createdAt || '-';
+            document.getElementById('detailRequestNumber').textContent = application.requestNumber || '-';
+            document.getElementById('detailRequestDate').textContent = application.requestDate || '-';
+            document.getElementById('detailServiceType').textContent = application.serviceType || 'Self Declare';
+            document.getElementById('detailProductType').textContent = application.productType || state.data.productCategory || '-';
+            document.getElementById('detailBrand').textContent = application.brand || '-';
+            document.getElementById('detailMarket').textContent = application.market || '-';
+            document.getElementById('detailMentor').textContent = application.mentor || '-';
+            document.getElementById('detailCompanion').textContent = application.companion || '-';
+            document.getElementById('detailBusiness').textContent = state.business ? state.business.nama_perusahaan : (profile.nama_usaha || '-');
+            document.getElementById('detailAddress').textContent = profile.alamat || (state.business ? state.business.alamat : '-');
+            document.getElementById('detailCity').textContent = profile.pabrik_kota || '-';
+            document.getElementById('detailProvince').textContent = profile.pabrik_provinsi || '-';
+            document.getElementById('detailPostal').textContent = profile.pabrik_kodepos || '-';
+            document.getElementById('detailCountry').textContent = profile.negara || 'Indonesia';
+            document.getElementById('detailPhone').textContent = profile.penanggung_jawab_telepon || '-';
+            document.getElementById('detailEmail').textContent = profile.penanggung_jawab_email || '-';
+            document.getElementById('detailBusinessType').textContent = profile.jenis_badan_usaha || '-';
+            document.getElementById('detailBusinessScale').textContent = profile.skala || '-';
+            document.getElementById('detailScale').textContent = profile.kategori || 'UMK';
+            document.getElementById('detailCapital').textContent = 'Rp ' + Number(profile.modal_dasar || 0).toLocaleString('id-ID');
+            document.getElementById('detailOrigin').textContent = profile.asal_usaha || 'Dalam Negeri';
+            document.getElementById('detailResponsibleName').textContent = state.data.responsible.name || profile.penanggung_jawab_nama || '-';
+            document.getElementById('detailResponsiblePhone').textContent = state.data.responsible.phone || profile.penanggung_jawab_telepon || '-';
+            document.getElementById('detailResponsibleEmail').textContent = state.data.responsible.email || profile.penanggung_jawab_email || '-';
+            renderSummaryTable('detailLegalRows', state.legal || [], ['type', 'number', 'date', 'validity', 'issuer']);
+            renderSummaryTable('detailFactoryRows', state.factories || [], ['name', 'address']);
+            renderSummaryTable('detailOutletRows', state.outlets || [], ['name', 'address']);
+            renderSummaryTable('detailSupervisorRows', state.supervisors || [], ['name', 'ktp', 'contact', 'certificate']);
+            var kbli = document.getElementById('detailKbli');
+            if (kbli) { var selectedKbli = Array.from(kbli.options).find(function (option) { return option.textContent.trim() === state.data.productCategory; }); kbli.value = state.data.kbli || (selectedKbli ? selectedKbli.value : ''); }
+            document.getElementById('sideRegistrationDate').textContent = application.date || '-';
+            document.getElementById('sideRegistrationPlace').textContent = application.province || profile.pabrik_provinsi || '-';
+            document.getElementById('sideStatus').textContent = state.status === 'submitted' ? 'Diajukan' : 'Draft PU';
+            document.getElementById('detailFormStatus').textContent = '3 dari 9 dokumen tersedia';
+            document.getElementById('detailTrackingMeta').textContent = (application.date || state.createdAt || '-') + ' · ' + (state.data.responsible && state.data.responsible.email ? state.data.responsible.email : (profile.penanggung_jawab_email || ''));
+            var downloads = [
+                ['Surat Permohonan', true, 'request'], ['Surat Pernyataan', true, 'statement'], ['Ikrar', false], ['Hasil Verbal', false], ['Rekomendasi', false], ['STTD', false], ['Sertifikasi Halal', false], ['Laporan Pendampingan', false], ['SJPH', true, 'sjph']
+            ];
+            var downloadList = document.getElementById('detailDownloadList');
+            downloadList.replaceChildren();
+            downloads.forEach(function (documentItem) {
+                var row = document.createElement('div'); row.className = 'download-item';
+                var label = document.createElement('span'); label.textContent = '▤  ' + documentItem[0];
+                var action = document.createElement('button'); action.type = 'button'; action.className = 'btn btn-garis btn-kecil';
+                if (documentItem[1]) { action.textContent = '↓ Unduh'; if (documentItem[2] !== 'sjph') action.dataset.document = documentItem[2]; }
+                else { action.textContent = 'Belum tersedia'; action.disabled = true; }
+                row.append(label, action); downloadList.appendChild(row);
+            });
+            document.getElementById('detailMaterials').textContent = state.materials.length ? state.materials.map(function (item) { return item.name + ' (' + item.type + ')'; }).join(', ') : 'Belum ada bahan.';
+            renderSummaryTable('detailProductRows', state.products || [], ['name', 'photo', 'materialCount']);
+            document.getElementById('detailProcesses').textContent = state.processes.length ? state.processes.map(function (item, index) { return (index + 1) + '. ' + item.name; }).join(' · ') : '-';
+        }
+
+        function renderSummaryTable(id, records, fields) {
+            var body = document.getElementById(id);
+            body.replaceChildren();
+            if (!records.length) { var empty = document.createElement('tr'); var cell = createCell('Belum ada data.'); cell.colSpan = fields.length + 1; cell.className = 'workspace-table-empty'; empty.appendChild(cell); body.appendChild(empty); return; }
+            records.forEach(function (record, index) { var row = document.createElement('tr'); row.appendChild(createCell(String(index + 1))); fields.forEach(function (field) { row.appendChild(createCell(record[field] || '-')); }); body.appendChild(row); });
+        }
+
+        function showDetails() {
+            renderDetails();
+            document.getElementById('emptyState').hidden = true;
+            document.getElementById('submittedState').hidden = true;
+            document.getElementById('wizard').hidden = true;
+            document.getElementById('applicationEditor').hidden = true;
+            document.getElementById('detailState').hidden = false;
+            document.getElementById('selfDeclareHeading').hidden = true;
+            document.getElementById('simulationNotice').hidden = true;
+            document.querySelector('.sim-banner').hidden = true;
+        }
+
+        function showEditor(step) {
+            if (!state) return;
+            document.getElementById('detailState').hidden = true;
+            document.getElementById('emptyState').hidden = true;
+            document.getElementById('selfDeclareHeading').hidden = true;
+            document.getElementById('simulationNotice').hidden = true;
+            document.querySelector('.sim-banner').hidden = true;
+            document.getElementById('wizard').hidden = true;
+            document.getElementById('applicationEditor').hidden = false;
+            document.getElementById('editorStatus').textContent = state.status === 'submitted' ? 'Diajukan' : 'Draft PU';
+            var trackingDate = state.createdAt ? new Date(state.createdAt).toLocaleString('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '-';
+            var trackingEmail = (state.data.responsible && state.data.responsible.email) || profile.penanggung_jawab_email || '-';
+            if (trackingEmail.indexOf('@') !== -1) { var emailParts = trackingEmail.split('@'); trackingEmail = emailParts[0].slice(0, 2) + '********@' + emailParts[1]; }
+            document.getElementById('editorTracking').textContent = trackingDate + ' · ' + trackingEmail;
+            renderEditor();
+            var tab = typeof step === 'string' ? step : ({ 1: 'business', 2: 'application', 3: 'facilities', 4: 'materials', 5: 'products', 6: 'process' }[step] || 'business');
+            setEditorTab(tab);
+        }
+
+        function setEditorTab(tab) {
+            document.querySelectorAll('[data-editor-panel]').forEach(function (panel) { panel.classList.toggle('active', panel.dataset.editorPanel === tab); });
+            document.querySelectorAll('[data-editor-tab]').forEach(function (button) { button.classList.toggle('active', button.dataset.editorTab === tab); });
+            saveState();
+        }
+
+        function renderEditor() {
+            state.data.responsible = state.data.responsible || { name: profile.penanggung_jawab_nama || '', phone: profile.penanggung_jawab_telepon || '', email: profile.penanggung_jawab_email || '' };
+            state.data.application = state.data.application || {};
+            ['legal', 'supervisors', 'factories', 'outlets', 'materials', 'products', 'processes'].forEach(function (key) { state[key] = state[key] || []; });
+            document.querySelectorAll('[data-editor-group][data-editor-field]').forEach(function (input) { input.value = (state.data[input.dataset.editorGroup] || {})[input.dataset.editorField] || ''; });
+            var facilitationCode = document.getElementById('facilitationCode');
+            facilitationCode.disabled = !state.data.application.saved;
+            document.getElementById('facilitationCodeNotice').hidden = !!state.data.application.saved;
+            updateDistrictOptions(document.querySelector('[data-editor-group="application"][data-editor-field="district"]'), state.data.application.province, state.data.application.district);
+            var profileRows = [
+                ['Nama Pelaku Usaha', profile.nama_perusahaan || (state.business && state.business.nama_perusahaan) || '-'], ['Alamat', profile.alamat || (state.business && state.business.alamat) || '-'],
+                ['Kota/Kabupaten', profile.pabrik_kota || '-'], ['Provinsi', profile.pabrik_provinsi || '-'], ['Kode Pos', profile.pabrik_kodepos || '-'],
+                ['Negara', profile.negara || 'Indonesia'], ['Telepon', profile.penanggung_jawab_telepon || '-'], ['Email', profile.penanggung_jawab_email || '-'],
+                ['Jenis Badan Usaha', profile.jenis_badan_usaha || '-'], ['Tingkat Usaha', profile.kategori || 'UMK'], ['Skala Usaha', profile.skala || '-'], ['Modal Dasar', profile.modal_dasar || 'Rp 0']
+            ];
+            var summary = document.getElementById('editorBusinessSummary');
+            summary.replaceChildren();
+            profileRows.forEach(function (item) { var cell = document.createElement('div'); var label = document.createElement('small'); label.textContent = item[0]; var value = document.createElement('strong'); value.textContent = item[1]; cell.append(label, value); summary.appendChild(cell); });
+            renderEditorTables();
+        }
+
+        function renderEditorTables() {
+            var configs = [
+                ['legal', 'legalTable', ['type', 'number', 'date', 'validity', 'issuer']], ['supervisors', 'supervisorTable', ['name', 'ktp', 'contact', 'certificate', 'sk']],
+                ['factories', 'factoryTable', ['name', 'address']], ['outlets', 'outletTable', ['name', 'address']], ['materials', 'editorMaterialTable', ['type', 'name', 'brand', 'producer', 'status']],
+                ['products', 'editorProductTable', ['name', 'type', 'photo']], ['processes', 'editorProcessTable', ['name', 'description']], ['materialUploads', 'materialUploadTable', ['file', 'note']]
+            ];
+            configs.forEach(function (config) {
+                var body = document.getElementById(config[1]);
+                body.replaceChildren();
+                var records = state[config[0]] || [];
+                if (!records.length) { var empty = document.createElement('tr'); var cell = document.createElement('td'); cell.colSpan = config[2].length + 2; cell.className = 'workspace-table-empty'; cell.textContent = 'Belum ada data.'; empty.appendChild(cell); body.appendChild(empty); return; }
+                records.forEach(function (record, index) { var row = document.createElement('tr'); row.appendChild(createCell(String(index + 1))); config[2].forEach(function (key) { row.appendChild(createCell(record[key] || '-')); }); var action = document.createElement('td'); var remove = document.createElement('button'); remove.type = 'button'; remove.className = 'workspace-icon-button'; remove.textContent = '×'; remove.setAttribute('aria-label', 'Hapus'); remove.dataset.recordCollection = config[0]; remove.dataset.recordIndex = String(index); action.appendChild(remove); row.appendChild(action); body.appendChild(row); });
+            });
+        }
+
+        function updateDistrictOptions(select, province, selected) {
+            if (!select) return;
+            var districtsByProvince = { 'Jawa Barat': ['Kabupaten Bogor', 'Kota Bogor', 'Kota Bandung', 'Kabupaten Bandung'], 'DKI Jakarta': ['Jakarta Selatan', 'Jakarta Timur', 'Jakarta Barat'], 'Jawa Tengah': ['Kota Semarang', 'Kabupaten Semarang'], 'Jawa Timur': ['Kota Surabaya', 'Kabupaten Malang'], Banten: ['Kota Tangerang', 'Kabupaten Serang'], 'Sumatera Utara': ['Kota Medan', 'Kabupaten Deli Serdang'] };
+            var choices = districtsByProvince[province] || [];
+            select.replaceChildren();
+            var placeholder = document.createElement('option'); placeholder.value = ''; placeholder.textContent = province ? 'Pilih Kabupaten/Kota' : 'Pilih Provinsi dahulu'; select.appendChild(placeholder);
+            choices.forEach(function (district) { var option = document.createElement('option'); option.value = district; option.textContent = district; select.appendChild(option); });
+            select.disabled = !province;
+            select.value = choices.indexOf(selected) !== -1 ? selected : '';
+        }
+
+        function openEditorModal(collection) {
+            var common = { factories: [['Nama Pabrik', 'name'], ['Status Pabrik', 'status', 'select', ['Milik Sendiri', 'Maklon', 'Lainnya']], ['Alamat Pabrik', 'address'], ['Provinsi', 'province'], ['Kab/Kota', 'district'], ['Kecamatan', 'subdistrict'], ['Desa/Kelurahan', 'village']], outlets: [['Nama Outlet', 'name'], ['Alamat Outlet', 'address'], ['Provinsi', 'province'], ['Kab/Kota', 'district'], ['Kecamatan', 'subdistrict'], ['Desa/Kelurahan', 'village']], legal: [['Jenis Dokumen', 'type', 'select', ['NIB', 'NPWP', 'IUMK', 'IUI', 'SIUP', 'API', 'Lainnya', 'NIB Importir', 'NIK']], ['Nomor Dokumen', 'number'], ['Instansi Penerbit', 'issuer'], ['Tanggal Dokumen', 'date', 'date'], ['Masa Berlaku', 'validity', 'date']], supervisors: [['Nama Penyelia', 'name'], ['No. KTP', 'ktp'], ['No. Kontak', 'contact'], ['Nomor Sertifikat', 'certificate'], ['Tanggal Sertifikat', 'certificateDate', 'date'], ['Nomor SK', 'sk'], ['Tanggal SK', 'skDate', 'date']], materials: [['Jenis Bahan', 'type', 'select', ['Bahan Baku', 'Bahan Tambahan', 'Bahan Penolong', 'Kemasan', 'Cleaning Agent']], ['Nama Bahan', 'name'], ['Merek', 'brand'], ['Produsen', 'producer'], ['Status Bahan', 'status', 'select', ['Bersertifikat Halal', 'Tidak wajib bersertifikat', 'Belum diisi']]], products: [['Nama Produk', 'name'], ['Jenis Produk', 'type', 'select', ['Makanan', 'Minuman', 'Lainnya']], ['Merek / Varian', 'variant'], ['Foto Produk', 'photo', 'file']], processes: [['Tahap Proses', 'name'], ['Uraian Proses', 'description', 'textarea']] };
+            var provinces = ['Jawa Barat', 'DKI Jakarta', 'Jawa Tengah', 'Jawa Timur', 'Banten', 'Sumatera Utara'];
+            var districts = ['Kabupaten Bogor', 'Kota Bogor', 'Kota Bandung', 'Kabupaten Bandung', 'Jakarta Selatan'];
+            common.factories[3].push('select', provinces); common.factories[4].push('select', districts);
+            common.outlets[2].push('select', provinces); common.outlets[3].push('select', districts);
+            common.materials.push(['Dokumen Bahan', 'document', 'file']);
+            var titles = { legal: 'Tambah Data Aspek Legal', supervisors: 'Tambah Data Penyelia Halal', factories: 'Tambah Data Pabrik', outlets: 'Tambah Data Outlet', materials: 'Tambah Data Bahan', products: 'Tambah Data Produk', processes: 'Tambah Proses Produksi Halal' };
+            common.materialUploads = [['Unggah File Bahan', 'file', 'file'], ['Keterangan', 'note']];
+            titles.materialUploads = 'Unggah Bahan';
+            document.getElementById('editorModalTitle').textContent = titles[collection];
+            document.getElementById('editorModalDescription').textContent = collection === 'materialUploads' ? 'Unggah berkas bahan pendukung usaha.' : 'Lengkapi informasi sesuai dokumen usaha.';
+            document.getElementById('downloadEditorTemplate').hidden = collection !== 'materialUploads';
+            document.getElementById('editorModalFields').replaceChildren();
+            editorModalCollection = collection;
+            common[collection].forEach(function (field) {
+                var label = document.createElement('label'); label.className = 'editor-modal-field'; label.textContent = field[0];
+                var input;
+                if (field[2] === 'select') { input = document.createElement('select'); field[3].forEach(function (option) { var choice = document.createElement('option'); choice.textContent = option; choice.value = option; input.appendChild(choice); }); }
+                else if (field[2] === 'textarea') input = document.createElement('textarea'); else input = document.createElement('input');
+                if (input.tagName === 'INPUT') input.type = field[2] === 'date' ? 'date' : (field[2] === 'file' ? 'file' : 'text'); input.dataset.modalField = field[1]; input.required = field[1] === 'name' || field[1] === 'type' || (collection === 'materialUploads' && field[1] === 'file'); label.appendChild(input); document.getElementById('editorModalFields').appendChild(label);
+            });
+            document.getElementById('editorModal').hidden = false;
+        }
+
+        function closeEditorModal() { document.getElementById('editorModal').hidden = true; document.getElementById('editorModalForm').reset(); }
+
+        var editorModalCollection = '';
+
+        function saveEditorField(event) {
+            if (!state) return;
+            var input = event.currentTarget;
+            var group = input.dataset.editorGroup;
+            var field = input.dataset.editorField;
+            state.data[group] = state.data[group] || {};
+            state.data[group][field] = input.value;
+            input.classList.remove('editor-invalid');
+            if (group === 'application' && field === 'productType' && input.value) state.data.productCategory = input.value;
+            if (group === 'application' && field === 'facilitationCode') state.data.facilitationCode = input.value;
+            saveState();
+        }
+
+        function saveEditorSection() {
+            var activePanel = document.querySelector('[data-editor-panel].active');
+            var requiredFields = activePanel && activePanel.dataset.editorPanel === 'application'
+                ? ['requestNumber', 'requestDate', 'serviceType', 'productType', 'brand', 'market', 'companion', 'mentor', 'province']
+                : (activePanel && activePanel.dataset.editorPanel === 'business' ? ['name', 'phone', 'email'] : []);
+            var missing = [];
+            requiredFields.forEach(function (field) {
+                var input = activePanel.querySelector('[data-editor-field="' + field + '"]');
+                if (input && !input.value.trim()) { input.classList.add('editor-invalid'); missing.push(input); }
+            });
+            if (missing.length) { missing[0].focus(); tampilkanToast('Lengkapi semua data wajib pada bagian ini.'); return; }
+            if (activePanel && activePanel.dataset.editorPanel === 'application') {
+                state.data.application.saved = true;
+                document.getElementById('facilitationCode').disabled = false;
+                document.getElementById('facilitationCodeNotice').hidden = true;
+            }
+            saveState();
+            renderDetails();
+            tampilkanToast('Perubahan berhasil disimpan.');
         }
 
         function accountCanApply() {
@@ -406,16 +732,23 @@
                 notice.hidden = false;
                 document.getElementById('startApplication').disabled = true;
             }
+            renderSubmissionRows();
             if (!state) return;
-            document.getElementById('emptyState').hidden = true;
             if (state.status === 'submitted') {
+                document.getElementById('emptyState').hidden = true;
                 document.getElementById('submittedState').hidden = false;
                 return;
             }
-            document.getElementById('wizard').hidden = false;
             restoreForm();
             renderAll();
-            showStep(currentStep);
+            if (state.status === 'questionnaire') {
+                document.getElementById('emptyState').hidden = true;
+                document.getElementById('wizard').classList.add('questionnaire-mode');
+                document.getElementById('wizard').hidden = false;
+                showStep(0);
+            } else {
+                showDetails();
+            }
         }
 
         function selectedValue(name) {
@@ -430,6 +763,7 @@
 
         function captureStep(step) {
             if (step === 0) {
+                state.questionnaire.answers = Array.from({ length: 7 }, function (_, index) { return selectedValue('question' + (index + 1)); });
                 state.questionnaire.umk = selectedValue('questionUmk');
                 state.questionnaire.material = selectedValue('questionMaterial');
                 state.questionnaire.process = selectedValue('questionProcess');
@@ -448,6 +782,7 @@
         }
 
         function restoreForm() {
+            (state.questionnaire.answers || []).forEach(function (value, index) { checkRadio('question' + (index + 1), value); });
             checkRadio('questionUmk', state.questionnaire.umk);
             checkRadio('questionMaterial', state.questionnaire.material);
             checkRadio('questionProcess', state.questionnaire.process);
@@ -470,8 +805,10 @@
 
         function validationMessage(step) {
             if (step === 0) {
-                if (!state.questionnaire.umk || !state.questionnaire.material || !state.questionnaire.process || !state.business) return 'Jawab seluruh kuesioner dan pilih usaha contoh.';
-                if (state.questionnaire.umk !== 'ya' || state.questionnaire.material !== 'ya' || state.questionnaire.process !== 'ya') return 'Jawaban belum memenuhi kriteria jalur Self Declare.';
+                var answers = state.questionnaire.answers || [];
+                if (answers.length !== 7 || answers.some(function (answer) { return !answer; })) return 'Jawab seluruh 7 pertanyaan terlebih dahulu.';
+                if (answers.some(function (answer) { return answer !== 'ya'; })) return 'Jawaban belum memenuhi kriteria jalur Self Declare.';
+                if (!state.business) state.business = businesses[0];
                 if (state.business.kategori !== 'UMK') return 'Usaha Non UMK harus menggunakan jalur reguler.';
                 if (state.business.status !== 'tersedia') return 'NIB contoh tersebut sudah digunakan. Pilih usaha lain.';
             }
@@ -496,8 +833,19 @@
             error.classList.toggle('show', Boolean(message));
         }
 
+        function updateQuestionProgress() {
+            var answers = Array.from({ length: 7 }, function (_, index) { return selectedValue('question' + (index + 1)); });
+            var answered = answers.filter(Boolean).length;
+            document.getElementById('questionProgress').firstChild.textContent = answered + ' dari 7 terjawab ';
+            document.getElementById('questionProgressBar').style.width = ((answered / 7) * 100) + '%';
+        }
+
+        function openServiceModal() { document.getElementById('wizard').hidden = true; document.getElementById('serviceModal').hidden = false; }
+        function closeServiceModal() { document.getElementById('serviceModal').hidden = true; if (state && state.status === 'questionnaire') { document.getElementById('wizard').classList.add('questionnaire-mode'); document.getElementById('wizard').hidden = false; return; } document.getElementById('wizard').hidden = true; document.getElementById('emptyState').hidden = false; document.getElementById('selfDeclareHeading').hidden = false; }
+        function cancelApplication() { if (state && state.number) { submissions = submissions.filter(function (item) { return item.number !== state.number; }); sessionStorage.setItem(submissionsKey, JSON.stringify(submissions)); } sessionStorage.removeItem(storageKey); state = null; document.getElementById('wizard').hidden = true; document.getElementById('serviceModal').hidden = true; document.getElementById('emptyState').hidden = false; document.getElementById('selfDeclareHeading').hidden = false; renderSubmissionRows(); }
+
         function showStep(step) {
-            currentStep = Math.max(0, Math.min(6, step));
+            currentStep = Math.max(document.getElementById('wizard').classList.contains('questionnaire-mode') ? 0 : 1, Math.min(6, step));
             document.querySelectorAll('.wizard-panel').forEach(function (panel) {
                 panel.classList.toggle('active', Number(panel.dataset.panel) === currentStep);
             });
@@ -506,11 +854,14 @@
                 button.classList.toggle('active', buttonStep === currentStep);
                 button.classList.toggle('done', buttonStep < currentStep && validationMessage(buttonStep) === '');
             });
-            document.getElementById('previousStep').disabled = currentStep === 0;
+            document.getElementById('previousStep').disabled = false;
+            document.getElementById('previousStep').textContent = document.getElementById('wizard').dataset.mode === 'edit' ? 'Kembali ke Detail' : (document.getElementById('wizard').classList.contains('questionnaire-mode') || currentStep === 1 ? 'Batal' : 'Sebelumnya');
+            document.getElementById('nextStep').textContent = document.getElementById('wizard').classList.contains('questionnaire-mode') || document.getElementById('wizard').dataset.mode === 'edit' ? 'Simpan' : 'Simpan & Lanjut';
             document.getElementById('nextStep').hidden = currentStep === 6;
             setError('');
             if (currentStep === 3) renderMaterialPicks();
             if (currentStep === 6) renderReview();
+            updateQuestionProgress();
             saveState();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
@@ -688,25 +1039,34 @@
         document.getElementById('startApplication').addEventListener('click', function () {
             if (!accountCanApply() || !profileCanApply()) return;
             state = createState();
+            delete document.getElementById('wizard').dataset.mode;
+            state.status = 'questionnaire';
             currentStep = 0;
             document.getElementById('emptyState').hidden = true;
+            document.getElementById('wizard').classList.add('questionnaire-mode');
             document.getElementById('wizard').hidden = false;
             restoreForm();
             renderAll();
             showStep(0);
         });
 
+        document.getElementById('submissionSearch').addEventListener('input', renderSubmissionRows);
+        document.getElementById('pageSize').addEventListener('change', function () { submissionPageSize = Number(this.value); currentSubmissionPage = 1; renderSubmissionRows(); });
+        document.getElementById('firstPage').addEventListener('click', function () { currentSubmissionPage = 1; renderSubmissionRows(); });
+        document.getElementById('previousPage').addEventListener('click', function () { currentSubmissionPage = Math.max(1, currentSubmissionPage - 1); renderSubmissionRows(); });
+        document.getElementById('nextPage').addEventListener('click', function () { currentSubmissionPage += 1; renderSubmissionRows(); });
+        document.getElementById('lastPage').addEventListener('click', function () { var query = document.getElementById('submissionSearch').value.toLowerCase(); var count = submissions.filter(function (item) { return [item.number, item.business, item.product, item.status].join(' ').toLowerCase().indexOf(query) !== -1; }).length; currentSubmissionPage = Math.max(1, Math.ceil(count / submissionPageSize)); renderSubmissionRows(); });
+
         document.getElementById('businessSelect').addEventListener('change', function () {
             state.business = businesses.find(function (item) { return item.nib === this.value; }, this) || null;
             var description = document.getElementById('businessDescription');
-            description.textContent = state.business ? state.business.skenario : 'Gunakan salah satu NIB fiktif yang tersedia.';
+            if (description) description.textContent = state.business ? state.business.skenario : 'Gunakan salah satu NIB fiktif yang tersedia.';
             syncBusinessFields();
             saveState();
         });
 
         document.querySelectorAll('[data-document]').forEach(function (button) {
             button.addEventListener('click', function () {
-                captureStep(1);
                 var type = button.dataset.document;
                 state.documents[type] = true;
                 var title = type === 'request' ? 'Surat Permohonan Self Declare' : 'Surat Pernyataan Pelaku Usaha';
@@ -714,6 +1074,7 @@
                 downloadText(filename, title, 'Nomor Pengajuan: ' + state.number + '\nUsaha: ' + (state.business ? state.business.nama_perusahaan : '-') + '\nDokumen simulasi, bukan dokumen resmi.');
                 saveState();
                 renderDocuments();
+                renderDetails();
                 tampilkanToast(title + ' berhasil dibentuk.');
             });
         });
@@ -800,18 +1161,76 @@
         });
 
         document.getElementById('previousStep').addEventListener('click', function () {
+            if (document.getElementById('wizard').dataset.mode === 'edit') { captureStep(currentStep); showDetails(); return; }
+            if (document.getElementById('wizard').classList.contains('questionnaire-mode') || currentStep <= 1) { cancelApplication(); return; }
             captureStep(currentStep);
             showStep(currentStep - 1);
         });
 
         document.getElementById('nextStep').addEventListener('click', function () {
-            if (validateStep(currentStep, true)) showStep(currentStep + 1);
+            if (document.getElementById('wizard').dataset.mode === 'edit') { captureStep(currentStep); showDetails(); tampilkanToast('Perubahan draf berhasil disimpan.'); return; }
+            if (!validateStep(currentStep, true)) return;
+            if (document.getElementById('wizard').classList.contains('questionnaire-mode')) { openServiceModal(); return; }
+            showStep(currentStep + 1);
+        });
+
+        document.getElementById('closeQuestionnaire').addEventListener('click', cancelApplication);
+        document.querySelectorAll('input[type="radio"][name^="question"]').forEach(function (input) { input.addEventListener('change', updateQuestionProgress); });
+
+        document.getElementById('closeServiceModal').addEventListener('click', closeServiceModal);
+        document.getElementById('cancelServiceModal').addEventListener('click', closeServiceModal);
+        document.getElementById('chooseNewService').addEventListener('click', function () { var select = document.getElementById('serviceKbli'); var selected = select.value; if (!selected) { tampilkanToast('Pilih KBLI/Usaha/Kegiatan terlebih dahulu.'); return; } state.status = 'draft'; state.step = 1; state.business = businesses.find(function (item) { return item.nib === profile.nib; }) || businesses[0]; state.data.kbli = selected; state.data.productCategory = select.selectedOptions[0].textContent.trim(); currentStep = 1; document.getElementById('wizard').classList.remove('questionnaire-mode'); document.getElementById('serviceModal').hidden = true; restoreForm(); saveState(); renderAll(); showDetails(); });
+
+        document.getElementById('backToSubmissions').addEventListener('click', function () { document.getElementById('detailState').hidden = true; document.getElementById('emptyState').hidden = false; document.getElementById('selfDeclareHeading').hidden = false; document.getElementById('simulationNotice').hidden = false; document.querySelector('.sim-banner').hidden = false; });
+        document.getElementById('editApplication').addEventListener('click', function () { showEditor('business'); });
+        document.getElementById('deleteDraft').addEventListener('click', function () { if (!state || !window.confirm('Hapus pengajuan ini?')) return; drafts = drafts.filter(function (item) { return item.number !== state.number; }); submissions = submissions.filter(function (item) { return item.number !== state.number; }); sessionStorage.setItem(draftsKey, JSON.stringify(drafts)); sessionStorage.setItem(submissionsKey, JSON.stringify(submissions)); sessionStorage.removeItem(storageKey); state = null; renderSubmissionRows(); document.getElementById('detailState').hidden = true; document.getElementById('emptyState').hidden = false; document.getElementById('selfDeclareHeading').hidden = false; document.getElementById('simulationNotice').hidden = false; document.querySelector('.sim-banner').hidden = false; });
+        document.getElementById('updateDetailKbli').addEventListener('click', function () { if (!state) return; var select = document.getElementById('detailKbli'); state.data.kbli = select.value; state.data.productCategory = select.selectedOptions[0] ? select.selectedOptions[0].textContent.trim() : ''; saveState(); renderDetails(); tampilkanToast('KBLI berhasil diperbarui.'); });
+        document.getElementById('editorBack').addEventListener('click', function () { saveState(); showDetails(); });
+        document.querySelectorAll('[data-editor-tab]').forEach(function (button) { button.addEventListener('click', function () { setEditorTab(button.dataset.editorTab); }); });
+        document.querySelectorAll('[data-edit-step]').forEach(function (button) { button.addEventListener('click', function () { var cardTitle = button.closest('article') ? button.closest('article').querySelector('h2') : null; var tab = cardTitle && /pabrik|outlet/i.test(cardTitle.textContent) ? 'facilities' : (cardTitle && /bahan/i.test(cardTitle.textContent) ? 'materials' : (cardTitle && /produk/i.test(cardTitle.textContent) ? 'products' : (cardTitle && /proses/i.test(cardTitle.textContent) ? 'process' : 'business'))); showEditor(tab); }); });
+        document.querySelectorAll('[data-editor-group][data-editor-field]').forEach(function (input) { input.addEventListener('input', saveEditorField); input.addEventListener('change', saveEditorField); });
+        document.querySelector('[data-editor-group="application"][data-editor-field="province"]').addEventListener('change', function () { var district = document.querySelector('[data-editor-group="application"][data-editor-field="district"]'); updateDistrictOptions(district, this.value, ''); saveEditorField({ currentTarget: this }); });
+        document.getElementById('editorModalFields').addEventListener('change', function (event) { if (event.target.dataset.modalField !== 'province') return; var district = document.querySelector('#editorModalFields [data-modal-field="district"]'); updateDistrictOptions(district, event.target.value, ''); });
+        document.querySelectorAll('[data-save-editor]').forEach(function (button) { button.addEventListener('click', saveEditorSection); });
+        document.querySelectorAll('[data-add-record]').forEach(function (button) { button.addEventListener('click', function () { openEditorModal(button.dataset.addRecord); }); });
+        document.getElementById('closeEditorModal').addEventListener('click', closeEditorModal);
+        document.getElementById('cancelEditorModal').addEventListener('click', closeEditorModal);
+        document.getElementById('downloadEditorTemplate').addEventListener('click', function () { downloadText('template-bahan.csv', 'Template Daftar Bahan', 'Jenis Bahan,Nama Bahan,Merek,Produsen,Status'); });
+        document.getElementById('editorModalForm').addEventListener('submit', function (event) { event.preventDefault(); var record = {}; document.querySelectorAll('[data-modal-field]').forEach(function (input) { record[input.dataset.modalField] = input.type === 'file' ? ((input.files[0] && input.files[0].name) || '') : input.value.trim(); }); state[editorModalCollection].push(record); saveState(); renderEditorTables(); renderDetails(); closeEditorModal(); tampilkanToast('Data berhasil ditambahkan.'); });
+        document.addEventListener('click', function (event) { var remove = event.target.closest('[data-record-collection]'); if (!remove || !state) return; state[remove.dataset.recordCollection].splice(Number(remove.dataset.recordIndex), 1); saveState(); renderEditorTables(); renderDetails(); });
+        document.getElementById('submitDraft').addEventListener('click', function () { if (!state) return; if (!window.confirm('Kirim pengajuan ini ke tahap pemeriksaan?')) return; state.status = 'submitted'; state.submittedAt = new Date().toISOString(); saveState(); document.getElementById('detailState').hidden = true; document.getElementById('submittedState').hidden = false; });
+
+        document.getElementById('submissionRows').addEventListener('click', function (event) {
+            var action = event.target.closest('[data-submission-action]');
+            if (!action) return;
+            var number = action.dataset.number;
+            state = normalizeState(drafts.find(function (item) { return item.number === number; }) || readJson(storageKey));
+            if (!state || state.number !== number) { tampilkanToast('Data draf tidak ditemukan di sesi browser ini.'); return; }
+            sessionStorage.setItem(storageKey, JSON.stringify(state));
+            currentStep = Math.max(1, Number(state.step || 1));
+            restoreForm();
+            renderAll();
+            var selectedAction = action.dataset.submissionAction;
+            if (selectedAction === 'delete') {
+                if (!window.confirm('Hapus draf pengajuan ' + number + '?')) return;
+                submissions = submissions.filter(function (item) { return item.number !== number; });
+                drafts = drafts.filter(function (item) { return item.number !== number; });
+                sessionStorage.setItem(submissionsKey, JSON.stringify(submissions));
+                sessionStorage.setItem(draftsKey, JSON.stringify(drafts));
+                if (readJson(storageKey) && readJson(storageKey).number === number) sessionStorage.removeItem(storageKey);
+                state = readJson(storageKey);
+                renderSubmissionRows();
+                return;
+            }
+            if (selectedAction === 'edit') { showEditor(); return; }
+            showDetails();
         });
 
         document.querySelectorAll('.wizard-step-button').forEach(function (button) {
             button.addEventListener('click', function () {
                 var target = Number(button.dataset.step);
                 captureStep(currentStep);
+                if (document.getElementById('wizard').dataset.mode === 'edit') { showStep(target); return; }
                 if (target <= currentStep || validateStep(currentStep, true)) showStep(target);
             });
         });
