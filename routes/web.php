@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\EvaluasiController;
 use App\Http\Controllers\Admin\JadwalController;
+use App\Http\Controllers\Admin\KeuanganController;
 use App\Http\Controllers\Admin\PenilaianController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
@@ -81,5 +82,21 @@ Route::middleware('auth')->group(function () {
 
         Route::get('/penilaian', [PenilaianController::class, 'index'])->name('penilaian');
         Route::post('/update_tugas_status', [PenilaianController::class, 'update'])->name('update_tugas_status');
+
+        // Manajemen Keuangan Tagihan BPJPH
+        Route::prefix('keuangan')->name('keuangan.')->group(function () {
+            Route::get('/', [KeuanganController::class, 'index'])->name('index');
+            Route::post('/', [KeuanganController::class, 'store'])->name('store');
+            Route::post('/bulk-update', [KeuanganController::class, 'bulkUpdate'])->name('bulk_update');
+            Route::get('/template', [KeuanganController::class, 'template'])->name('template');
+            Route::put('/{tagihan}', [KeuanganController::class, 'update'])->name('update');
+            Route::delete('/{tagihan}', [KeuanganController::class, 'destroy'])->name('destroy');
+            Route::patch('/{tagihan}/status', [KeuanganController::class, 'updateStatus'])->name('update_status');
+            Route::patch('/{tagihan}/fee-status', [KeuanganController::class, 'updateFeeStatus'])->name('update_fee_status');
+            Route::post('/import', [KeuanganController::class, 'import'])->name('import');
+            Route::get('/export', [KeuanganController::class, 'export'])->name('export');
+            Route::post('/rekonsiliasi', [KeuanganController::class, 'rekonsiliasi'])->name('rekonsiliasi');
+            Route::post('/rekonsiliasi/terapkan', [KeuanganController::class, 'terapkanRekonsiliasi'])->name('rekonsiliasi.terapkan');
+        });
     });
 });

@@ -20,5 +20,9 @@ class DatabaseSeeder extends Seeder
                 ['name' => 'Peserta Contoh', 'password' => 'password', 'role' => 'peserta']
             );
         });
+
+        $this->call([
+            KeuanganTagihanSeeder::class,
+        ]);
     }
 }
