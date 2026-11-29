@@ -17,6 +17,7 @@
                     <a href="{{ route('evaluasi') }}" class="text-gray-700 hover:text-purple-700 transition-colors">Evaluasi</a>
                     <a href="{{ route('penilaian') }}" class="text-gray-700 hover:text-purple-700 transition-colors">Penilaian</a>
                     <a href="{{ route('jadwal') }}" class="text-gray-700 hover:text-purple-700 transition-colors">Jadwal</a>
+                    <a href="{{ route('keuangan.index') }}" class="text-gray-700 hover:text-purple-700 transition-colors font-medium">Keuangan</a>
                 @else
                     <a href="{{ route('module') }}" class="text-gray-700 hover:text-purple-700 transition-colors">Module</a>
 
