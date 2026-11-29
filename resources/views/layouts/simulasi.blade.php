@@ -7,6 +7,7 @@
     <meta name="robots" content="noindex, nofollow">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         :root {
             --u900: #3d1651; --u800: #4b1d5e; --u700: #6b2a85; --u600: #7a2f94; --u500: #9b5fb0;
@@ -20,9 +21,14 @@
         a { color: inherit; }
         .ik { width: 1.15em; height: 1.15em; flex: none; }
 
-        .sim-banner { position: sticky; top: 0; z-index: 100; background: #facc15; color: #422006; font-size: 13px; font-weight: 600;
-            padding: 8px 16px; display: flex; gap: 12px; align-items: center; justify-content: center; flex-wrap: wrap; text-align: center; }
-        .sim-banner a { text-decoration: underline; font-weight: 700; }
+        .sim-banner { position: sticky; top: 0; z-index: 100; min-height: 40px; background: #f59e0b; color: #fff; font-size: 12px; font-weight: 600;
+            padding: 6px 20px; display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; text-align: left; }
+        .sim-banner-info, .sim-banner-actions { display: flex; align-items: center; gap: 9px; }
+        .sim-banner-label { padding: 4px 10px; border-radius: 5px; background: #fff; color: #b45309; font-size: 11px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+        .sim-banner-actions a { color: #fff; text-decoration: underline; font-weight: 600; white-space: nowrap; }
+        .sim-banner-button { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border: 0; border-radius: 6px; background: #d97706; color: #fff; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+        .sim-banner-button:hover { background: #b45309; }
+        @media (max-width: 760px) { .sim-banner { justify-content: center; text-align: center; }.sim-banner-info, .sim-banner-actions { justify-content: center; flex-wrap: wrap; } }
 
         .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 10px; font: inherit; font-weight: 600;
             padding: 12px 20px; border: 1.5px solid var(--u700); cursor: pointer; text-decoration: none; transition: .15s; }
@@ -49,9 +55,16 @@
 </head>
 <body>
     <div class="sim-banner">
-        <span>SIMULASI LP3H &ndash; bukan sistem resmi BPJPH. Jangan memasukkan data atau kata sandi asli; semua data di sini fiktif.</span>
-        <a href="{{ route('simulasi.sihalal.login') }}" id="ulangiSimulasi">Ulangi dari awal</a>
-        <a href="{{ route('pelatihan_sihalal') }}" id="keluarSimulasi">Keluar dari simulasi</a>
+        <div class="sim-banner-info">
+            <span class="sim-banner-label">Mode Simulasi SiHalal</span>
+            <span>Simulasi tampilan dan alur SiHalal. Gunakan data fiktif.</span>
+        </div>
+        <div class="sim-banner-actions">
+            @if (request()->routeIs('simulasi.sihalal.login', 'simulasi.sihalal.daftar'))
+                <button type="button" class="sim-banner-button" id="isiContohDataSihalal"><i class="fa-solid fa-wand-magic-sparkles mr-1" aria-hidden="true"></i> Isi Otomatis Contoh Data</button>
+            @endif
+            <a href="{{ route('pelatihan_sihalal') }}" id="keluarSimulasi">Keluar Simulasi</a>
+        </div>
     </div>
 
     @yield('body')
@@ -86,8 +99,52 @@
                 } catch (e) {}
             }
             document.getElementById('keluarSimulasi').addEventListener('click', bersihkan);
-            document.getElementById('ulangiSimulasi').addEventListener('click', bersihkan);
         })();
+    (function () {
+        var button = document.getElementById('isiContohDataSihalal');
+        if (!button) return;
+
+        button.addEventListener('click', function () {
+            var username = document.querySelector('input[aria-label="Username"]');
+            var password = document.getElementById('sandi');
+            var captcha = document.getElementById('captcha');
+
+            if (username && password && captcha) {
+                username.value = 'budi.santoso@example.test';
+                password.value = 'Simulasi123!';
+                captcha.checked = true;
+                captcha.dispatchEvent(new Event('change', { bubbles: true }));
+                tampilkanToast('Contoh login fiktif sudah diisi. Klik Masuk untuk melanjutkan.');
+                return;
+            }
+
+            var contoh = {
+                tipe: 'Pelaku Usaha',
+                nama: 'Budi Santoso (Contoh)',
+                email: 'budi.santoso@example.test',
+                hp: '81234567890',
+                sandi: 'Simulasi123!'
+            };
+            var tipe = document.getElementById('tipe');
+            var opsiPelakuUsaha = Array.from(tipe.options).find(function (option) {
+                return option.value === contoh.tipe;
+            });
+
+            if (!opsiPelakuUsaha) {
+                tampilkanToast('Pilihan Pelaku Usaha tidak tersedia pada form ini.');
+                return;
+            }
+
+            tipe.value = contoh.tipe;
+            document.getElementById('nama').value = contoh.nama;
+            document.getElementById('email').value = contoh.email;
+            document.getElementById('hp').value = contoh.hp;
+            document.getElementById('sandi1').value = contoh.sandi;
+            document.getElementById('sandi2').value = contoh.sandi;
+
+            tampilkanToast('Contoh data fiktif sudah diisi. Periksa lalu klik Buat Akun untuk melanjutkan.');
+        });
+    })();
     </script>
     @stack('scripts')
 </body>
