@@ -52,7 +52,7 @@
     .submission-menu { position:relative; width:max-content; }.submission-menu summary { list-style:none; cursor:pointer; padding:2px 8px; border-radius:50%; font-size:20px; }.submission-menu summary::-webkit-details-marker { display:none; }.submission-menu[open] summary { background:#efedf1; }.submission-menu div { position:absolute; right:0; z-index:5; display:grid; min-width:130px; padding:5px; border:1px solid var(--garis); border-radius:9px; background:white; box-shadow:0 7px 18px rgba(35,20,45,.14); }.submission-menu button { padding:8px 10px; border:0; border-radius:5px; background:white; color:#44384d; text-align:left; cursor:pointer; }.submission-menu button:hover { background:var(--u50); }.submission-pagination { display:flex; justify-content:flex-end; align-items:center; gap:12px; padding:16px 8px 0; color:var(--abu); font-size:12px; }.submission-pagination label { display:flex; align-items:center; gap:8px; }.submission-pagination select { padding:7px 10px; border:1px solid var(--garis); border-radius:6px; background:#fff; }.submission-pagination button { border:0; padding:6px; background:transparent; color:var(--abu); font-size:18px; cursor:pointer; }.submission-pagination button:disabled { opacity:.4; cursor:default; }
     .detail-breadcrumb { display:flex; align-items:center; gap:12px; margin:4px 0 18px; color:var(--abu); font-size:12px; }.detail-breadcrumb button { border:0; padding:0; color:inherit; background:transparent; cursor:pointer; }.detail-heading h1 { display:flex; align-items:center; gap:9px; }.detail-heading p { margin:4px 0 0; color:var(--abu); font-size:12px; }.detail-delete { color:#ef4444!important; border-color:#fecaca!important; }
     .application-detail-grid { display:grid; grid-template-columns:minmax(0,2.15fr) minmax(235px,.9fr); gap:16px; align-items:start; }.application-detail-main, .application-detail-sidebar { display:grid; gap:16px; }.application-detail-sidebar { gap:12px; }.application-detail-grid .workspace-card { margin:0; padding:18px; }.application-detail-grid .workspace-card-head { margin:-18px -18px 16px; padding:15px 18px; }.application-detail-grid small { color:var(--abu); }.application-detail-grid p { margin:5px 0 0; }.detail-data-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 20px; }.detail-data-grid small,.sidebar-data span { display:block; color:var(--abu); font-size:11px; }.detail-data-grid p { font-size:13px; }.application-detail-main .workspace-card h3 { margin:15px 0 10px; font-size:13px; }.application-detail-main .workspace-card hr { margin:18px 0; border:0; border-top:1px solid var(--garis); }.detail-kbli { display:flex; align-items:end; gap:8px; width:min(100%,440px); margin-top:16px; }.detail-kbli label { flex:1; display:grid; gap:5px; color:var(--abu); font-size:11px; }.detail-kbli select { height:40px; padding:8px; border:1px solid var(--garis); border-radius:7px; background:white; }.sidebar-data { display:grid; gap:0; margin-top:12px; }.sidebar-data>div { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid #f0edf2; font-size:11px; }.sidebar-data>div:last-child { border-bottom:0; }.sidebar-data b { text-align:right; font-weight:600; }.download-list { display:grid; margin-top:10px; }.download-item { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 0; border-bottom:1px solid #f0edf2; font-size:11px; }.download-item small { display:block; }.download-item button { white-space:nowrap; }.detail-timeline { display:flex; gap:11px; margin-top:12px; font-size:11px; }.detail-timeline i { width:12px; height:12px; flex:0 0 12px; border:3px solid #e9d5f0; border-radius:50%; background:var(--u700); }.detail-timeline small { display:block; margin-top:4px; }
-    .application-editor { padding:24px; }.editor-title { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }.editor-title h1 { margin:4px 0 0; font-size:22px; }.editor-back { border:0; padding:0; background:transparent; color:var(--abu); cursor:pointer; }.editor-layout { display:grid; grid-template-columns:minmax(0,1fr) 230px; gap:18px; align-items:start; }.editor-main { min-width:0; }.editor-tabs { display:flex; gap:10px; overflow-x:auto; border-bottom:1px solid var(--garis); margin-bottom:16px; counter-reset:editor-tab; }.editor-tab { flex:0 0 auto; padding:12px 14px; border:0; border-bottom:2px solid transparent; background:transparent; color:var(--abu); font:inherit; font-size:12px; cursor:pointer; }.editor-tab::before { counter-increment:editor-tab; content:counter(editor-tab); display:inline-grid; place-items:center; width:18px; height:18px; margin-right:7px; border:1px solid currentColor; border-radius:50%; font-size:10px; }.editor-tab.active { border-color:var(--u700); color:var(--u700); font-weight:700; }.editor-panel { display:none; }.editor-panel.active { display:grid; gap:14px; }.editor-panel .workspace-card { padding:18px; }.editor-data-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }.editor-data-grid div { display:grid; gap:4px; }.editor-data-grid strong { font-size:13px; font-weight:500; }.editor-form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 18px; align-items:start; }.editor-form-grid label,.application-editor .wizard-grid label { display:grid; grid-template-rows:auto 44px; align-content:start; gap:6px; min-width:0; color:#5d6274; font-size:12px; line-height:1.4; }.editor-form-grid .input { display:block; width:100%; min-width:0; height:44px; min-height:44px; margin:0; padding:9px 13px; border-radius:7px; font-size:13px; line-height:1.3; }.editor-document-actions { display:flex; gap:8px; }.editor-sidebar { display:grid; gap:12px; align-content:start; }.editor-sidebar .workspace-card { padding:16px; }.editor-sidebar h3 { margin:0 0 12px; font-size:14px; }.editor-sidebar p { margin:0; color:var(--abu); font-size:12px; line-height:1.55; overflow-wrap:anywhere; }.editor-tracking-row { display:flex; gap:10px; align-items:flex-start; font-size:12px; }.editor-tracking-dot { flex:0 0 12px; width:12px; height:12px; margin-top:3px; border:3px solid #e9d5f0; border-radius:50%; background:var(--u700); }.editor-tracking-row small { display:block; margin-top:4px; color:var(--abu); }.editor-code-field { display:grid; gap:7px; max-width:380px; color:#5d6274; font-size:12px; }.editor-help { color:var(--abu); font-size:12px; }.editor-panel .workspace-alert { margin:14px 0; }.editor-modal-dialog { width:min(680px,100%); }.editor-modal-field { display:grid; gap:6px; margin-bottom:13px; color:#52576b; font-size:12px; }.editor-modal-field input,.editor-modal-field select,.editor-modal-field textarea { min-height:42px; padding:9px 12px; border:1px solid #dfe0e7; border-radius:7px; font:inherit; }.editor-modal-field textarea { min-height:85px; }
+    .application-editor { padding:24px; }.editor-title { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }.editor-title h1 { margin:4px 0 0; font-size:22px; }.editor-back { border:0; padding:0; background:transparent; color:var(--abu); cursor:pointer; }.editor-layout { display:grid; grid-template-columns:minmax(0,1fr) 230px; gap:18px; align-items:start; }.editor-main { min-width:0; }.editor-tabs { display:flex; gap:10px; overflow-x:auto; border-bottom:1px solid var(--garis); margin-bottom:16px; counter-reset:editor-tab; }.editor-tab { flex:0 0 auto; padding:12px 14px; border:0; border-bottom:2px solid transparent; background:transparent; color:var(--abu); font:inherit; font-size:12px; cursor:pointer; }.editor-tab:disabled { opacity:.45; cursor:not-allowed; }.editor-tab::before { counter-increment:editor-tab; content:counter(editor-tab); display:inline-grid; place-items:center; width:18px; height:18px; margin-right:7px; border:1px solid currentColor; border-radius:50%; font-size:10px; }.editor-tab.active { border-color:var(--u700); color:var(--u700); font-weight:700; }.editor-panel { display:none; }.editor-panel.active { display:grid; gap:14px; }.editor-panel .workspace-card { padding:18px; }.editor-data-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }.editor-data-grid div { display:grid; gap:4px; }.editor-data-grid strong { font-size:13px; font-weight:500; }.editor-form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 18px; align-items:start; }.editor-form-grid label,.application-editor .wizard-grid label { display:grid; grid-template-rows:auto 44px; align-content:start; gap:6px; min-width:0; color:#5d6274; font-size:12px; line-height:1.4; }.editor-form-grid .input { display:block; width:100%; min-width:0; height:44px; min-height:44px; margin:0; padding:9px 13px; border-radius:7px; font-size:13px; line-height:1.3; }.editor-document-actions { display:flex; gap:8px; }.editor-sidebar { display:grid; gap:12px; align-content:start; }.editor-sidebar .workspace-card { padding:16px; }.editor-sidebar h3 { margin:0 0 12px; font-size:14px; }.editor-sidebar p { margin:0; color:var(--abu); font-size:12px; line-height:1.55; overflow-wrap:anywhere; }.editor-tracking-row { display:flex; gap:10px; align-items:flex-start; font-size:12px; }.editor-tracking-dot { flex:0 0 12px; width:12px; height:12px; margin-top:3px; border:3px solid #e9d5f0; border-radius:50%; background:var(--u700); }.editor-tracking-row small { display:block; margin-top:4px; color:var(--abu); }.editor-code-field { display:grid; gap:7px; max-width:380px; color:#5d6274; font-size:12px; }.editor-help { color:var(--abu); font-size:12px; }.editor-panel .workspace-alert { margin:14px 0; }.editor-modal-dialog { width:min(680px,100%); }.editor-modal-field { display:grid; gap:6px; margin-bottom:13px; color:#52576b; font-size:12px; }.editor-modal-field input,.editor-modal-field select,.editor-modal-field textarea { min-height:42px; padding:9px 12px; border:1px solid #dfe0e7; border-radius:7px; font:inherit; }.editor-modal-field textarea { min-height:85px; }
     .editor-invalid { border-color:#dc2626 !important; box-shadow:0 0 0 1px #dc2626; }
     .submitted-card { padding: 55px 24px; text-align: center; }
     .submitted-card .workspace-empty-icon { background: var(--ok-bg); color: var(--ok); }
@@ -75,6 +75,44 @@
     .questionnaire-title { display:flex; align-items:center; justify-content:space-between; gap:12px; }.questionnaire-title button { border:0; background:transparent; color:#5a5d70; font-size:24px; line-height:1; cursor:pointer; }
     .service-modal[hidden] { display:none; }.service-modal { position: fixed; inset: 0; z-index: 1200; display:grid; place-items:center; padding:20px; background:rgba(31,28,51,.56); }.service-dialog { width:min(680px,100%); max-height:calc(100vh - 40px); overflow:auto; border-radius:14px; background:#fff; box-shadow:0 20px 60px rgba(35,20,51,.25); }.service-head { display:flex; justify-content:space-between; padding:20px 24px; border-bottom:1px solid var(--garis); }.service-head h2 { margin:0; font-size:20px; }.service-head p { margin:6px 0 0; color:var(--abu); font-size:13px; }.service-body { padding:22px 24px; }.service-option { padding:20px; border:1px solid #ece8ef; border-radius:12px; box-shadow:0 5px 16px rgba(61,22,81,.08); text-align:center; }.service-option h3 { margin:0 0 8px; font-size:20px; }.service-option p { margin:0 0 18px; color:var(--abu); font-size:13px; }.service-option .btn { width:100%; }.service-field { margin-top:24px; }.service-field label { display:block; margin-bottom:7px; color:#44384d; font-size:12px; font-weight:700; }.service-field select { width:100%; min-height:44px; padding:9px 12px; border:1px solid #dfe0e7; border-radius:7px; font:inherit; }.service-foot { display:flex; justify-content:flex-end; gap:10px; padding:16px 24px; border-top:1px solid var(--garis); }
     .service-head .modal-close { border:0; background:transparent; color:#41465e; font-size:24px; cursor:pointer; }
+    .material-search-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; }
+    .material-search-row input { width:100%; min-width:0; }
+    .material-catalog-results { overflow:auto; border:1px solid var(--garis); border-radius:8px; }
+    .material-catalog-results table { width:100%; border-collapse:collapse; font-size:12px; }
+    .material-catalog-results th,.material-catalog-results td { padding:10px; border-bottom:1px solid var(--garis); text-align:left; white-space:nowrap; }
+    .material-catalog-results th { background:#f6f5f8; }
+    .material-catalog-results button { border:0; background:transparent; color:var(--u700); font-size:18px; cursor:pointer; }
+    .material-lookup-modal { z-index:1300; }
+    .material-lookup-modal .service-dialog { width:min(900px,100%); }
+    .material-lookup-summary { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 14px; color:var(--abu); font-size:12px; }
+    .material-lookup-filters { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+    .material-lookup-table-wrap { margin-top:18px; }
+    .product-mapping-notice { padding:10px 14px; border-radius:6px; background:#f4eafa; color:#68287a; font-size:12px; }
+    .product-type-hint { display:block; margin:-5px 0 12px; color:var(--u700); font-size:12px; }
+    .product-material-choice { display:flex; align-items:center; gap:8px; padding:9px 0; color:#52576b; font-size:13px; }
+    .editor-modal-dialog.product-modal-dialog { width:min(820px,100%); }
+    .editor-process-entry { display:grid; grid-template-columns:130px minmax(0,1fr) auto; gap:12px; align-items:start; margin:14px 0 34px; }
+    .editor-process-entry label,.editor-process-description { color:#5d6274; font-size:13px; }
+    .editor-process-input { display:grid; gap:4px; min-width:0; }
+    .editor-process-input .input { min-width:0; }
+    .editor-process-error { color:#c2413b; font-size:11px; }
+    .editor-process-error[hidden] { display:none; }
+    .editor-process-description { display:grid; gap:8px; }
+    .editor-process-description textarea { width:100%; min-height:130px; resize:vertical; }
+    .editor-declaration-data { display:grid; grid-template-columns:minmax(180px,260px) minmax(0,1fr); gap:10px 16px; margin:22px 0; font-size:13px; }
+    .editor-declaration-data dt { font-weight:600; }
+    .editor-declaration-data dd { margin:0; }
+    .editor-declaration-list { padding-left:22px; line-height:1.7; }
+    .editor-declaration-signature { display:grid; gap:18px; width:max-content; margin:38px 0 18px; }
+    .editor-declaration-actions { display:flex; justify-content:flex-end; gap:8px; }
+    .product-action-menu { position:relative; display:inline-flex; }
+    .product-action-options { position:absolute; top:100%; right:0; z-index:5; min-width:205px; padding:5px; border:1px solid var(--garis); border-radius:7px; background:#fff; box-shadow:0 6px 18px #24132a24; }
+    .product-action-options[hidden] { display:none; }
+    .product-action-options button { display:block; width:100%; padding:9px 10px; border:0; border-radius:5px; background:#fff; color:var(--abu); text-align:left; font:inherit; font-size:12px; cursor:pointer; }
+    .product-action-options button:hover { background:#f6f2f8; color:var(--u700); }
+    @media (max-width:760px) { .material-lookup-filters { grid-template-columns:1fr; } }
+    @media (max-width:760px) { .editor-process-entry { grid-template-columns:1fr; }.editor-declaration-data { grid-template-columns:1fr; gap:4px; }.editor-declaration-data dd { margin-bottom:10px; } }
+    #downloadEditorTemplate[hidden] { display:none !important; }
     .sim-banner[hidden] { display:none; }
     @media (max-width: 760px) {
         .wizard-grid, .wizard-grid.three, .document-grid, .review-grid { grid-template-columns: 1fr; }
@@ -139,7 +177,7 @@
                         <article class="workspace-card"><div class="workspace-card-head"><h2>Outlet</h2><span class="detail-chevron">⌃</span></div><div class="workspace-table-wrap"><table class="workspace-table"><thead><tr><th>No</th><th>Nama</th><th>Alamat</th></tr></thead><tbody id="detailOutletRows"></tbody></table></div></article>
                         <article class="workspace-card"><div class="workspace-card-head"><h2>Penyelia Halal</h2><span class="detail-chevron">⌃</span></div><div class="workspace-table-wrap"><table class="workspace-table"><thead><tr><th>No</th><th>Nama</th><th>No. KTP</th><th>No. Kontak</th><th>No./Tgl Sertifikat Penyelia Halal</th></tr></thead><tbody id="detailSupervisorRows"></tbody></table></div><div class="form-actions"><button type="button" class="btn btn-garis btn-kecil">Download SK Penyelia ↓</button></div></article>
                         <article class="workspace-card"><div class="workspace-card-head"><h2>Daftar Nama Bahan</h2><span class="detail-chevron">⌃</span></div><div id="detailMaterials">Belum ada bahan.</div></article>
-                        <article class="workspace-card"><div class="workspace-card-head"><h2>Daftar Nama Produk</h2><span class="detail-chevron">⌃</span></div><div class="workspace-table-wrap"><table class="workspace-table"><thead><tr><th>No.</th><th>Nama Produk</th><th>Foto</th><th>Jumlah Bahan Digunakan</th></tr></thead><tbody id="detailProductRows"></tbody></table></div></article>
+                        <article class="workspace-card"><div class="workspace-card-head"><h2>Daftar Nama Produk</h2><span class="detail-chevron">⌃</span></div><div class="workspace-table-wrap"><table class="workspace-table"><thead><tr><th>No.</th><th>Nama Produk</th><th>Klasifikasi Produk</th><th>Foto</th><th>Jumlah Bahan Digunakan</th></tr></thead><tbody id="detailProductRows"></tbody></table></div></article>
                         <article class="workspace-card"><div class="workspace-card-head"><h2>Proses Produksi</h2><span class="detail-chevron">⌃</span></div><div id="detailProcesses">-</div></article>
                     </div>
                     <aside class="application-detail-sidebar"><div class="workspace-card"><h3>Pendaftaran <span class="detail-chevron">⌃</span></h3><div class="sidebar-data"><div><span>Nomor Daftar</span><b>-</b></div><div><span>Tanggal</span><b id="sideRegistrationDate">-</b></div><div><span>Tempat Pendaftaran</span><b id="sideRegistrationPlace">-</b></div><div><span>Jenis Pengajuan</span><b>Baru</b></div><div><span>Status</span><b><span class="workspace-badge warning" id="sideStatus">Draft PU</span></b></div><div><span>Channel Pendaftaran</span><b>Pendaftaran Self Declare</b></div><div><span>Fasilitator</span><b>-</b></div></div></div><div class="workspace-card"><h3>Formulir Unduhan <span class="detail-chevron">⌃</span></h3><small id="detailFormStatus">3 dari 9 dokumen tersedia</small><div class="download-list" id="detailDownloadList"></div></div><div class="workspace-card"><h3>Sidang Fatwa <span class="detail-chevron">⌃</span></h3><div class="sidebar-data"><div><span>Nomor Penetapan</span><b>-</b></div><div><span>Tanggal Penetapan</span><b>-</b></div><div><span>Penetapan</span><b>-</b></div><div><span>Dokumen</span><b>-</b></div></div></div><div class="workspace-card"><h3>Sertifikat Halal <span class="detail-chevron">⌃</span></h3><div class="sidebar-data"><div><span>Nomor Sertifikat</span><b>-</b></div><div><span>Tanggal Sertifikat</span><b>-</b></div></div></div><div class="workspace-card"><h3>Melacak <span class="detail-chevron">⌃</span></h3><div class="detail-timeline"><i></i><div><b id="detailTracking">Draft</b><small id="detailTrackingMeta"></small><small>Draft</small></div></div></div></aside>
@@ -157,18 +195,21 @@
             <section class="application-editor" id="applicationEditor" hidden>
                 <div class="editor-title"><div><button type="button" class="editor-back" id="editorBack">‹ Kembali</button><h1>Ubah Pengajuan Self Declare</h1></div><span class="workspace-badge warning" id="editorStatus">Draft PU</span></div>
                 <div class="editor-layout"><div class="editor-main">
-                    <nav class="editor-tabs" aria-label="Bagian pengajuan"><button type="button" class="editor-tab active" data-editor-tab="business">Pelaku Usaha</button><button type="button" class="editor-tab" data-editor-tab="application">Pengajuan</button><button type="button" class="editor-tab" data-editor-tab="facilities">Pabrik &amp; Outlet</button><button type="button" class="editor-tab" data-editor-tab="materials">Bahan</button><button type="button" class="editor-tab" data-editor-tab="products">Produk</button><button type="button" class="editor-tab" data-editor-tab="process">Proses Produksi Halal</button></nav>
+                    <nav class="editor-tabs" aria-label="Bagian pengajuan"><button type="button" class="editor-tab active" data-editor-tab="business">Pelaku Usaha</button><button type="button" class="editor-tab" data-editor-tab="application">Pengajuan</button><button type="button" class="editor-tab" data-editor-tab="facilities">Pabrik &amp; Outlet</button><button type="button" class="editor-tab" data-editor-tab="materials">Bahan</button><button type="button" class="editor-tab" data-editor-tab="products">Produk</button><button type="button" class="editor-tab" data-editor-tab="process">Proses Produksi Halal</button><button type="button" class="editor-tab" data-editor-tab="declaration">Pernyataan</button></nav>
                     <section class="editor-panel active" data-editor-panel="business"><article class="workspace-card"><div class="workspace-card-head"><h2>Data Pelaku Usaha</h2></div><div class="editor-data-grid" id="editorBusinessSummary"></div></article><article class="workspace-card"><div class="workspace-card-head"><h2>Penanggung Jawab</h2></div><div class="wizard-grid"><label>Nama<input class="input" data-editor-group="responsible" data-editor-field="name"></label><label>Nomor Handphone<input class="input" data-editor-group="responsible" data-editor-field="phone"></label><label>Email<input class="input" data-editor-group="responsible" data-editor-field="email"></label></div><div class="form-actions"><button class="btn btn-primer btn-kecil" type="button" data-save-editor>Simpan Perubahan</button></div></article><article class="workspace-card"><div class="workspace-card-head"><h2>Aspek Legal</h2><button type="button" class="btn btn-garis btn-kecil" data-add-record="legal">＋ Tambah</button></div><div class="workspace-table-wrap"><table class="workspace-table"><thead><tr><th>No</th><th>Jenis</th><th>No. Dokumen</th><th>Tanggal</th><th>Masa Berlaku</th><th>Instansi Penerbit</th><th>Aksi</th></tr></thead><tbody id="legalTable"></tbody></table></div></article><article class="workspace-card"><div class="workspace-card-head"><h2>Penyelia Halal</h2><button type="button" class="btn btn-garis btn-kecil" data-add-record="supervisors">＋ Tambah</button></div><div class="workspace-table-wrap"><table class="workspace-table"><thead><tr><th>No</th><th>Nama</th><th>No. KTP</th><th>No. Kontak</th><th>No./Tgl Sertifikat Penyelia Halal</th><th>Aksi</th></tr></thead><tbody id="supervisorTable"></tbody></table></div></article></section>
                     <section class="editor-panel" data-editor-panel="application"><article class="workspace-card"><div class="workspace-card-head"><h2>Data Pengajuan</h2><div class="editor-document-actions"><button type="button" class="btn btn-garis btn-kecil" data-document="request">Surat Permohonan</button><button type="button" class="btn btn-garis btn-kecil" data-document="statement">Surat Pernyataan</button></div></div><div class="editor-form-grid">
-                        <label>Tanggal<input type="date" class="input" data-editor-group="application" data-editor-field="date"></label><label>Jenis Pengajuan<select class="input" data-editor-group="application" data-editor-field="service"><option>Baru</option></select></label><label>Nomor Surat Permohonan<input class="input" data-editor-group="application" data-editor-field="requestNumber"></label><label>Tanggal Surat Permohonan<input type="date" class="input" data-editor-group="application" data-editor-field="requestDate"></label><label>Jenis Layanan<select class="input" data-editor-group="application" data-editor-field="serviceType"><option value="">Pilih jenis layanan</option><option>Self Declare</option><option>Self Declare (Halalmax)</option><option>Self Declare Mandiri</option></select></label><label>Jenis Produk<select class="input" data-editor-group="application" data-editor-field="productType"><option value="">Pilih jenis produk</option><option>Makanan</option><option>Minuman</option><option>Jasa penyediaan makanan</option></select></label><label>Nama Usaha / Merek Dagang<input class="input" data-editor-group="application" data-editor-field="brand"></label><label>Area Pemasaran<select class="input" data-editor-group="application" data-editor-field="market"><option value="">Pilih area pemasaran</option><option>Lokal</option><option>Nasional</option><option>Ekspor</option></select></label><label>Lokasi Pendamping<select class="input" data-editor-group="application" data-editor-field="province"><option value="">Pilih Provinsi</option><option>Jawa Barat</option><option>DKI Jakarta</option><option>Jawa Tengah</option><option>Jawa Timur</option></select></label><label>Lembaga Pendamping<select class="input" data-editor-group="application" data-editor-field="companion"><option value="">Pilih lembaga pendamping</option><option>LP3H</option><option>Mandiri</option></select></label><label>Pendamping<input class="input" data-editor-group="application" data-editor-field="mentor"></label>
+                        <label>Tanggal<input type="date" class="input" data-editor-group="application" data-editor-field="date"></label><label>Jenis Pengajuan<select class="input" data-editor-group="application" data-editor-field="service"><option>Baru</option></select></label><label>Nomor Surat Permohonan<input class="input" data-editor-group="application" data-editor-field="requestNumber"></label><label>Tanggal Surat Permohonan<input type="date" class="input" data-editor-group="application" data-editor-field="requestDate"></label><label>Jenis Layanan<select class="input" data-editor-group="application" data-editor-field="serviceType"><option value="">Pilih jenis layanan</option><option>Self Declare</option><option>Self Declare (Halalmax)</option><option>Self Declare Mandiri</option></select></label><label>KBLI / Usaha / Kegiatan<select class="input" data-editor-group="application" data-editor-field="kbli" id="applicationKbli"><option value="">Pilih KBLI</option></select></label><label>Jenis Produk<select class="input" data-editor-group="application" data-editor-field="productType" id="applicationProductType"><option value="">Pilih KBLI terlebih dahulu</option></select><button type="button" class="btn btn-garis btn-kecil" id="updateApplicationKbli">Update Data OSS</button></label><label>Nama Usaha / Merek Dagang<input class="input" data-editor-group="application" data-editor-field="brand"></label><label>Area Pemasaran<select class="input" data-editor-group="application" data-editor-field="market"><option value="">Pilih area pemasaran</option><option>Lokal</option><option>Nasional</option><option>Ekspor</option></select></label><label>Lokasi Pendamping<select class="input" data-editor-group="application" data-editor-field="province"><option value="">Pilih Provinsi</option><option>Jawa Barat</option><option>DKI Jakarta</option><option>Jawa Tengah</option><option>Jawa Timur</option></select></label><label>Lembaga Pendamping<select class="input" data-editor-group="application" data-editor-field="companion"><option value="">Pilih lembaga pendamping</option><option>LP3H</option><option>Mandiri</option></select></label><label>Pendamping<input class="input" data-editor-group="application" data-editor-field="mentor"></label>
                     </div><div class="form-actions"><button type="button" class="btn btn-primer btn-kecil" data-save-editor>Simpan Perubahan</button></div><hr><h3>Kode Fasilitasi</h3><div class="workspace-alert" id="facilitationCodeNotice">Simpan data pengajuan terlebih dahulu. Lengkapi dan simpan data di atas sebelum mengisi Kode Fasilitasi.</div><label class="editor-code-field">Kode Daftar / Fasilitasi<select class="input" data-editor-group="application" data-editor-field="facilitationCode" id="facilitationCode" disabled><option value="">Pilih kode fasilitasi</option><option>Lainnya</option><option>Fasilitator</option></select></label><p class="editor-help">Kode unik yang diterbitkan BPJPH dan diberikan kepada fasilitator untuk mendaftarkan sertifikasi halal gratis.</p></article></section>
                     <section class="editor-panel" data-editor-panel="facilities"><article class="workspace-card"><div class="workspace-card-head"><h2>Pabrik</h2><button type="button" class="btn btn-garis btn-kecil" data-add-record="factories">＋ Tambah</button></div><div class="workspace-table-wrap"><table class="workspace-table"><thead><tr><th>No</th><th>Nama</th><th>Alamat</th><th>Aksi</th></tr></thead><tbody id="factoryTable"></tbody></table></div></article><article class="workspace-card"><div class="workspace-card-head"><h2>Outlet</h2><button type="button" class="btn btn-garis btn-kecil" data-add-record="outlets">＋ Tambah</button></div><div class="workspace-table-wrap"><table class="workspace-table"><thead><tr><th>No</th><th>Nama</th><th>Alamat</th><th>Aksi</th></tr></thead><tbody id="outletTable"></tbody></table></div></article></section>
-                    <section class="editor-panel" data-editor-panel="materials"><article class="workspace-card"><div class="workspace-card-head"><h2>Daftar Nama Bahan dan Kemasan</h2><div class="editor-document-actions"><button type="button" class="btn btn-garis btn-kecil" data-add-record="materialUploads">↑ Upload</button><button type="button" class="btn btn-garis btn-kecil" data-add-record="materials">＋ Tambah</button></div></div><div class="declaration-box material-minimum"><b>Lengkapi syarat minimal bahan untuk lanjut ke tab Produk</b><p>Masih perlu <strong>3 Bahan, 1 Kemasan dan 1 Cleaning Agent</strong> lagi.</p><div class="material-picks"><span>◯ Bahan<br>0/3 · kurang 3</span><span>◯ Kemasan<br>0/1 · kurang 1</span><span>◯ Cleaning Agent<br>0/1 · kurang 1</span></div><small>Jumlah di atas hanya syarat minimal agar bisa mengisi tab Produk. Tetap masukkan semua bahan, kemasan, dan cleaning agent yang benar-benar dipakai dalam proses produksi.</small></div><div class="workspace-table-wrap"><table class="workspace-table"><thead><tr><th>No</th><th>Verifikasi Pendamping</th><th>Jenis Bahan</th><th>Nama Bahan</th><th>Kelompok</th><th>Merek</th><th>Aksi</th></tr></thead><tbody id="editorMaterialTable"></tbody></table></div><h3>Berkas Bahan</h3><div class="workspace-table-wrap"><table class="workspace-table"><thead><tr><th>No</th><th>Nama Berkas</th><th>Keterangan</th><th>Aksi</th></tr></thead><tbody id="materialUploadTable"></tbody></table></div></article></section>
-                    <section class="editor-panel" data-editor-panel="products"><article class="workspace-card"><div class="workspace-card-head"><h2>Daftar Produk</h2><button type="button" class="btn btn-garis btn-kecil" data-add-record="products">＋ Tambah</button></div><div class="workspace-table-wrap"><table class="workspace-table"><thead><tr><th>No</th><th>Nama Produk</th><th>Jenis</th><th>Foto</th><th>Aksi</th></tr></thead><tbody id="editorProductTable"></tbody></table></div></article></section>
-                    <section class="editor-panel" data-editor-panel="process"><article class="workspace-card"><div class="workspace-card-head"><h2>Proses Produksi Halal</h2><button type="button" class="btn btn-garis btn-kecil" data-add-record="processes">＋ Tambah</button></div><div class="workspace-table-wrap"><table class="workspace-table"><thead><tr><th>No</th><th>Tahap Proses</th><th>Uraian</th><th>Aksi</th></tr></thead><tbody id="editorProcessTable"></tbody></table></div><div class="form-actions"><button type="button" class="btn btn-primer btn-kecil" data-save-editor>Simpan Perubahan</button></div></article></section>
+                    <section class="editor-panel" data-editor-panel="materials"><article class="workspace-card"><div class="workspace-card-head"><h2>Daftar Nama Bahan dan Kemasan</h2><div class="editor-document-actions"><button type="button" class="btn btn-garis btn-kecil" data-add-record="materialUploads">↑ Upload</button><button type="button" class="btn btn-garis btn-kecil" data-add-record="materials">＋ Tambah</button></div></div><div class="declaration-box material-minimum"><b id="materialMinimumTitle">Lengkapi syarat minimal bahan untuk lanjut ke tab Produk</b><p id="materialMinimumMessage">Memeriksa kelengkapan bahan…</p><div class="material-picks"><span id="materialIngredientCount">◯ Bahan<br>0/3 · kurang 3</span><span id="materialPackagingCount">◯ Kemasan<br>0/1 · kurang 1</span><span id="materialCleaningCount">◯ Cleaning Agent<br>0/1 · kurang 1</span></div><small>Jumlah di atas hanya syarat minimal agar bisa mengisi tab Produk. Tetap masukkan semua bahan, kemasan, dan cleaning agent yang benar-benar dipakai dalam proses produksi.</small></div><div class="workspace-table-wrap"><table class="workspace-table"><thead><tr><th>No</th><th>Jenis Bahan</th><th>Nama Bahan</th><th>Kelompok</th><th>Merek</th><th>Produsen</th><th>No. Sertifikat Halal</th><th>Tanggal Berlaku</th><th>Verifikasi Pendamping</th><th>Aksi</th></tr></thead><tbody id="editorMaterialTable"></tbody></table></div><h3>Berkas Bahan</h3><div class="workspace-table-wrap"><table class="workspace-table"><thead><tr><th>No</th><th>Nama Berkas</th><th>Keterangan</th><th>Aksi</th></tr></thead><tbody id="materialUploadTable"></tbody></table></div></article></section>
+                    <section class="editor-panel" data-editor-panel="products"><article class="workspace-card"><div class="workspace-card-head"><h2>Daftar Produk</h2><button type="button" class="btn btn-garis btn-kecil" data-add-record="products">＋ Tambah</button></div><div class="workspace-alert product-mapping-notice">Mapping produk dan bahan yang digunakan harus dilakukan sebelum mengisi bagian Proses Produk Halal.</div><div class="workspace-table-wrap"><table class="workspace-table"><thead><tr><th>No</th><th>Nama Produk</th><th>Merk</th><th>Foto</th><th>Jumlah Bahan Digunakan</th><th>Verifikasi Pendamping</th><th>Aksi</th></tr></thead><tbody id="editorProductTable"></tbody></table></div></article></section>
+                    <section class="editor-panel" data-editor-panel="process"><article class="workspace-card"><div class="workspace-card-head"><h2>Proses Produksi Halal</h2><button type="button" class="btn btn-primer btn-kecil" data-save-editor>Simpan Perubahan</button></div><div class="editor-process-entry"><label for="editorProcessName">Ketik Proses</label><div class="editor-process-input"><input class="input" id="editorProcessName" type="text" placeholder="Isi Ketik Proses" aria-describedby="editorProcessError"><small class="editor-process-error" id="editorProcessError" role="alert" hidden>Proses produksi harus diisi</small></div><button type="button" class="btn btn-primer btn-kecil" id="addEditorProcess">Tambah</button></div><label class="editor-process-description" for="editorProcessDescription">Proses Produksi<textarea class="input" id="editorProcessDescription" rows="6" placeholder="Masukkan proses produksi"></textarea></label></article></section>
+                    <section class="editor-panel" data-editor-panel="declaration"><article class="workspace-card editor-declaration-card"><h2>Pernyataan Pelaku Usaha</h2><p>Yang bertandatangan di bawah ini sebagai Pelaku Usaha:</p><dl class="editor-declaration-data"><dt>Nama Pemilik Usaha</dt><dd id="declarationOwner">-</dd><dt>Nama Usaha</dt><dd id="declarationBusiness">-</dd><dt>Alamat Usaha</dt><dd id="declarationAddress">-</dd><dt>Alamat Tempat Produksi</dt><dd id="declarationFactoryAddress">-</dd><dt>Telepon</dt><dd id="declarationPhone">-</dd><dt>Email</dt><dd id="declarationEmail">-</dd><dt>Jenis Produksi</dt><dd id="declarationProductType">-</dd></dl><p>Dengan ini menyatakan bahwa:</p><ol class="editor-declaration-list"><li>Menggunakan bahan yang sudah dipastikan kehalalannya;</li><li>Memproduksi dan mengolah produk sesuai dengan persyaratan kehalalan;</li><li>Menghasilkan produk yang dipastikan kehalalannya;</li><li>Memiliki Penyelia Halal sesuai ketentuan peraturan perundang-undangan;</li><li>Menjaga kehalalan produk, mencantumkan Label Halal, dan melaporkan perubahan komposisi bahan maupun proses produksi sesuai ketentuan.</li><li>Bersedia menerima sanksi apabila memberikan informasi yang tidak benar atau tidak memenuhi kewajiban.</li></ol><p>Demikian akad/ikrar pernyataan Pelaku Usaha ini dibuat untuk digunakan sebagaimana mestinya.</p><div class="editor-declaration-signature"><span id="declarationSignature">-</span><span>Pelaku Usaha</span></div><div class="editor-declaration-actions"><button type="button" class="btn btn-garis btn-kecil" id="downloadEditorPledge" hidden>Download Ikrar ↓</button><button type="button" class="btn btn-primer btn-kecil" id="agreeEditorDeclaration">Setuju</button></div></article></section>
                 </div><aside class="editor-sidebar"><article class="workspace-card"><h3>Melacak</h3><div class="editor-tracking-row"><i class="editor-tracking-dot"></i><div><span class="workspace-badge">Draft</span><small id="editorTracking"></small><small>Draft</small></div></div></article></aside></div>
             </section>
             <div class="service-modal" id="editorModal" hidden><div class="service-dialog editor-modal-dialog" role="dialog" aria-modal="true"><div class="service-head"><div><h2 id="editorModalTitle">Tambah Data</h2><p id="editorModalDescription"></p><button type="button" class="btn btn-garis btn-kecil" id="downloadEditorTemplate" hidden>Unduh Template</button></div><button type="button" class="modal-close" id="closeEditorModal">×</button></div><form id="editorModalForm"><div class="service-body" id="editorModalFields"></div><div class="service-foot"><button type="button" class="btn btn-garis" id="cancelEditorModal">Batal</button><button type="submit" class="btn btn-primer" id="saveEditorModal">Tambah</button></div></form></div></div>
+
+            <div class="service-modal material-lookup-modal" id="materialLookupModal" hidden><div class="service-dialog" role="dialog" aria-modal="true" aria-labelledby="materialLookupTitle"><div class="service-head"><div><h2 id="materialLookupTitle">Cari Bahan</h2></div><button type="button" class="modal-close" id="closeMaterialLookup">×</button></div><div class="service-body"><div class="material-lookup-filters"><label class="editor-modal-field">Nama Produk / Merek<input type="search" id="lookupName" placeholder="Cari Produk/Merek ..."></label><label class="editor-modal-field">Nama Produsen<input type="search" id="lookupProducer" placeholder="Nama Produsen"></label><label class="editor-modal-field">No Sertifikat<input type="search" id="lookupCertificate" placeholder="No Sertifikat"></label></div><button type="button" class="btn btn-primer btn-kecil" id="searchCertifiedMaterials">Cari Bahan</button><div class="workspace-table-wrap material-lookup-table-wrap"><table class="workspace-table"><thead><tr><th>No</th><th>Nama Bahan</th><th>Produsen</th><th>No. Sertifikat</th><th>Aksi</th></tr></thead><tbody id="certifiedMaterialResults"><tr><td colspan="5" class="workspace-table-empty">Cari bahan bersertifikat untuk melihat hasil.</td></tr></tbody></table></div></div></div></div>
 
             <section class="workspace-card wizard" id="wizard" hidden>
                 <div class="workspace-card-head">
@@ -291,6 +332,10 @@
                     <form class="inline-form" id="productForm">
                         <div class="wizard-grid">
                             <div class="wizard-field">
+                                <label for="productClassification">Klasifikasi Produk</label>
+                                <select id="productClassification" class="input" required><option value="">Pilih KBLI di bagian Pengajuan terlebih dahulu</option></select>
+                            </div>
+                            <div class="wizard-field">
                                 <label for="productName">Nama Produk</label>
                                 <input type="text" id="productName" class="input" placeholder="Contoh: Roti cokelat" required>
                             </div>
@@ -312,7 +357,7 @@
                     </form>
                     <div class="workspace-table-wrap">
                         <table class="workspace-table">
-                            <thead><tr><th>Produk</th><th>Foto</th><th>Bahan</th><th>Aksi</th></tr></thead>
+                            <thead><tr><th>Produk</th><th>Klasifikasi Produk</th><th>Foto</th><th>Bahan</th><th>Aksi</th></tr></thead>
                             <tbody id="productTable"></tbody>
                         </table>
                     </div>
@@ -388,8 +433,30 @@
         var draftsKey = 'sim_sihalal_self_declare_drafts';
         var statusUrl = @json(route('simulasi.sihalal.status'));
         var businesses = @json(config('sihalal.nib_contoh'));
+        var kbliFoodCatalog = @json(config('sihalal.kbli_makanan'));
+        var productDetailsCatalog = @json(config('sihalal.rincian_produk_makanan'));
+        var materialCatalogs = @json(config('sihalal.katalog_bahan'));
         var account = readJson('sim_sihalal') || {};
         var profile = readJson('sim_sihalal_profil') || {};
+        var ossNib = readJson('sim_sihalal_nib') || {};
+        var activeNib = ossNib.nib || profile.nib || '';
+        var storedActivities = ossNib.kegiatan || profile.kegiatan || [];
+        if (activeNib && storedActivities.length) {
+            var matchingBusiness = businesses.find(function (item) { return item.nib === activeNib; });
+            if (matchingBusiness) {
+                matchingBusiness.kegiatan = storedActivities;
+                matchingBusiness.nama_perusahaan = ossNib.nama_perusahaan || profile.nama_perusahaan || matchingBusiness.nama_perusahaan;
+                matchingBusiness.alamat = ossNib.alamat || profile.alamat || matchingBusiness.alamat;
+            } else {
+                businesses.push(Object.assign({}, businesses[0], ossNib, profile, { nib: activeNib, kegiatan: storedActivities }));
+            }
+        }
+        var businessSelect = document.getElementById('businessSelect');
+        if (businessSelect) {
+            businessSelect.replaceChildren();
+            businesses.forEach(function (business) { businessSelect.add(new Option(business.nama_perusahaan, business.nib)); });
+            businessSelect.value = businesses.some(function (business) { return business.nib === activeNib; }) ? activeNib : (businesses[0] ? businesses[0].nib : '');
+        }
         var state = normalizeState(readJson(storageKey));
         var currentStep = state ? (state.status === 'questionnaire' ? 0 : Math.max(1, Number(state.step || 1))) : 1;
         var submissions = readJson(submissionsKey) || [];
@@ -399,6 +466,41 @@
 
         function readJson(key) {
             try { return JSON.parse(sessionStorage.getItem(key) || 'null'); } catch (error) { return null; }
+        }
+
+        function activitiesForBusiness(business) {
+            return business && Array.isArray(business.kegiatan) ? business.kegiatan : [];
+        }
+
+        function catalogActivity(kbli) {
+            return kbliFoodCatalog.find(function (item) { return item.kode === String(kbli || ''); }) || null;
+        }
+
+        function activityForBusiness(business, kbli) {
+            var activity = activitiesForBusiness(business).find(function (item) { return String(item.kbli) === String(kbli); });
+            var catalog = catalogActivity(kbli);
+            return activity ? Object.assign({}, catalog || {}, activity) : catalog;
+        }
+
+        function fillKbliSelect(select, business, selectedKbli) {
+            if (!select) return;
+            var activities = activitiesForBusiness(business);
+            select.replaceChildren(new Option('Pilih KBLI/Usaha/Kegiatan', ''));
+            activities.forEach(function (activity) {
+                var option = new Option(activity.kbli + ' — ' + activity.nama, activity.kbli);
+                select.add(option);
+            });
+            select.value = activities.some(function (item) { return String(item.kbli) === String(selectedKbli); }) ? String(selectedKbli) : '';
+        }
+
+        function fillProductTypeSelect(select, kbli, selectedType) {
+            if (!select) return;
+            var activity = activityForBusiness(state && state.business, kbli);
+            var productTypes = activity && Array.isArray(activity.jenis_produk) ? activity.jenis_produk : [];
+            select.replaceChildren(new Option(productTypes.length ? 'Pilih jenis produk' : 'Jenis produk belum tersedia untuk KBLI ini', ''));
+            productTypes.forEach(function (productType) { select.add(new Option(productType, productType)); });
+            select.disabled = productTypes.length === 0;
+            select.value = productTypes.indexOf(selectedType) !== -1 ? selectedType : '';
         }
 
         function normalizeState(value) {
@@ -535,7 +637,7 @@
             renderSummaryTable('detailOutletRows', state.outlets || [], ['name', 'address']);
             renderSummaryTable('detailSupervisorRows', state.supervisors || [], ['name', 'ktp', 'contact', 'certificate']);
             var kbli = document.getElementById('detailKbli');
-            if (kbli) { var selectedKbli = Array.from(kbli.options).find(function (option) { return option.textContent.trim() === state.data.productCategory; }); kbli.value = state.data.kbli || (selectedKbli ? selectedKbli.value : ''); }
+            if (kbli) { fillKbliSelect(kbli, state.business, state.data.kbli || application.kbli || ''); }
             document.getElementById('sideRegistrationDate').textContent = application.date || '-';
             document.getElementById('sideRegistrationPlace').textContent = application.province || profile.pabrik_provinsi || '-';
             document.getElementById('sideStatus').textContent = state.status === 'submitted' ? 'Diajukan' : 'Draft PU';
@@ -555,7 +657,7 @@
                 row.append(label, action); downloadList.appendChild(row);
             });
             document.getElementById('detailMaterials').textContent = state.materials.length ? state.materials.map(function (item) { return item.name + ' (' + item.type + ')'; }).join(', ') : 'Belum ada bahan.';
-            renderSummaryTable('detailProductRows', state.products || [], ['name', 'photo', 'materialCount']);
+            renderSummaryTable('detailProductRows', state.products || [], ['name', 'classification', 'photo', 'materialCount']);
             document.getElementById('detailProcesses').textContent = state.processes.length ? state.processes.map(function (item, index) { return (index + 1) + '. ' + item.name; }).join(' · ') : '-';
         }
 
@@ -574,8 +676,8 @@
             document.getElementById('applicationEditor').hidden = true;
             document.getElementById('detailState').hidden = false;
             document.getElementById('selfDeclareHeading').hidden = true;
-            document.getElementById('simulationNotice').hidden = true;
-            document.querySelector('.sim-banner').hidden = true;
+            document.getElementById('simulationNotice').hidden = false;
+            document.querySelector('.sim-banner').hidden = false;
         }
 
         function showEditor(step) {
@@ -583,8 +685,8 @@
             document.getElementById('detailState').hidden = true;
             document.getElementById('emptyState').hidden = true;
             document.getElementById('selfDeclareHeading').hidden = true;
-            document.getElementById('simulationNotice').hidden = true;
-            document.querySelector('.sim-banner').hidden = true;
+            document.getElementById('simulationNotice').hidden = false;
+            document.querySelector('.sim-banner').hidden = false;
             document.getElementById('wizard').hidden = true;
             document.getElementById('applicationEditor').hidden = false;
             document.getElementById('editorStatus').textContent = state.status === 'submitted' ? 'Diajukan' : 'Draft PU';
@@ -598,16 +700,77 @@
         }
 
         function setEditorTab(tab) {
+            var requirement = editorTabRequirement(tab);
+            if (requirement) {
+                tampilkanToast(requirement.message);
+                tab = requirement.returnTab;
+            }
             document.querySelectorAll('[data-editor-panel]').forEach(function (panel) { panel.classList.toggle('active', panel.dataset.editorPanel === tab); });
             document.querySelectorAll('[data-editor-tab]').forEach(function (button) { button.classList.toggle('active', button.dataset.editorTab === tab); });
             saveState();
         }
 
+        function getMaterialMinimumCounts(materials) {
+            var records = materials || [];
+            return {
+                ingredients: records.filter(function (material) { return /bahan/i.test(material.type || '') && !/kemasan|cleaning/i.test(material.type || ''); }).length,
+                packaging: records.filter(function (material) { return /kemasan/i.test(material.type || ''); }).length,
+                cleaning: records.filter(function (material) { return /cleaning/i.test(material.type || ''); }).length
+            };
+        }
+
+        function hasMinimumMaterials(materials) {
+            var counts = getMaterialMinimumCounts(materials);
+            return counts.ingredients >= 3 && counts.packaging >= 1 && counts.cleaning >= 1;
+        }
+
+        function editorTabRequirement(tab) {
+            if (tab === 'products' && !hasMinimumMaterials(state.materials)) {
+                return { message: 'Lengkapi minimal 3 bahan, 1 kemasan, dan 1 cleaning agent sebelum membuka tab Produk.', returnTab: 'materials' };
+            }
+            if (tab === 'process' && (!(state.products || []).length || state.products.some(function (product) { return !(product.materialIds || []).length; }))) {
+                return { message: 'Lengkapi mapping bahan untuk setiap produk sebelum membuka Proses Produksi Halal.', returnTab: 'products' };
+            }
+            if (tab === 'declaration' && (!(state.processes || []).length || !(state.data.processDescription || '').trim())) {
+                return { message: 'Isi dan simpan proses produksi halal sebelum membuka Pernyataan.', returnTab: 'process' };
+            }
+            return null;
+        }
+
+        function updateEditorRequirements() {
+            var counts = getMaterialMinimumCounts(state.materials);
+            var missingIngredients = Math.max(0, 3 - counts.ingredients);
+            var missingPackaging = Math.max(0, 1 - counts.packaging);
+            var missingCleaning = Math.max(0, 1 - counts.cleaning);
+            var missingTotal = missingIngredients + missingPackaging + missingCleaning;
+            var missingItems = [];
+            if (missingIngredients) missingItems.push(missingIngredients + ' Bahan');
+            if (missingPackaging) missingItems.push(missingPackaging + ' Kemasan');
+            if (missingCleaning) missingItems.push(missingCleaning + ' Cleaning Agent');
+            document.getElementById('materialMinimumMessage').innerHTML = missingTotal
+                ? 'Masih perlu <strong>' + missingItems.join(', ') + '</strong> lagi.'
+                : 'Syarat minimum bahan terpenuhi. Tab Produk sudah bisa dibuka.';
+            document.getElementById('materialIngredientCount').innerHTML = (missingIngredients ? '◯ ' : '✓ ') + 'Bahan<br>' + Math.min(counts.ingredients, 3) + '/3 · ' + (missingIngredients ? 'kurang ' + missingIngredients : 'terpenuhi');
+            document.getElementById('materialPackagingCount').innerHTML = (missingPackaging ? '◯ ' : '✓ ') + 'Kemasan<br>' + Math.min(counts.packaging, 1) + '/1 · ' + (missingPackaging ? 'kurang ' + missingPackaging : 'terpenuhi');
+            document.getElementById('materialCleaningCount').innerHTML = (missingCleaning ? '◯ ' : '✓ ') + 'Cleaning Agent<br>' + Math.min(counts.cleaning, 1) + '/1 · ' + (missingCleaning ? 'kurang ' + missingCleaning : 'terpenuhi');
+            document.querySelector('[data-editor-tab="products"]').disabled = missingTotal > 0;
+            document.querySelector('[data-editor-tab="process"]').disabled = !(state.products || []).length || state.products.some(function (product) { return !(product.materialIds || []).length; });
+            document.querySelector('[data-editor-tab="declaration"]').disabled = !(state.processes || []).length || !(state.data.processDescription || '').trim();
+            renderEditorDeclaration();
+        }
+
         function renderEditor() {
             state.data.responsible = state.data.responsible || { name: profile.penanggung_jawab_nama || '', phone: profile.penanggung_jawab_telepon || '', email: profile.penanggung_jawab_email || '' };
             state.data.application = state.data.application || {};
+            state.declaration = state.declaration || { agreed: false, pledgeDownloaded: false };
             ['legal', 'supervisors', 'factories', 'outlets', 'materials', 'products', 'processes'].forEach(function (key) { state[key] = state[key] || []; });
+            state.materials.forEach(function (material, index) { if (!material.id) material.id = 'material-' + index + '-' + Date.now(); });
+            state.data.processDescription = state.data.processDescription || state.processes.map(function (process, index) { return (index + 1) + '. ' + process.name + (process.description ? ' — ' + process.description : ''); }).join('\n');
             document.querySelectorAll('[data-editor-group][data-editor-field]').forEach(function (input) { input.value = (state.data[input.dataset.editorGroup] || {})[input.dataset.editorField] || ''; });
+            state.data.application.kbli = state.data.application.kbli || state.data.kbli || '';
+            fillKbliSelect(document.getElementById('applicationKbli'), state.business, state.data.application.kbli);
+            fillProductTypeSelect(document.getElementById('applicationProductType'), state.data.application.kbli, state.data.application.productType || '');
+            document.getElementById('editorProcessDescription').value = state.data.processDescription || '';
             var facilitationCode = document.getElementById('facilitationCode');
             facilitationCode.disabled = !state.data.application.saved;
             document.getElementById('facilitationCodeNotice').hidden = !!state.data.application.saved;
@@ -627,8 +790,8 @@
         function renderEditorTables() {
             var configs = [
                 ['legal', 'legalTable', ['type', 'number', 'date', 'validity', 'issuer']], ['supervisors', 'supervisorTable', ['name', 'ktp', 'contact', 'certificate', 'sk']],
-                ['factories', 'factoryTable', ['name', 'address']], ['outlets', 'outletTable', ['name', 'address']], ['materials', 'editorMaterialTable', ['type', 'name', 'brand', 'producer', 'status']],
-                ['products', 'editorProductTable', ['name', 'type', 'photo']], ['processes', 'editorProcessTable', ['name', 'description']], ['materialUploads', 'materialUploadTable', ['file', 'note']]
+                ['factories', 'factoryTable', ['name', 'address']], ['outlets', 'outletTable', ['name', 'address']], ['materials', 'editorMaterialTable', ['type', 'name', 'group', 'brand', 'producer', 'certificate', 'validity', 'verification']],
+                ['materialUploads', 'materialUploadTable', ['file', 'note']]
             ];
             configs.forEach(function (config) {
                 var body = document.getElementById(config[1]);
@@ -637,6 +800,110 @@
                 if (!records.length) { var empty = document.createElement('tr'); var cell = document.createElement('td'); cell.colSpan = config[2].length + 2; cell.className = 'workspace-table-empty'; cell.textContent = 'Belum ada data.'; empty.appendChild(cell); body.appendChild(empty); return; }
                 records.forEach(function (record, index) { var row = document.createElement('tr'); row.appendChild(createCell(String(index + 1))); config[2].forEach(function (key) { row.appendChild(createCell(record[key] || '-')); }); var action = document.createElement('td'); var remove = document.createElement('button'); remove.type = 'button'; remove.className = 'workspace-icon-button'; remove.textContent = '×'; remove.setAttribute('aria-label', 'Hapus'); remove.dataset.recordCollection = config[0]; remove.dataset.recordIndex = String(index); action.appendChild(remove); row.appendChild(action); body.appendChild(row); });
             });
+            renderEditorProducts();
+            updateEditorRequirements();
+        }
+
+        function renderEditorDeclaration() {
+            if (!state || !state.data) return;
+            var responsible = state.data.responsible || {};
+            var application = state.data.application || {};
+            var business = state.business || {};
+            var values = {
+                declarationOwner: responsible.name || profile.penanggung_jawab_nama || '-',
+                declarationBusiness: application.brand || business.nama_perusahaan || profile.nama_perusahaan || '-',
+                declarationAddress: profile.alamat || business.alamat || '-',
+                declarationFactoryAddress: (state.factories && state.factories[0] && state.factories[0].address) || profile.pabrik_alamat || '-',
+                declarationPhone: responsible.phone || profile.penanggung_jawab_telepon || '-',
+                declarationEmail: responsible.email || profile.penanggung_jawab_email || '-',
+                declarationProductType: application.productType || state.data.productCategory || '-'
+            };
+            Object.keys(values).forEach(function (id) { var field = document.getElementById(id); if (field) field.textContent = values[id]; });
+            var signature = document.getElementById('declarationSignature');
+            if (signature) signature.textContent = values.declarationOwner;
+            var agreed = Boolean(state.declaration && state.declaration.agreed);
+            var download = document.getElementById('downloadEditorPledge');
+            var agree = document.getElementById('agreeEditorDeclaration');
+            if (download) download.hidden = !agreed;
+            if (agree) agree.disabled = agreed;
+        }
+
+        function renderEditorProducts() {
+            var body = document.getElementById('editorProductTable');
+            closeProductActionMenus();
+            body.replaceChildren();
+            if (!(state.products || []).length) {
+                var empty = document.createElement('tr');
+                var cell = createCell('Belum ada produk.');
+                cell.colSpan = 7;
+                cell.className = 'workspace-table-empty';
+                empty.appendChild(cell);
+                body.appendChild(empty);
+                return;
+            }
+            state.products.forEach(function (product, index) {
+                var row = document.createElement('tr');
+                row.appendChild(createCell(String(index + 1)));
+                row.appendChild(createCell(product.name || '-'));
+                row.appendChild(createCell(product.brand || product.variant || '-'));
+                row.appendChild(createCell(product.photo || 'Belum diunggah'));
+                row.appendChild(createCell(String((product.materialIds || []).length)));
+                row.appendChild(createCell(product.verification || 'Belum'));
+                var action = document.createElement('td');
+                var menu = document.createElement('div');
+                menu.className = 'product-action-menu';
+                menu.dataset.productMenuContainer = String(index);
+                var toggle = document.createElement('button');
+                toggle.type = 'button';
+                toggle.className = 'workspace-icon-button';
+                toggle.textContent = '⋮';
+                toggle.setAttribute('aria-label', 'Aksi produk ' + (product.name || ''));
+                toggle.dataset.productMenu = String(index);
+                var options = document.createElement('div');
+                options.className = 'product-action-options';
+                options.hidden = true;
+                options.dataset.productOptions = String(index);
+                var map = document.createElement('button');
+                map.type = 'button';
+                map.textContent = 'Input Bahan yang Digunakan';
+                map.dataset.mapProduct = String(index);
+                var remove = document.createElement('button');
+                remove.type = 'button';
+                remove.textContent = 'Hapus';
+                remove.dataset.recordCollection = 'products';
+                remove.dataset.recordIndex = String(index);
+                options.append(map, remove);
+                menu.append(toggle, options);
+                action.appendChild(menu);
+                row.appendChild(action);
+                body.appendChild(row);
+            });
+        }
+
+        function closeProductActionMenus() {
+            document.querySelectorAll('.product-action-options[data-floating="true"]').forEach(function (options) {
+                var container = document.querySelector('[data-product-menu-container="' + options.dataset.productOptions + '"]');
+                if (container) container.appendChild(options);
+                options.hidden = true;
+                options.removeAttribute('data-floating');
+                options.style.cssText = '';
+            });
+        }
+
+        function openProductActionMenu(button, options) {
+            var rect = button.getBoundingClientRect();
+            document.body.appendChild(options);
+            options.hidden = false;
+            options.dataset.floating = 'true';
+            options.style.position = 'fixed';
+            options.style.zIndex = '1500';
+            var width = options.offsetWidth;
+            var height = options.offsetHeight;
+            var left = Math.max(8, Math.min(rect.right - width, window.innerWidth - width - 8));
+            var top = rect.bottom + 4;
+            if (top + height > window.innerHeight - 8) top = Math.max(8, rect.top - height - 4);
+            options.style.left = left + 'px';
+            options.style.top = top + 'px';
         }
 
         function updateDistrictOptions(select, province, selected) {
@@ -650,13 +917,195 @@
             select.value = choices.indexOf(selected) !== -1 ? selected : '';
         }
 
+        var certifiedMaterialCatalog = materialCatalogs.bersertifikat;
+        var uncertifiedMaterialCatalog = materialCatalogs.tidak_bersertifikat;
+        var foreignMaterialCatalog = materialCatalogs.luar_negeri;
+
+        var editorMaterialLookupType = 'Bahan Bersertifikat';
+
+        function searchCertifiedMaterials() {
+            var nameQuery = document.getElementById('lookupName').value.trim().toLowerCase();
+            var producerQuery = document.getElementById('lookupProducer').value.trim().toLowerCase();
+            var certificateQuery = document.getElementById('lookupCertificate').value.trim().toLowerCase();
+            var isUncertified = editorMaterialLookupType === 'Bahan Tidak Bersertifikat';
+            var isForeign = editorMaterialLookupType === 'Bahan Registrasi Sertifikat Halal Luar Negeri';
+            var catalog = isUncertified ? uncertifiedMaterialCatalog : (isForeign ? foreignMaterialCatalog : certifiedMaterialCatalog);
+            var results = catalog.filter(function (item) {
+                var supplier = item.producer || item.importer || '';
+                return (!nameQuery || (item.name + ' ' + (item.brand || '')).toLowerCase().includes(nameQuery))
+                    && (!producerQuery || supplier.toLowerCase().includes(producerQuery))
+                    && (!certificateQuery || (item.certificate || '').toLowerCase().includes(certificateQuery));
+            });
+            var body = document.getElementById('certifiedMaterialResults');
+            var headings = isUncertified ? ['No', 'Nama Bahan', 'Kelompok', 'Aksi'] : ['No', 'Nama Bahan', isForeign ? 'Importir' : 'Produsen', 'No. Sertifikat', 'Aksi'];
+            var header = document.querySelector('.material-lookup-table-wrap thead tr');
+            header.replaceChildren();
+            headings.forEach(function (heading) { var cell = document.createElement('th'); cell.textContent = heading; header.appendChild(cell); });
+            body.replaceChildren();
+            if (!results.length) { var empty = document.createElement('tr'); var cell = document.createElement('td'); cell.colSpan = headings.length; cell.className = 'workspace-table-empty'; cell.textContent = 'Bahan tidak ditemukan.'; empty.appendChild(cell); body.appendChild(empty); updateMaterialLookupCount(0); return; }
+            results.forEach(function (item, index) {
+                var row = document.createElement('tr');
+                var supplier = item.producer || item.importer || item.group || '-';
+                var values = isUncertified ? [String(index + 1), item.name, item.group] : [String(index + 1), item.name, supplier, item.certificate];
+                values.forEach(function (value) { row.appendChild(createCell(value || '-')); });
+                var action = document.createElement('td'); var choose = document.createElement('button'); choose.type = 'button'; choose.textContent = 'Pilih'; choose.setAttribute('aria-label', 'Pilih bahan ' + item.name); choose.dataset.chooseMaterial = item.name; action.appendChild(choose); row.appendChild(action); body.appendChild(row);
+            });
+            updateMaterialLookupCount(results.length);
+        }
+
+        function updateMaterialLookupCount(count) {
+            var summary = document.getElementById('materialLookupCount');
+            if (summary) summary.textContent = count ? '1-' + count + ' dari ' + count + ' data contoh' : '0 data ditemukan';
+        }
+
+        function renderMaterialEditor(selectedType) {
+            var fields = document.getElementById('editorModalFields');
+            fields.replaceChildren();
+            var typeLabel = document.createElement('label');
+            typeLabel.className = 'editor-modal-field';
+            typeLabel.textContent = 'Tipe Bahan';
+            var type = document.createElement('select');
+            type.dataset.modalField = 'materialType';
+            type.required = true;
+            [['', 'Pilih Tipe Bahan'], ['Bahan Bersertifikat', 'Bahan Bersertifikat'], ['Bahan Tidak Bersertifikat', 'Bahan Tidak Bersertifikat'], ['Bahan Registrasi Sertifikat Halal Luar Negeri', 'Bahan Registrasi Sertifikat Halal Luar Negeri']].forEach(function (item) {
+                var option = document.createElement('option'); option.value = item[0]; option.textContent = item[1]; type.appendChild(option);
+            });
+            typeLabel.appendChild(type); fields.appendChild(typeLabel);
+
+            selectedType = selectedType || '';
+            type.value = selectedType;
+            if (selectedType) {
+                var searchLabel = document.createElement('label'); searchLabel.className = 'editor-modal-field'; searchLabel.textContent = selectedType === 'Bahan Bersertifikat' ? 'Bahan Bersertifikat' : (selectedType === 'Bahan Tidak Bersertifikat' ? 'Bahan Tidak Bersertifikat' : 'Bahan Registrasi Sertifikat Halal Luar Negeri');
+                var searchRow = document.createElement('div'); searchRow.className = 'material-search-row';
+                var search = document.createElement('input'); search.type = 'search'; search.placeholder = selectedType === 'Bahan Tidak Bersertifikat' ? 'Cari nama bahan' : 'Cari Nama Produk / Merek / Nama Produsen / No. Sertifikat'; search.dataset.materialSearch = 'catalog';
+                var searchButton = document.createElement('button'); searchButton.type = 'button'; searchButton.className = 'btn btn-garis'; searchButton.textContent = 'Cari'; searchButton.setAttribute('aria-label', 'Cari bahan bersertifikat'); searchButton.dataset.materialSearchAction = 'search';
+                searchRow.append(search, searchButton); searchLabel.appendChild(searchRow); fields.appendChild(searchLabel);
+            }
+
+            var categoryLabel = document.createElement('label'); categoryLabel.className = 'editor-modal-field'; categoryLabel.textContent = 'Jenis Bahan';
+            var category = document.createElement('select'); category.dataset.modalField = 'type'; category.required = true; category.disabled = !selectedType;
+            [['', 'Pilih Jenis Bahan'], ['Bahan', 'Bahan'], ['Cleaning Agent', 'Cleaning Agent'], ['Kemasan', 'Kemasan']].forEach(function (item) {
+                var option = document.createElement('option'); option.value = item[0]; option.textContent = item[1]; category.appendChild(option);
+            });
+            categoryLabel.appendChild(category); fields.appendChild(categoryLabel);
+
+            var materialFields = [['Nama Bahan', 'name']];
+            if (selectedType === 'Bahan Tidak Bersertifikat') materialFields.push(['Kelompok', 'group']);
+            else if (selectedType === 'Bahan Bersertifikat') materialFields.push(['Produsen', 'producer'], ['Nomor Sertifikat Halal', 'certificate']);
+            else if (selectedType === 'Bahan Registrasi Sertifikat Halal Luar Negeri') materialFields.push(['Nama Importir', 'importer'], ['Nomor Sertifikat Halal', 'certificate']);
+            materialFields.forEach(function (item) {
+                var label = document.createElement('label'); label.className = 'editor-modal-field'; label.textContent = item[0];
+                var input = document.createElement('input'); input.type = 'text'; input.dataset.modalField = item[1];
+                input.readOnly = true; input.required = item[1] === 'name' && Boolean(selectedType); input.placeholder = item[0] + ' otomatis terisi setelah memilih bahan';
+                label.appendChild(input); fields.appendChild(label);
+            });
+            var brand = document.createElement('input'); brand.type = 'hidden'; brand.dataset.modalField = 'brand'; fields.appendChild(brand);
+            var group = document.querySelector('#editorModalFields [data-modal-field="group"]');
+            if (selectedType !== 'Bahan Tidak Bersertifikat' && group) group.value = '';
+            var status = document.createElement('input'); status.type = 'hidden'; status.dataset.modalField = 'status'; status.value = selectedType;
+            fields.appendChild(status);
+        }
+
+        function updateProductDetailsSelect(classification, selectedDetail) {
+            var kbli = String(state.data.kbli || state.data.application.kbli || '');
+            var detailsByClassification = productDetailsCatalog[kbli] || {};
+            var details = detailsByClassification[classification] || [];
+            var select = document.querySelector('#editorModalFields [data-modal-field="detail"]');
+            select.replaceChildren(new Option('Pilih Rincian Produk', ''));
+            details.forEach(function (detail) { select.add(new Option(detail, detail)); });
+            select.disabled = !classification || details.length === 0;
+            select.value = details.indexOf(selectedDetail) !== -1 ? selectedDetail : '';
+            updateProductTypeHint(classification, select.value);
+        }
+
+        function updateProductTypeHint(classification, detail) {
+            var hint = document.getElementById('productTypeHint');
+            var kbli = String(state.data.kbli || state.data.application.kbli || '');
+            var activity = activityForBusiness(state.business, kbli);
+            hint.textContent = classification && detail && activity
+                ? 'Jenis produk sudah sesuai ' + detail.toLowerCase() + ', KBLI: ' + activity.nama + '.'
+                : 'Pilih klasifikasi dan rincian produk sesuai KBLI yang dipilih.';
+        }
+
+        function renderProductEditor() {
+            var fields = document.getElementById('editorModalFields');
+            fields.replaceChildren();
+            var kbli = String(state.data.kbli || state.data.application.kbli || '');
+            var activity = activityForBusiness(state.business, kbli);
+            var classifications = activity && Array.isArray(activity.jenis_produk) ? activity.jenis_produk : [];
+
+            function appendField(labelText, field, type, required) {
+                var label = document.createElement('label');
+                label.className = 'editor-modal-field';
+                label.textContent = labelText;
+                var input = document.createElement(type === 'select' ? 'select' : 'input');
+                input.dataset.modalField = field;
+                if (type !== 'select') {
+                    input.type = type;
+                    if (type === 'file') input.accept = 'image/*';
+                }
+                input.required = Boolean(required);
+                label.appendChild(input);
+                fields.appendChild(label);
+                return input;
+            }
+
+            var classification = appendField('Klasifikasi Produk', 'classification', 'select', true);
+            classification.add(new Option('Pilih Klasifikasi Produk', ''));
+            classifications.forEach(function (item) { classification.add(new Option(item, item)); });
+            if (!classifications.length) classification.disabled = true;
+            appendField('Rincian Produk', 'detail', 'select', true).disabled = true;
+            appendField('Nama Produk', 'name', 'text', true);
+            var hint = document.createElement('small');
+            hint.className = 'product-type-hint';
+            hint.id = 'productTypeHint';
+            hint.textContent = 'Pilih klasifikasi dan rincian produk sesuai KBLI yang dipilih.';
+            fields.appendChild(hint);
+            appendField('Merk', 'brand', 'text', false);
+            appendField('Unggah Foto Produk', 'photo', 'file', false);
+        }
+
+        function openProductMaterialMapping(index) {
+            var product = state.products[index];
+            if (!product) return;
+            product.materialIds = product.materialIds || [];
+            editorModalCollection = 'productMapping';
+            editorMappingProductIndex = index;
+            document.getElementById('editorModalTitle').textContent = 'Input Bahan yang Digunakan';
+            document.getElementById('editorModalDescription').textContent = 'Pilih bahan dan kemasan yang digunakan untuk produk ' + product.name + '.';
+            document.getElementById('downloadEditorTemplate').hidden = true;
+            var fields = document.getElementById('editorModalFields');
+            fields.replaceChildren();
+            var notice = document.createElement('div');
+            notice.className = 'workspace-alert';
+            notice.textContent = 'Mapping produk dan bahan harus dilengkapi sebelum mengisi proses produk halal.';
+            fields.appendChild(notice);
+            if (!state.materials.length) {
+                var empty = document.createElement('p');
+                empty.textContent = 'Belum ada bahan. Tambahkan bahan terlebih dahulu pada tab Bahan.';
+                fields.appendChild(empty);
+            }
+            state.materials.forEach(function (material) {
+                var label = document.createElement('label');
+                label.className = 'product-material-choice';
+                var checkbox = document.createElement('input');
+                checkbox.type = 'checkbox';
+                checkbox.dataset.productMaterial = 'true';
+                checkbox.value = material.id;
+                checkbox.checked = product.materialIds.indexOf(material.id) !== -1;
+                label.append(checkbox, document.createTextNode(' ' + material.name + ' (' + material.type + ')'));
+                fields.appendChild(label);
+            });
+            document.getElementById('editorModal').hidden = false;
+        }
+
         function openEditorModal(collection) {
-            var common = { factories: [['Nama Pabrik', 'name'], ['Status Pabrik', 'status', 'select', ['Milik Sendiri', 'Maklon', 'Lainnya']], ['Alamat Pabrik', 'address'], ['Provinsi', 'province'], ['Kab/Kota', 'district'], ['Kecamatan', 'subdistrict'], ['Desa/Kelurahan', 'village']], outlets: [['Nama Outlet', 'name'], ['Alamat Outlet', 'address'], ['Provinsi', 'province'], ['Kab/Kota', 'district'], ['Kecamatan', 'subdistrict'], ['Desa/Kelurahan', 'village']], legal: [['Jenis Dokumen', 'type', 'select', ['NIB', 'NPWP', 'IUMK', 'IUI', 'SIUP', 'API', 'Lainnya', 'NIB Importir', 'NIK']], ['Nomor Dokumen', 'number'], ['Instansi Penerbit', 'issuer'], ['Tanggal Dokumen', 'date', 'date'], ['Masa Berlaku', 'validity', 'date']], supervisors: [['Nama Penyelia', 'name'], ['No. KTP', 'ktp'], ['No. Kontak', 'contact'], ['Nomor Sertifikat', 'certificate'], ['Tanggal Sertifikat', 'certificateDate', 'date'], ['Nomor SK', 'sk'], ['Tanggal SK', 'skDate', 'date']], materials: [['Jenis Bahan', 'type', 'select', ['Bahan Baku', 'Bahan Tambahan', 'Bahan Penolong', 'Kemasan', 'Cleaning Agent']], ['Nama Bahan', 'name'], ['Merek', 'brand'], ['Produsen', 'producer'], ['Status Bahan', 'status', 'select', ['Bersertifikat Halal', 'Tidak wajib bersertifikat', 'Belum diisi']]], products: [['Nama Produk', 'name'], ['Jenis Produk', 'type', 'select', ['Makanan', 'Minuman', 'Lainnya']], ['Merek / Varian', 'variant'], ['Foto Produk', 'photo', 'file']], processes: [['Tahap Proses', 'name'], ['Uraian Proses', 'description', 'textarea']] };
+            document.querySelector('#editorModal .service-dialog').classList.toggle('product-modal-dialog', collection === 'products');
+            var common = { factories: [['Nama Pabrik', 'name'], ['Status Pabrik', 'status', 'select', ['Milik Sendiri', 'Maklon', 'Lainnya']], ['Alamat Pabrik', 'address'], ['Provinsi', 'province'], ['Kab/Kota', 'district'], ['Kecamatan', 'subdistrict'], ['Desa/Kelurahan', 'village']], outlets: [['Nama Outlet', 'name'], ['Alamat Outlet', 'address'], ['Provinsi', 'province'], ['Kab/Kota', 'district'], ['Kecamatan', 'subdistrict'], ['Desa/Kelurahan', 'village']], legal: [['Jenis Dokumen', 'type', 'select', ['NIB', 'NPWP', 'IUMK', 'IUI', 'SIUP', 'API', 'Lainnya', 'NIB Importir', 'NIK']], ['Nomor Dokumen', 'number'], ['Instansi Penerbit', 'issuer'], ['Tanggal Dokumen', 'date', 'date'], ['Masa Berlaku', 'validity', 'date']], supervisors: [['Nama Penyelia', 'name'], ['No. KTP', 'ktp'], ['No. Kontak', 'contact'], ['Nomor Sertifikat', 'certificate'], ['Tanggal Sertifikat', 'certificateDate', 'date'], ['Nomor SK', 'sk'], ['Tanggal SK', 'skDate', 'date']], materials: [['Jenis Bahan', 'type', 'select', ['Bahan Baku', 'Bahan Tambahan', 'Bahan Penolong', 'Kemasan', 'Cleaning Agent']], ['Nama Bahan', 'name'], ['Merek', 'brand'], ['Produsen', 'producer'], ['Status Bahan', 'status', 'select', ['Bersertifikat Halal', 'Tidak wajib bersertifikat', 'Belum diisi']]], products: [['Nama Produk', 'name'], ['Klasifikasi Produk', 'classification', 'select', (activityForBusiness(state.business, state.data.kbli || state.data.application.kbli) || {}).jenis_produk || []], ['Merek / Varian', 'variant'], ['Foto Produk', 'photo', 'file']], processes: [['Tahap Proses', 'name'], ['Uraian Proses', 'description', 'textarea']] };
             var provinces = ['Jawa Barat', 'DKI Jakarta', 'Jawa Tengah', 'Jawa Timur', 'Banten', 'Sumatera Utara'];
             var districts = ['Kabupaten Bogor', 'Kota Bogor', 'Kota Bandung', 'Kabupaten Bandung', 'Jakarta Selatan'];
             common.factories[3].push('select', provinces); common.factories[4].push('select', districts);
             common.outlets[2].push('select', provinces); common.outlets[3].push('select', districts);
-            common.materials.push(['Dokumen Bahan', 'document', 'file']);
             var titles = { legal: 'Tambah Data Aspek Legal', supervisors: 'Tambah Data Penyelia Halal', factories: 'Tambah Data Pabrik', outlets: 'Tambah Data Outlet', materials: 'Tambah Data Bahan', products: 'Tambah Data Produk', processes: 'Tambah Proses Produksi Halal' };
             common.materialUploads = [['Unggah File Bahan', 'file', 'file'], ['Keterangan', 'note']];
             titles.materialUploads = 'Unggah Bahan';
@@ -665,6 +1114,18 @@
             document.getElementById('downloadEditorTemplate').hidden = collection !== 'materialUploads';
             document.getElementById('editorModalFields').replaceChildren();
             editorModalCollection = collection;
+            if (collection === 'materials') {
+                renderMaterialEditor();
+                document.getElementById('editorModal').hidden = false;
+                return;
+            }
+            if (collection === 'products') {
+                document.getElementById('editorModalTitle').textContent = 'Tambah Nama Produk';
+                document.getElementById('editorModalDescription').textContent = 'Pilih klasifikasi dan rincian produk yang sesuai KBLI.';
+                renderProductEditor();
+                document.getElementById('editorModal').hidden = false;
+                return;
+            }
             common[collection].forEach(function (field) {
                 var label = document.createElement('label'); label.className = 'editor-modal-field'; label.textContent = field[0];
                 var input;
@@ -678,6 +1139,7 @@
         function closeEditorModal() { document.getElementById('editorModal').hidden = true; document.getElementById('editorModalForm').reset(); }
 
         var editorModalCollection = '';
+        var editorMappingProductIndex = null;
 
         function saveEditorField(event) {
             if (!state) return;
@@ -687,13 +1149,26 @@
             state.data[group] = state.data[group] || {};
             state.data[group][field] = input.value;
             input.classList.remove('editor-invalid');
-            if (group === 'application' && field === 'productType' && input.value) state.data.productCategory = input.value;
+            if (group === 'application' && field === 'productType') state.data.productCategory = input.value;
+            if (group === 'application' && field === 'kbli') state.data.kbli = input.value;
             if (group === 'application' && field === 'facilitationCode') state.data.facilitationCode = input.value;
             saveState();
         }
 
         function saveEditorSection() {
             var activePanel = document.querySelector('[data-editor-panel].active');
+            if (activePanel && activePanel.dataset.editorPanel === 'process') {
+                var processDescription = document.getElementById('editorProcessDescription').value.trim();
+                state.processes = processDescription.split('\n').map(function (line) { return line.replace(/^\s*\d+[.)]\s*/, '').trim(); }).filter(Boolean).map(function (name) { return { name: name, description: '' }; });
+                if (!state.processes.length || !processDescription) {
+                    var processName = document.getElementById('editorProcessName');
+                    var processError = document.getElementById('editorProcessError');
+                    processError.hidden = false;
+                    processName.focus();
+                    return;
+                }
+                state.data.processDescription = processDescription;
+            }
             var requiredFields = activePanel && activePanel.dataset.editorPanel === 'application'
                 ? ['requestNumber', 'requestDate', 'serviceType', 'productType', 'brand', 'market', 'companion', 'mentor', 'province']
                 : (activePanel && activePanel.dataset.editorPanel === 'business' ? ['name', 'phone', 'email'] : []);
@@ -813,8 +1288,9 @@
                 if (state.business.status !== 'tersedia') return 'NIB contoh tersebut sudah digunakan. Pilih usaha lain.';
             }
             if (step === 1 && (!state.data.facilitationCode || !state.data.supervisorName || !state.data.productCategory || !state.data.businessAddress || !state.documents.request || !state.documents.statement)) return 'Lengkapi data pengajuan dan bentuk kedua surat.';
-            if (step === 2 && state.materials.length === 0) return 'Tambahkan minimal satu bahan.';
-            if (step === 3 && (state.products.length === 0 || state.products.some(function (product) { return product.materialIds.length === 0; }))) return 'Tambahkan minimal satu produk dan pilih bahan yang digunakan.';
+            if (step === 2 && !hasMinimumMaterials(state.materials)) { var counts = getMaterialMinimumCounts(state.materials); var needed = []; if (counts.ingredients < 3) needed.push((3 - counts.ingredients) + ' bahan'); if (counts.packaging < 1) needed.push('1 kemasan'); if (counts.cleaning < 1) needed.push('1 cleaning agent'); return 'Lengkapi syarat minimum sebelum lanjut: ' + needed.join(', ') + '.'; }
+            if (step === 3 && (state.products.length === 0 || state.products.some(function (product) { return !product.classification || !product.detail || !product.name || (product.materialIds || []).length === 0; }))) return 'Lengkapi klasifikasi, rincian, nama produk, dan mapping bahan yang digunakan.';
+            if (step === 3 && state.products.some(function (product) { var allowedTypes = (activityForBusiness(state.business, state.data.kbli || (state.data.application || {}).kbli) || {}).jenis_produk || []; return allowedTypes.indexOf(product.classification) === -1; })) return 'Perbarui klasifikasi produk agar sesuai dengan KBLI yang dipilih.';
             if (step === 4 && state.processes.length === 0) return 'Tambahkan minimal satu tahap proses produksi.';
             if (step === 5 && (!state.declaration.agreed || !state.declaration.pledgeDownloaded)) return 'Setujui pernyataan dan unduh ikrar contoh.';
             return '';
@@ -840,7 +1316,7 @@
             document.getElementById('questionProgressBar').style.width = ((answered / 7) * 100) + '%';
         }
 
-        function openServiceModal() { document.getElementById('wizard').hidden = true; document.getElementById('serviceModal').hidden = false; }
+        function openServiceModal() { var business = state && state.business ? state.business : (businesses.find(function (item) { return item.nib === activeNib; }) || businesses[0]); var select = document.getElementById('serviceKbli'); fillKbliSelect(select, business, ''); document.getElementById('wizard').hidden = true; document.getElementById('serviceModal').hidden = false; }
         function closeServiceModal() { document.getElementById('serviceModal').hidden = true; if (state && state.status === 'questionnaire') { document.getElementById('wizard').classList.add('questionnaire-mode'); document.getElementById('wizard').hidden = false; return; } document.getElementById('wizard').hidden = true; document.getElementById('emptyState').hidden = false; document.getElementById('selfDeclareHeading').hidden = false; }
         function cancelApplication() { if (state && state.number) { submissions = submissions.filter(function (item) { return item.number !== state.number; }); sessionStorage.setItem(submissionsKey, JSON.stringify(submissions)); } sessionStorage.removeItem(storageKey); state = null; document.getElementById('wizard').hidden = true; document.getElementById('serviceModal').hidden = true; document.getElementById('emptyState').hidden = false; document.getElementById('selfDeclareHeading').hidden = false; renderSubmissionRows(); }
 
@@ -937,12 +1413,13 @@
         }
 
         function renderProducts() {
+            fillProductTypeSelect(document.getElementById('productClassification'), state.data.kbli || (state.data.application || {}).kbli, '');
             var body = document.getElementById('productTable');
             body.replaceChildren();
             if (state.products.length === 0) {
                 var row = document.createElement('tr');
                 var cell = createCell('Belum ada produk.');
-                cell.colSpan = 4;
+                cell.colSpan = 5;
                 cell.className = 'workspace-table-empty';
                 row.appendChild(cell);
                 body.appendChild(row);
@@ -951,6 +1428,7 @@
             state.products.forEach(function (product, index) {
                 var row = document.createElement('tr');
                 row.appendChild(createCell(product.name + ' — ' + product.variant));
+                row.appendChild(createCell(product.classification || '-'));
                 row.appendChild(createCell(product.photo || 'Tanpa foto contoh'));
                 row.appendChild(createCell(materialNames(product.materialIds)));
                 var action = document.createElement('td');
@@ -1109,6 +1587,7 @@
                 name: document.getElementById('productName').value.trim(),
                 variant: document.getElementById('productVariant').value.trim(),
                 photo: photo ? photo.name : '',
+                classification: document.getElementById('productClassification').value,
                 materialIds: materialIds
             });
             event.currentTarget.reset();
@@ -1179,25 +1658,170 @@
 
         document.getElementById('closeServiceModal').addEventListener('click', closeServiceModal);
         document.getElementById('cancelServiceModal').addEventListener('click', closeServiceModal);
-        document.getElementById('chooseNewService').addEventListener('click', function () { var select = document.getElementById('serviceKbli'); var selected = select.value; if (!selected) { tampilkanToast('Pilih KBLI/Usaha/Kegiatan terlebih dahulu.'); return; } state.status = 'draft'; state.step = 1; state.business = businesses.find(function (item) { return item.nib === profile.nib; }) || businesses[0]; state.data.kbli = selected; state.data.productCategory = select.selectedOptions[0].textContent.trim(); currentStep = 1; document.getElementById('wizard').classList.remove('questionnaire-mode'); document.getElementById('serviceModal').hidden = true; restoreForm(); saveState(); renderAll(); showDetails(); });
+        document.getElementById('chooseNewService').addEventListener('click', function () { var select = document.getElementById('serviceKbli'); var selected = select.value; if (!selected) { tampilkanToast('Pilih KBLI/Usaha/Kegiatan terlebih dahulu.'); return; } state.status = 'draft'; state.step = 1; state.business = businesses.find(function (item) { return item.nib === (profile.nib || activeNib); }) || state.business || businesses[0]; state.data.kbli = selected; state.data.productCategory = ''; state.data.application.kbli = selected; state.data.application.productType = ''; currentStep = 1; document.getElementById('wizard').classList.remove('questionnaire-mode'); document.getElementById('serviceModal').hidden = true; restoreForm(); saveState(); renderAll(); showDetails(); });
 
         document.getElementById('backToSubmissions').addEventListener('click', function () { document.getElementById('detailState').hidden = true; document.getElementById('emptyState').hidden = false; document.getElementById('selfDeclareHeading').hidden = false; document.getElementById('simulationNotice').hidden = false; document.querySelector('.sim-banner').hidden = false; });
         document.getElementById('editApplication').addEventListener('click', function () { showEditor('business'); });
         document.getElementById('deleteDraft').addEventListener('click', function () { if (!state || !window.confirm('Hapus pengajuan ini?')) return; drafts = drafts.filter(function (item) { return item.number !== state.number; }); submissions = submissions.filter(function (item) { return item.number !== state.number; }); sessionStorage.setItem(draftsKey, JSON.stringify(drafts)); sessionStorage.setItem(submissionsKey, JSON.stringify(submissions)); sessionStorage.removeItem(storageKey); state = null; renderSubmissionRows(); document.getElementById('detailState').hidden = true; document.getElementById('emptyState').hidden = false; document.getElementById('selfDeclareHeading').hidden = false; document.getElementById('simulationNotice').hidden = false; document.querySelector('.sim-banner').hidden = false; });
-        document.getElementById('updateDetailKbli').addEventListener('click', function () { if (!state) return; var select = document.getElementById('detailKbli'); state.data.kbli = select.value; state.data.productCategory = select.selectedOptions[0] ? select.selectedOptions[0].textContent.trim() : ''; saveState(); renderDetails(); tampilkanToast('KBLI berhasil diperbarui.'); });
+        document.getElementById('updateDetailKbli').addEventListener('click', function () { if (!state) return; var select = document.getElementById('detailKbli'); if (!select.value) { tampilkanToast('Pilih KBLI dari data kegiatan usaha terlebih dahulu.'); return; } state.data.kbli = select.value; state.data.application.kbli = select.value; var choices = (activityForBusiness(state.business, select.value) || {}).jenis_produk || []; if (choices.indexOf(state.data.application.productType) === -1) { state.data.application.productType = ''; state.data.productCategory = ''; } saveState(); renderDetails(); tampilkanToast('KBLI pengajuan diperbarui. Pilihan jenis produk mengikuti KBLI tersebut.'); });
+        document.getElementById('updateApplicationKbli').addEventListener('click', function () { if (!state) return; var select = document.getElementById('applicationKbli'); if (!select.value) { tampilkanToast('Pilih KBLI dari kegiatan usaha terlebih dahulu.'); return; } state.data.kbli = select.value; state.data.application.kbli = select.value; state.data.application.productType = ''; state.data.productCategory = ''; fillProductTypeSelect(document.getElementById('applicationProductType'), select.value, ''); saveState(); renderDetails(); tampilkanToast('Data OSS diperbarui. Pilihan jenis produk disesuaikan dengan KBLI.'); });
         document.getElementById('editorBack').addEventListener('click', function () { saveState(); showDetails(); });
         document.querySelectorAll('[data-editor-tab]').forEach(function (button) { button.addEventListener('click', function () { setEditorTab(button.dataset.editorTab); }); });
         document.querySelectorAll('[data-edit-step]').forEach(function (button) { button.addEventListener('click', function () { var cardTitle = button.closest('article') ? button.closest('article').querySelector('h2') : null; var tab = cardTitle && /pabrik|outlet/i.test(cardTitle.textContent) ? 'facilities' : (cardTitle && /bahan/i.test(cardTitle.textContent) ? 'materials' : (cardTitle && /produk/i.test(cardTitle.textContent) ? 'products' : (cardTitle && /proses/i.test(cardTitle.textContent) ? 'process' : 'business'))); showEditor(tab); }); });
         document.querySelectorAll('[data-editor-group][data-editor-field]').forEach(function (input) { input.addEventListener('input', saveEditorField); input.addEventListener('change', saveEditorField); });
         document.querySelector('[data-editor-group="application"][data-editor-field="province"]').addEventListener('change', function () { var district = document.querySelector('[data-editor-group="application"][data-editor-field="district"]'); updateDistrictOptions(district, this.value, ''); saveEditorField({ currentTarget: this }); });
-        document.getElementById('editorModalFields').addEventListener('change', function (event) { if (event.target.dataset.modalField !== 'province') return; var district = document.querySelector('#editorModalFields [data-modal-field="district"]'); updateDistrictOptions(district, event.target.value, ''); });
+        document.getElementById('editorModalFields').addEventListener('change', function (event) {
+            if (event.target.dataset.modalField === 'materialType') { renderMaterialEditor(event.target.value); return; }
+            if (event.target.dataset.modalField === 'classification') { updateProductDetailsSelect(event.target.value, ''); return; }
+            if (event.target.dataset.modalField === 'detail') { var classification = document.querySelector('#editorModalFields [data-modal-field="classification"]'); updateProductTypeHint(classification.value, event.target.value); return; }
+            if (event.target.dataset.modalField !== 'province') return;
+            var district = document.querySelector('#editorModalFields [data-modal-field="district"]'); updateDistrictOptions(district, event.target.value, '');
+        });
+        document.getElementById('addEditorProcess').addEventListener('click', function () {
+            var input = document.getElementById('editorProcessName');
+            var name = input.value.trim();
+            var error = document.getElementById('editorProcessError');
+            if (!name) { error.hidden = false; input.focus(); return; }
+            error.hidden = true;
+            state.processes.push({ name: name, description: '' });
+            var description = document.getElementById('editorProcessDescription');
+            var lines = description.value.trim();
+            description.value = (lines ? lines + '\n' : '') + state.processes.length + '. ' + name;
+            state.data.processDescription = description.value;
+            input.value = '';
+            saveState();
+            renderEditorTables();
+            renderDetails();
+        });
+        document.getElementById('editorProcessName').addEventListener('input', function () { document.getElementById('editorProcessError').hidden = true; });
+        document.getElementById('editorProcessDescription').addEventListener('input', function () {
+            state.data.processDescription = this.value;
+            saveState();
+            updateEditorRequirements();
+        });
+        document.getElementById('agreeEditorDeclaration').addEventListener('click', function () {
+            state.declaration = state.declaration || { agreed: false, pledgeDownloaded: false };
+            state.declaration.agreed = true;
+            saveState();
+            renderEditorDeclaration();
+            tampilkanToast('Pernyataan disetujui. Silakan unduh ikrar.');
+        });
+        document.getElementById('downloadEditorPledge').addEventListener('click', function () {
+            if (!state.declaration || !state.declaration.agreed) return;
+            state.declaration.pledgeDownloaded = true;
+            saveState();
+            downloadText('ikrar-pelaku-usaha-simulasi.txt', 'Ikrar Pelaku Usaha', 'Nomor Pengajuan: ' + state.number + '\nNama Pelaku Usaha: ' + (document.getElementById('declarationOwner').textContent || '-') + '\nDokumen simulasi untuk kebutuhan pelatihan.');
+            tampilkanToast('Ikrar simulasi berhasil diunduh.');
+        });
         document.querySelectorAll('[data-save-editor]').forEach(function (button) { button.addEventListener('click', saveEditorSection); });
         document.querySelectorAll('[data-add-record]').forEach(function (button) { button.addEventListener('click', function () { openEditorModal(button.dataset.addRecord); }); });
+        document.getElementById('editorProductTable').addEventListener('click', function (event) {
+            var menuButton = event.target.closest('[data-product-menu]');
+            if (!menuButton) return;
+            var options = document.querySelector('.product-action-options[data-product-options="' + menuButton.dataset.productMenu + '"]');
+            if (!options) return;
+            var shouldOpen = options.hidden;
+            closeProductActionMenus();
+            if (shouldOpen) openProductActionMenu(menuButton, options);
+        });
+        document.addEventListener('click', function (event) {
+            var mapButton = event.target.closest('[data-map-product]');
+            if (mapButton) {
+                var productIndex = Number(mapButton.dataset.mapProduct);
+                closeProductActionMenus();
+                openProductMaterialMapping(productIndex);
+                return;
+            }
+            if (!event.target.closest('.product-action-menu') && !event.target.closest('.product-action-options')) closeProductActionMenus();
+        });
         document.getElementById('closeEditorModal').addEventListener('click', closeEditorModal);
         document.getElementById('cancelEditorModal').addEventListener('click', closeEditorModal);
+        document.getElementById('editorModalFields').addEventListener('click', function (event) {
+            var searchButton = event.target.closest('[data-material-search-action="search"]');
+            if (searchButton) {
+                editorMaterialLookupType = document.querySelector('#editorModalFields [data-modal-field="materialType"]').value;
+                document.getElementById('lookupName').value = document.querySelector('[data-material-search="catalog"]').value;
+                document.getElementById('lookupProducer').value = '';
+                document.getElementById('lookupCertificate').value = '';
+                var isUncertified = editorMaterialLookupType === 'Bahan Tidak Bersertifikat';
+                var isForeign = editorMaterialLookupType === 'Bahan Registrasi Sertifikat Halal Luar Negeri';
+                var supplierInput = document.getElementById('lookupProducer');
+                var certificateInput = document.getElementById('lookupCertificate');
+                supplierInput.parentElement.hidden = isUncertified;
+                certificateInput.parentElement.hidden = isUncertified;
+                supplierInput.parentElement.firstChild.textContent = isForeign ? 'Nama Importir' : 'Nama Produsen';
+                supplierInput.placeholder = isForeign ? 'Nama Importir' : 'Nama Produsen';
+                certificateInput.parentElement.firstChild.textContent = 'Nomor Sertifikat';
+                document.getElementById('materialLookupTitle').textContent = isUncertified ? 'Cari Bahan Tidak Bersertifikat' : (isForeign ? 'Cari Bahan Registrasi SH Luar Negeri' : 'Cari Bahan Bersertifikat');
+                document.getElementById('certifiedMaterialResults').replaceChildren();
+                document.getElementById('materialLookupModal').hidden = false;
+                searchCertifiedMaterials();
+            }
+        });
+        var lookupTableWrap = document.querySelector('.material-lookup-table-wrap');
+        var lookupSummary = document.createElement('div'); lookupSummary.className = 'material-lookup-summary'; lookupSummary.id = 'materialLookupCount';
+        lookupTableWrap.after(lookupSummary);
+        var resetMaterialSearch = document.createElement('button'); resetMaterialSearch.type = 'button'; resetMaterialSearch.className = 'btn btn-garis btn-kecil'; resetMaterialSearch.textContent = 'Reset';
+        document.getElementById('searchCertifiedMaterials').before(resetMaterialSearch);
+        resetMaterialSearch.addEventListener('click', function () { document.getElementById('lookupName').value = ''; document.getElementById('lookupProducer').value = ''; document.getElementById('lookupCertificate').value = ''; searchCertifiedMaterials(); });
+        document.getElementById('searchCertifiedMaterials').addEventListener('click', searchCertifiedMaterials);
+        document.getElementById('closeMaterialLookup').addEventListener('click', function () { document.getElementById('materialLookupModal').hidden = true; });
+        document.getElementById('certifiedMaterialResults').addEventListener('click', function (event) {
+            var choose = event.target.closest('[data-choose-material]');
+            if (!choose) return;
+            var selectedCatalog = editorMaterialLookupType === 'Bahan Tidak Bersertifikat' ? uncertifiedMaterialCatalog : (editorMaterialLookupType === 'Bahan Registrasi Sertifikat Halal Luar Negeri' ? foreignMaterialCatalog : certifiedMaterialCatalog);
+            var item = selectedCatalog.find(function (candidate) { return candidate.name === choose.dataset.chooseMaterial; });
+            if (!item) return;
+            var category = document.querySelector('#editorModalFields [data-modal-field="type"]');
+            if (category) category.value = item.group;
+            [['name', item.name], ['brand', item.brand], ['producer', item.producer], ['importer', item.importer], ['certificate', item.certificate], ['group', item.group]].forEach(function (entry) {
+                var input = document.querySelector('#editorModalFields [data-modal-field="' + entry[0] + '"]');
+                if (input) input.value = entry[1];
+            });
+            document.querySelector('#editorModalFields [data-material-search="catalog"]').value = item.name;
+            document.getElementById('materialLookupModal').hidden = true;
+        });
         document.getElementById('downloadEditorTemplate').addEventListener('click', function () { downloadText('template-bahan.csv', 'Template Daftar Bahan', 'Jenis Bahan,Nama Bahan,Merek,Produsen,Status'); });
-        document.getElementById('editorModalForm').addEventListener('submit', function (event) { event.preventDefault(); var record = {}; document.querySelectorAll('[data-modal-field]').forEach(function (input) { record[input.dataset.modalField] = input.type === 'file' ? ((input.files[0] && input.files[0].name) || '') : input.value.trim(); }); state[editorModalCollection].push(record); saveState(); renderEditorTables(); renderDetails(); closeEditorModal(); tampilkanToast('Data berhasil ditambahkan.'); });
-        document.addEventListener('click', function (event) { var remove = event.target.closest('[data-record-collection]'); if (!remove || !state) return; state[remove.dataset.recordCollection].splice(Number(remove.dataset.recordIndex), 1); saveState(); renderEditorTables(); renderDetails(); });
+        document.getElementById('editorModalForm').addEventListener('submit', function (event) {
+            event.preventDefault();
+            if (editorModalCollection === 'productMapping') {
+                var product = state.products[editorMappingProductIndex];
+                if (!product) return;
+                var selectedMaterials = Array.from(document.querySelectorAll('[data-product-material]:checked')).map(function (input) { return input.value; });
+                if (!selectedMaterials.length) { tampilkanToast('Pilih setidaknya satu bahan yang digunakan produk ini.'); return; }
+                product.materialIds = selectedMaterials;
+                saveState();
+                renderEditorTables();
+                renderDetails();
+                closeEditorModal();
+                tampilkanToast('Mapping bahan produk berhasil disimpan.');
+                return;
+            }
+            var record = {};
+            document.querySelectorAll('[data-modal-field]').forEach(function (input) { record[input.dataset.modalField] = input.type === 'file' ? ((input.files[0] && input.files[0].name) || '') : input.value.trim(); });
+            if (editorModalCollection === 'materials') { record.id = 'material-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8); record.group = record.group || record.type; record.validity = '-'; record.verification = 'Belum'; }
+            if (editorModalCollection === 'products') { record.variant = record.brand; record.materialIds = []; record.verification = 'Belum'; }
+            state[editorModalCollection].push(record);
+            saveState();
+            renderEditorTables();
+            renderDetails();
+            closeEditorModal();
+            tampilkanToast('Data berhasil ditambahkan.');
+        });
+        document.addEventListener('click', function (event) {
+            var remove = event.target.closest('[data-record-collection]');
+            if (!remove || !state) return;
+            var collection = remove.dataset.recordCollection;
+            var index = Number(remove.dataset.recordIndex);
+            if (collection === 'materials') {
+                var material = state.materials[index];
+                if (material) state.products.forEach(function (product) { product.materialIds = (product.materialIds || []).filter(function (id) { return id !== material.id; }); });
+            }
+            state[collection].splice(index, 1);
+            saveState();
+            renderEditorTables();
+            renderDetails();
+        });
         document.getElementById('submitDraft').addEventListener('click', function () { if (!state) return; if (!window.confirm('Kirim pengajuan ini ke tahap pemeriksaan?')) return; state.status = 'submitted'; state.submittedAt = new Date().toISOString(); saveState(); document.getElementById('detailState').hidden = true; document.getElementById('submittedState').hidden = false; });
 
         document.getElementById('submissionRows').addEventListener('click', function (event) {
@@ -1231,7 +1855,11 @@
                 var target = Number(button.dataset.step);
                 captureStep(currentStep);
                 if (document.getElementById('wizard').dataset.mode === 'edit') { showStep(target); return; }
-                if (target <= currentStep || validateStep(currentStep, true)) showStep(target);
+                if (target <= currentStep) { showStep(target); return; }
+                for (var step = currentStep; step < target; step += 1) {
+                    if (!validateStep(step, true)) { showStep(step); setError(validationMessage(step)); return; }
+                }
+                showStep(target);
             });
         });
 

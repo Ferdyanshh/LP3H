@@ -71,7 +71,15 @@
     .oss-kbli-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
     .oss-kbli-head h3 { margin: 0; color: #34374d; font-size: 15px; }
     .oss-dialog-foot { padding: 14px 20px; display: flex; justify-content: flex-end; gap: 9px; border-top: 1px solid #ededf1; }
-    @media (max-width: 650px) { .oss-summary { grid-template-columns: 1fr; }.oss-summary .full { grid-column: auto; } }
+    .kbli-entry-modal[hidden] { display: none; }
+    .kbli-entry-modal { position: fixed; inset: 0; z-index: 130; display: grid; place-items: center; padding: 20px; background: rgba(31, 30, 46, .6); }
+    .kbli-entry-dialog { width: min(720px, 100%); max-height: calc(100vh - 40px); overflow-y: auto; border-radius: 13px; background: #fff; box-shadow: 0 20px 60px rgba(33, 22, 50, .3); }
+    .kbli-entry-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .kbli-entry-fields label { display: grid; gap: 6px; color: #626a7e; font-size: 12px; }
+    .kbli-entry-fields input, .kbli-entry-fields select, .kbli-entry-fields textarea { width: 100%; min-height: 42px; padding: 10px 12px; border: 1px solid #d9d9e2; border-radius: 8px; background: #fff; color: #34374d; font: inherit; }
+    .kbli-entry-fields textarea { min-height: 76px; resize: vertical; }
+    .kbli-entry-fields .full { grid-column: 1 / -1; }
+    @media (max-width: 650px) { .oss-summary { grid-template-columns: 1fr; }.oss-summary .full { grid-column: auto; }.kbli-entry-fields { grid-template-columns: 1fr; }.kbli-entry-fields .full { grid-column: auto; } }
     @media (max-width: 1000px) { .business-grid { grid-template-columns: 1fr; } .business-side { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 700px) { .business-heading { align-items: flex-start; flex-direction: column; } .profile-details, .coordinates, .business-side { grid-template-columns: 1fr; } .profile-detail.full { grid-column: auto; } }
 </style>
@@ -142,6 +150,27 @@
                 <div class="oss-dialog-foot"><button type="button" class="outline-button" id="backOssModal">Kembali</button><button type="button" class="outline-button primary" id="submitOssModal">Kirim</button></div>
             </div>
         </div>
+        <div class="kbli-entry-modal" id="kbliEntryModal" hidden>
+            <div class="kbli-entry-dialog" role="dialog" aria-modal="true" aria-labelledby="kbliEntryTitle">
+                <div class="oss-dialog-head"><h2 id="kbliEntryTitle">Masukkan Data KBLI</h2><button type="button" class="oss-close" id="closeKbliEntry" aria-label="Tutup">×</button></div>
+                <form id="kbliEntryForm">
+                    <div class="oss-dialog-body">
+                        <div class="kbli-entry-fields">
+                            <label class="full">Pilih KBLI
+                                <select id="kbliEntryCode" required><option value="">Pilih KBLI makanan</option>@foreach (config('sihalal.kbli_makanan') as $kbli)<option value="{{ $kbli['kode'] }}">{{ $kbli['kode'] }} — {{ $kbli['nama'] }}</option>@endforeach</select>
+                            </label>
+                            <label class="full">Uraian Usaha<textarea id="kbliEntryDescription" readonly placeholder="Uraian KBLI akan tampil setelah dipilih"></textarea></label>
+                            <label class="full">Alamat Usaha<input id="kbliEntryAddress" type="text" required placeholder="Masukkan alamat kegiatan usaha"></label>
+                            <label>Provinsi<select id="kbliEntryProvince" required><option value="">Pilih Provinsi</option><option>Jawa Barat</option><option>DKI Jakarta</option><option>Jawa Tengah</option><option>Jawa Timur</option><option>Banten</option><option>Sumatera Barat</option></select></label>
+                            <label>Kab/Kota<select id="kbliEntryCity" required disabled><option value="">Pilih Provinsi dahulu</option></select></label>
+                            <label>Kode Pos<input id="kbliEntryPostal" type="text" inputmode="numeric" maxlength="5" placeholder="Contoh: 40111"></label>
+                        </div>
+                        <p class="oss-summary-label" id="kbliEntryNote" style="margin:12px 0 0">Data KBLI ini disimpan sebagai data simulasi pada browser.</p>
+                    </div>
+                    <div class="oss-dialog-foot"><button type="button" class="outline-button" id="cancelKbliEntry">Batal</button><button type="submit" class="outline-button primary">Simpan</button></div>
+                </form>
+            </div>
+        </div>
     </main>
 </div>
 @endsection
@@ -155,8 +184,11 @@
         function formatMoney(value) { return 'Rp ' + Number(value || 0).toLocaleString('id-ID'); }
         var profile = readJson('sim_sihalal_profil') || {};
         var nib = readJson('sim_sihalal_nib') || {};
+        var kbliFoodCatalog = @json(config('sihalal.kbli_makanan'));
         var activity = nib.kegiatan && nib.kegiatan[0] ? nib.kegiatan[0] : {};
         var data = Object.assign({ nama_perusahaan: nib.nama_perusahaan || 'WARUNG MAKAN BU SARI (CONTOH)', nib: nib.nib || '1001000000001', npwp: nib.npwp || '-', alamat: nib.alamat || 'Jl. Contoh Raya No. 1, Kota Bandung, Jawa Barat', kategori: nib.kategori || 'UMK', skala: nib.skala || 'Usaha Mikro', modal_dasar: nib.modal_dasar || 0, negara: 'Indonesia', jenis_badan_usaha: 'Lainnya', asal_usaha: 'Dalam Negeri', kbli: activity.kbli || '56101', kbli_nama: activity.nama || 'Restoran dan Rumah Makan', kbli_alamat: activity.alamat || '-', pabrik_nama: 'rumah produksi', pabrik_alamat: nib.alamat || 'Jl. Contoh Raya No. 1', outlet_nama: 'rumah produksi', outlet_alamat: nib.alamat || 'Jl. Contoh Raya No. 1', penyelia_nama: '', penyelia_ktp: '', penyelia_telepon: '', penyelia_sertifikat: '', penyelia_sk: '' }, profile);
+        nib = Object.assign({ nib: data.nib, nama_perusahaan: data.nama_perusahaan, alamat: data.alamat, npwp: data.npwp, kategori: data.kategori, skala: data.skala, modal_dasar: data.modal_dasar, kegiatan: data.kegiatan || [{ kbli: data.kbli, nama: data.kbli_nama, alamat: data.kbli_alamat, modal: data.modal_dasar }] }, nib);
+        nib.kegiatan = Array.isArray(nib.kegiatan) && nib.kegiatan.length ? nib.kegiatan : [{ kbli: data.kbli, nama: data.kbli_nama, alamat: data.kbli_alamat, modal: data.modal_dasar }];
 
         function render() {
             document.querySelectorAll('[data-view]').forEach(function (element) { var value = data[element.dataset.view]; element.textContent = element.dataset.view === 'modal_dasar' ? formatMoney(value) : displayValue(value); });
@@ -185,13 +217,68 @@
             });
         }
 
+        function closeKbliEntry() {
+            document.getElementById('kbliEntryModal').hidden = true;
+            document.getElementById('kbliEntryForm').reset();
+            document.getElementById('kbliEntryCity').replaceChildren(new Option('Pilih Provinsi dahulu', ''));
+            document.getElementById('kbliEntryCity').disabled = true;
+            document.getElementById('kbliEntryDescription').value = '';
+        }
+
+        function setKbliDescription() {
+            var selected = kbliFoodCatalog.find(function (item) { return item.kode === document.getElementById('kbliEntryCode').value; });
+            document.getElementById('kbliEntryDescription').value = selected ? selected.uraian : '';
+        }
+
+        function setKbliCities(province) {
+            var cities = {
+                'Jawa Barat': ['Kota Bandung', 'Kabupaten Bandung', 'Kota Bogor', 'Kabupaten Bogor', 'Kota Bekasi', 'Kabupaten Bekasi'],
+                'DKI Jakarta': ['Kota Administrasi Jakarta Selatan', 'Kota Administrasi Jakarta Timur', 'Kota Administrasi Jakarta Barat'],
+                'Jawa Tengah': ['Kota Semarang', 'Kabupaten Semarang', 'Kota Surakarta'],
+                'Jawa Timur': ['Kota Surabaya', 'Kabupaten Malang', 'Kota Malang'],
+                Banten: ['Kota Tangerang', 'Kabupaten Tangerang', 'Kota Serang'],
+                'Sumatera Barat': ['Kota Padang', 'Kabupaten Agam']
+            }[province] || [];
+            var select = document.getElementById('kbliEntryCity');
+            select.replaceChildren(new Option(cities.length ? 'Pilih Kab/Kota' : 'Tidak ada pilihan wilayah contoh', ''));
+            cities.forEach(function (city) { select.add(new Option(city, city)); });
+            select.disabled = cities.length === 0;
+        }
+
         render();
         initializeMap();
         document.getElementById('ossButton').addEventListener('click', function () { nib = readJson('sim_sihalal_nib') || {}; renderOssModal(); document.getElementById('ossModal').hidden = false; });
         document.getElementById('closeOssModal').addEventListener('click', closeOssModal);
         document.getElementById('backOssModal').addEventListener('click', closeOssModal);
-        document.getElementById('submitOssModal').addEventListener('click', function () { data = Object.assign({}, data, nib); sessionStorage.setItem('sim_sihalal_profil', JSON.stringify(data)); render(); closeOssModal(); var notice = document.getElementById('savedNotice'); notice.textContent = 'Data OSS berhasil dikirim ke profil simulasi.'; notice.classList.add('show'); });
-        document.getElementById('addKbli').addEventListener('click', function () { window.alert('Tambah KBLI tersedia pada simulasi ini.'); });
+        document.getElementById('submitOssModal').addEventListener('click', function () { data = Object.assign({}, data, nib); data.kegiatan = nib.kegiatan || []; if (data.kegiatan[0]) { data.kbli = data.kegiatan[0].kbli; data.kbli_nama = data.kegiatan[0].nama; data.kbli_alamat = data.kegiatan[0].alamat; } sessionStorage.setItem('sim_sihalal_nib', JSON.stringify(nib)); sessionStorage.setItem('sim_sihalal_profil', JSON.stringify(data)); render(); closeOssModal(); var notice = document.getElementById('savedNotice'); notice.textContent = 'Data OSS berhasil dikirim ke profil simulasi.'; notice.classList.add('show'); });
+        document.getElementById('addKbli').addEventListener('click', function () { document.getElementById('kbliEntryModal').hidden = false; });
+        document.getElementById('closeKbliEntry').addEventListener('click', closeKbliEntry);
+        document.getElementById('cancelKbliEntry').addEventListener('click', closeKbliEntry);
+        document.getElementById('kbliEntryCode').addEventListener('change', setKbliDescription);
+        document.getElementById('kbliEntryProvince').addEventListener('change', function () { setKbliCities(this.value); });
+        document.getElementById('kbliEntryForm').addEventListener('submit', function (event) {
+            event.preventDefault();
+            var selected = kbliFoodCatalog.find(function (item) { return item.kode === document.getElementById('kbliEntryCode').value; });
+            var province = document.getElementById('kbliEntryProvince').value;
+            var city = document.getElementById('kbliEntryCity').value;
+            if (!selected || !city) return;
+            nib.kegiatan = Array.isArray(nib.kegiatan) ? nib.kegiatan : [];
+            if (nib.kegiatan.some(function (item) { return item.kbli === selected.kode && item.alamat === document.getElementById('kbliEntryAddress').value.trim(); })) {
+                document.getElementById('kbliEntryNote').textContent = 'KBLI dan alamat kegiatan ini sudah ada pada daftar.';
+                return;
+            }
+            var address = document.getElementById('kbliEntryAddress').value.trim();
+            nib.kegiatan.push({ kbli: selected.kode, nama: selected.nama, uraian: selected.uraian, jenis_produk: selected.jenis_produk, alamat: address + ', ' + city + ', ' + province, kota: city, provinsi: province, kode_pos: document.getElementById('kbliEntryPostal').value.trim(), modal: Number(nib.modal_dasar) || 0 });
+            data.kegiatan = nib.kegiatan;
+            sessionStorage.setItem('sim_sihalal_nib', JSON.stringify(nib));
+            sessionStorage.setItem('sim_sihalal_profil', JSON.stringify(data));
+            render();
+            renderOssModal();
+            closeKbliEntry();
+            var notice = document.getElementById('savedNotice');
+            notice.textContent = 'KBLI berhasil ditambahkan ke daftar kegiatan simulasi.';
+            notice.classList.add('show');
+        });
         document.querySelectorAll('[data-upload]').forEach(function (button) { button.addEventListener('click', function () { window.alert('Unggah ' + button.dataset.upload + ' tersedia pada simulasi ini.'); }); });
     })();
 </script>
