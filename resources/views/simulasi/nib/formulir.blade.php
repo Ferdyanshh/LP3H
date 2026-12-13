@@ -660,5 +660,36 @@
 
         window.location.href = "{{ route('simulasi.nib.terbit') }}";
     }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        if (window.initOssTour) {
+            window.initOssTour('nib_formulir', [
+                {
+                    element: '.wizard-nav',
+                    popover: {
+                        title: '5 Tahap Formulir NIB',
+                        description: 'Pengajuan NIB terdiri dari 5 langkah: Data Pelaku Usaha, Data Usaha, KBLI & Produk, Modal & Risiko, serta Pernyataan Mandiri.',
+                        side: 'bottom'
+                    }
+                },
+                {
+                    element: '#f_nik',
+                    popover: {
+                        title: 'Lengkapi Data per Langkah',
+                        description: 'Isi kolom bertanda bintang merah (*), lalu klik <b>Simpan &amp; Lanjutkan</b> di bagian bawah formulir untuk pindah ke langkah berikutnya.',
+                        side: 'bottom'
+                    }
+                },
+                {
+                    element: '#btnIsiSemua',
+                    popover: {
+                        title: 'Isi Otomatis Semua Langkah',
+                        description: 'Klik tombol ini jika ingin mengisi contoh data di semua langkah sekaligus untuk melihat hasil akhir NIB.',
+                        side: 'bottom'
+                    }
+                }
+            ]);
+        }
+    });
 </script>
 @endpush

@@ -208,6 +208,35 @@
         }
         if (d.nik) document.getElementById('mailUsername').textContent = d.nik;
         if (d.skala) document.getElementById('mailSkala').textContent = d.skala === 'UMK' ? 'Usaha Mikro dan Kecil (UMK)' : 'Non UMK';
+
+        if (window.initOssTour) {
+            window.initOssTour('nib_aktivasi', [
+                {
+                    element: '.email-client',
+                    popover: {
+                        title: 'Simulasi Kotak Masuk Email',
+                        description: 'Setelah mendaftar, sistem OSS mengirimkan email aktivasi berisi username/NIK dan tautan aktivasi hak akses.',
+                        side: 'top'
+                    }
+                },
+                {
+                    element: '.credential-box',
+                    popover: {
+                        title: 'Informasi Hak Akses',
+                        description: 'Simpan Username/NIK dan email terdaftar ini untuk masuk ke portal OSS.',
+                        side: 'bottom'
+                    }
+                },
+                {
+                    element: '.activation-action-card a',
+                    popover: {
+                        title: 'Aktifkan Akun',
+                        description: 'Klik tombol ini untuk mengaktifkan akun dan melanjutkan ke halaman Login OSS.',
+                        side: 'top'
+                    }
+                }
+            ]);
+        }
     });
 </script>
 @endpush

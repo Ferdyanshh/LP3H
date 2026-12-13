@@ -214,5 +214,36 @@
 
         window.location.href = "{{ route('simulasi.nib.dashboard') }}";
     }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        if (window.initOssTour) {
+            window.initOssTour('nib_login', [
+                {
+                    element: '#loginUser',
+                    popover: {
+                        title: '1. Username / NIK',
+                        description: 'Masukkan NIK atau username yang sudah Anda daftarkan pada tahap sebelumnya.',
+                        side: 'bottom'
+                    }
+                },
+                {
+                    element: '.captcha-box',
+                    popover: {
+                        title: '2. Isi Kode Captcha',
+                        description: 'Ketik ulang kode Captcha yang tampil di kotak sebelah kiri untuk verifikasi keamanan.',
+                        side: 'bottom'
+                    }
+                },
+                {
+                    element: '#btnAutoLogin',
+                    popover: {
+                        title: 'Tips Cepat Simulasi',
+                        description: 'Klik tombol ini bila ingin mengisi username, kata sandi, dan captcha secara otomatis.',
+                        side: 'top'
+                    }
+                }
+            ]);
+        }
+    });
 </script>
 @endpush
