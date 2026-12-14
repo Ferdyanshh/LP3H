@@ -332,6 +332,35 @@
                 tampilkanToast('Nomor NIB ' + nib + ' telah diteruskan ke Simulasi SiHalal!');
             });
         }
+
+        if (window.initOssTour) {
+            window.initOssTour('nib_terbit', [
+                {
+                    element: '.success-alert-card',
+                    popover: {
+                        title: 'NIB Berhasil Diterbitkan!',
+                        description: 'Selamat! Pada tahap ini Nomor Induk Berusaha (NIB) sudah terbit dan berlaku efektif dalam simulasi.',
+                        side: 'bottom'
+                    }
+                },
+                {
+                    element: '#areaCetakNIB',
+                    popover: {
+                        title: 'Pratinjau Dokumen Resmi NIB',
+                        description: 'Periksa kembali Nomor NIB, data pelaku usaha, dan kode KBLI yang tercantum pada dokumen.',
+                        side: 'top'
+                    }
+                },
+                {
+                    element: '#btnLanjutSiHalal',
+                    popover: {
+                        title: 'Lanjut ke Simulasi SiHalal',
+                        description: 'Nomor NIB ini otomatis tersimpan dan siap dipakai pada tahap simulasi pendaftaran sertifikasi halal (SiHalal).',
+                        side: 'bottom'
+                    }
+                }
+            ]);
+        }
     });
 </script>
 @endpush

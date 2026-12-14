@@ -22,7 +22,10 @@
             <span>Tampilan dibuat persis sesuai portal resmi OSS RBA (Kementerian Investasi dan Hilirisasi/BKPM).</span>
         </div>
         <div class="flex items-center gap-3">
-            <button type="button" onclick="isiOtomatis()" class="bg-amber-600 hover:bg-amber-700 text-white px-2.5 py-0.5 rounded text-xs font-medium transition">
+            <button type="button" id="btnPanduanDaftar" onclick="if (window.startOssTour) window.startOssTour();" class="bg-amber-700/60 hover:bg-amber-700 text-white px-2.5 py-0.5 rounded text-xs font-medium transition">
+                <i class="fa-solid fa-circle-question mr-1"></i> Panduan
+            </button>
+            <button type="button" id="btnIsiOtomatisDaftar" onclick="isiOtomatis()" class="bg-amber-600 hover:bg-amber-700 text-white px-2.5 py-0.5 rounded text-xs font-medium transition">
                 <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Isi Otomatis Contoh Data
             </button>
             <a href="{{ route('pelatihan_nib') }}" class="text-amber-100 hover:text-white underline text-xs">Keluar Simulasi</a>
@@ -663,6 +666,45 @@
             document.getElementById('modalEmail').innerText = email;
             document.getElementById('modalSuccess').classList.remove('hidden');
         }
+    </script>
+    @include('simulasi.partials.oss-tour')
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            if (window.initOssTour) {
+                window.initOssTour('nib_daftar', [
+                    {
+                        popover: {
+                            title: 'Selamat Datang di Simulasi NIB OSS',
+                            description: 'Ini adalah simulasi langkah demi langkah pendaftaran akun OSS. Anda bisa mengikuti panduan ini atau klik tombol <b>Panduan</b> di atas kapan saja.'
+                        }
+                    },
+                    {
+                        element: '#jenisPelakuUsaha',
+                        popover: {
+                            title: '1. Pilih Jenis Pelaku Usaha',
+                            description: 'Untuk pelaku UMKM perorangan, pilih <b>Orang Perseorangan - Usaha Mikro dan Kecil (UMK)</b>.',
+                            side: 'bottom'
+                        }
+                    },
+                    {
+                        element: '#nik',
+                        popover: {
+                            title: '2. Masukkan NIK & Email Aktif',
+                            description: 'Isi 16 digit NIK pemilik usaha dan email aktif, lalu lanjutkan verifikasi OTP & buat kata sandi.',
+                            side: 'bottom'
+                        }
+                    },
+                    {
+                        element: '#btnIsiOtomatisDaftar',
+                        popover: {
+                            title: 'Tips Cepat Simulasi',
+                            description: 'Ingin mencoba alur lebih cepat? Klik tombol ini untuk mengisi contoh data secara otomatis.',
+                            side: 'bottom'
+                        }
+                    }
+                ]);
+            }
+        });
     </script>
 </body>
 </html>

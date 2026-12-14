@@ -304,6 +304,27 @@
         if (d.nama) {
             document.getElementById('userDisplayNama').textContent = d.nama;
         }
+
+        if (window.initOssTour) {
+            window.initOssTour('nib_dashboard', [
+                {
+                    element: '#menuPerizinan',
+                    popover: {
+                        title: 'Menu Perizinan Berusaha',
+                        description: 'Di portal OSS asli, untuk membuat NIB baru klik menu <b>PERIZINAN BERUSAHA</b> lalu pilih <b>Permohonan Baru</b>.',
+                        side: 'bottom'
+                    }
+                },
+                {
+                    element: '.tutor-guide-box a',
+                    popover: {
+                        title: 'Mulai Pengajuan NIB',
+                        description: 'Anda juga dapat langsung menekan tombol <b>Mulai Permohonan Baru</b> ini untuk membuka formulir 5 langkah pembuatan NIB.',
+                        side: 'bottom'
+                    }
+                }
+            ]);
+        }
     });
 </script>
 @endpush

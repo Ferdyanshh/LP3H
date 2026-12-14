@@ -244,6 +244,7 @@
     <div class="sim-banner-oss">
         <span>⚠️ <strong>SIMULASI LP3H</strong> &ndash; Simulasi Sistem OSS (Kementerian Investasi/BKPM). Bukan sistem resmi pemerintah. Semua data di sini fiktif.</span>
         <div>
+            <a href="#" onclick="event.preventDefault(); if (window.startOssTour) window.startOssTour();" id="btnPanduanOSS">Panduan</a>
             <a href="{{ route('simulasi.nib.daftar') }}" id="btnUlangiNIB">Ulangi Simulasi NIB</a>
             <a href="{{ route('pelatihan_nib') }}">Keluar dari Simulasi</a>
         </div>
@@ -293,8 +294,10 @@
         }
         document.getElementById('btnUlangiNIB')?.addEventListener('click', () => {
             sessionStorage.removeItem('sim_nib_data');
+            if (window.resetOssTours) window.resetOssTours();
         });
     </script>
+    @include('simulasi.partials.oss-tour')
     @stack('scripts')
 </body>
 </html>
