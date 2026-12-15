@@ -209,6 +209,20 @@
         initializeOutletAreas();
         render();
         initializeMap();
+        window.configureSihalalTour('business-profile-edit', [
+            { popover: { title: 'Panduan ubah profil usaha', description: 'Isi dan simpan informasi yang sesuai dengan usaha contoh. Bagian lokasi, dokumen legal, tempat produksi, dan penyelia juga dapat dilengkapi dari halaman ini.' } },
+            { element: '#businessName', popover: { title: 'Profil dan kontak usaha', description: 'Lengkapi nama, alamat, wilayah, kontak, kategori, skala, dan modal usaha. Gunakan data fiktif untuk latihan.' } },
+            { element: '#profileEditForm button[type="submit"]', popover: { title: 'Simpan profil', description: 'Simpan perubahan profil setelah selesai mengisi bagian ini.' } },
+            { element: '#addressSearch', popover: { title: 'Lokasi usaha', description: 'Cari alamat atau atur titik pada peta. Koordinat juga dapat diisi langsung, lalu simpan.' } },
+            { element: '#saveCoordinate', popover: { title: 'Simpan koordinat', description: 'Simpan koordinat lokasi usaha setelah titiknya sesuai.' } },
+            { element: '#responsibleName', popover: { title: 'Penanggung jawab', description: 'Lengkapi identitas dan kontak orang yang bertanggung jawab atas pengajuan.' } },
+            { element: '#addNibButton', popover: { title: 'Dokumen legal', description: 'Kelola data NIB dan dokumen legal lain pada tabel Aspek Legal.' } },
+            { element: '#addFactoryButton', popover: { title: 'Tempat produksi', description: 'Tambahkan data pabrik atau lokasi produksi yang digunakan.' } },
+            { element: '#addOutletButton', popover: { title: 'Outlet', description: 'Tambahkan outlet jika usaha menggunakannya.' } },
+            { element: '#addSupervisorButton', popover: { title: 'Penyelia halal', description: 'Masukkan data penyelia halal dan dokumen pendukung yang diminta untuk skenario usaha.' } },
+            { element: '[data-text="kbli"]', popover: { title: 'KBLI', description: 'Periksa KBLI usaha. Untuk menambah atau memperbarui kegiatan, kembali ke halaman Pelaku Usaha dan buka Update Data OSS.' } },
+            { element: '.edit-heading a', popover: { title: 'Kembali ke profil', description: 'Setelah data disimpan, kembali ke profil untuk memeriksa hasil dan memperbarui data OSS jika KBLI berubah.' } }
+        ], true);
     })();
 </script>
 @endpush
