@@ -62,6 +62,8 @@
         <div class="sim-banner-actions">
             @if (request()->routeIs('simulasi.sihalal.login', 'simulasi.sihalal.daftar'))
                 <button type="button" class="sim-banner-button" id="isiContohDataSihalal"><i class="fa-solid fa-wand-magic-sparkles mr-1" aria-hidden="true"></i> Isi Otomatis Contoh Data</button>
+            @elseif (request()->routeIs('simulasi.sihalal.*'))
+                <button type="button" class="sim-banner-button" id="panduanSihalal"><i class="fa-regular fa-circle-question" aria-hidden="true"></i> Panduan</button>
             @endif
             <a href="{{ route('pelatihan_sihalal') }}" id="keluarSimulasi">Keluar Simulasi</a>
         </div>
@@ -146,6 +148,9 @@
         });
     })();
     </script>
+    @if (request()->routeIs('simulasi.sihalal.*'))
+        @include('simulasi.partials.sihalal-tour')
+    @endif
     @stack('scripts')
 </body>
 </html>

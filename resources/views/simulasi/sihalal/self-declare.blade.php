@@ -85,6 +85,7 @@
     .material-lookup-modal { z-index:1300; }
     .material-lookup-modal .service-dialog { width:min(900px,100%); }
     .material-lookup-summary { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 14px; color:var(--abu); font-size:12px; }
+    .material-lookup-help { margin-top:12px; padding:12px 14px; border:1px solid #e9c46a; border-radius:9px; background:#fff8e6; color:#5d4a1e; font-size:12px; line-height:1.55; }
     .material-lookup-filters { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
     .material-lookup-table-wrap { margin-top:18px; }
     .product-mapping-notice { padding:10px 14px; border-radius:6px; background:#f4eafa; color:#68287a; font-size:12px; }
@@ -207,9 +208,9 @@
                     <section class="editor-panel" data-editor-panel="declaration"><article class="workspace-card editor-declaration-card"><h2>Pernyataan Pelaku Usaha</h2><p>Yang bertandatangan di bawah ini sebagai Pelaku Usaha:</p><dl class="editor-declaration-data"><dt>Nama Pemilik Usaha</dt><dd id="declarationOwner">-</dd><dt>Nama Usaha</dt><dd id="declarationBusiness">-</dd><dt>Alamat Usaha</dt><dd id="declarationAddress">-</dd><dt>Alamat Tempat Produksi</dt><dd id="declarationFactoryAddress">-</dd><dt>Telepon</dt><dd id="declarationPhone">-</dd><dt>Email</dt><dd id="declarationEmail">-</dd><dt>Jenis Produksi</dt><dd id="declarationProductType">-</dd></dl><p>Dengan ini menyatakan bahwa:</p><ol class="editor-declaration-list"><li>Menggunakan bahan yang sudah dipastikan kehalalannya;</li><li>Memproduksi dan mengolah produk sesuai dengan persyaratan kehalalan;</li><li>Menghasilkan produk yang dipastikan kehalalannya;</li><li>Memiliki Penyelia Halal sesuai ketentuan peraturan perundang-undangan;</li><li>Menjaga kehalalan produk, mencantumkan Label Halal, dan melaporkan perubahan komposisi bahan maupun proses produksi sesuai ketentuan.</li><li>Bersedia menerima sanksi apabila memberikan informasi yang tidak benar atau tidak memenuhi kewajiban.</li></ol><p>Demikian akad/ikrar pernyataan Pelaku Usaha ini dibuat untuk digunakan sebagaimana mestinya.</p><div class="editor-declaration-signature"><span id="declarationSignature">-</span><span>Pelaku Usaha</span></div><div class="editor-declaration-actions"><button type="button" class="btn btn-garis btn-kecil" id="downloadEditorPledge" hidden>Download Ikrar ↓</button><button type="button" class="btn btn-primer btn-kecil" id="agreeEditorDeclaration">Setuju</button></div></article></section>
                 </div><aside class="editor-sidebar"><article class="workspace-card"><h3>Melacak</h3><div class="editor-tracking-row"><i class="editor-tracking-dot"></i><div><span class="workspace-badge">Draft</span><small id="editorTracking"></small><small>Draft</small></div></div></article></aside></div>
             </section>
-            <div class="service-modal" id="editorModal" hidden><div class="service-dialog editor-modal-dialog" role="dialog" aria-modal="true"><div class="service-head"><div><h2 id="editorModalTitle">Tambah Data</h2><p id="editorModalDescription"></p><button type="button" class="btn btn-garis btn-kecil" id="downloadEditorTemplate" hidden>Unduh Template</button></div><button type="button" class="modal-close" id="closeEditorModal">×</button></div><form id="editorModalForm"><div class="service-body" id="editorModalFields"></div><div class="service-foot"><button type="button" class="btn btn-garis" id="cancelEditorModal">Batal</button><button type="submit" class="btn btn-primer" id="saveEditorModal">Tambah</button></div></form></div></div>
+            <div class="service-modal" id="editorModal" hidden><div class="service-dialog editor-modal-dialog" role="dialog" aria-modal="true"><div class="service-head"><div><h2 id="editorModalTitle">Tambah Data</h2><p id="editorModalDescription"></p><button type="button" class="btn btn-garis btn-kecil" id="downloadEditorTemplate" hidden>Unduh Template</button><button type="button" class="btn btn-garis btn-kecil" id="replayMaterialGuide" hidden>Panduan</button></div><button type="button" class="modal-close" id="closeEditorModal">×</button></div><form id="editorModalForm"><div class="service-body" id="editorModalFields"></div><div class="service-foot"><button type="button" class="btn btn-garis" id="cancelEditorModal">Batal</button><button type="submit" class="btn btn-primer" id="saveEditorModal">Tambah</button></div></form></div></div>
 
-            <div class="service-modal material-lookup-modal" id="materialLookupModal" hidden><div class="service-dialog" role="dialog" aria-modal="true" aria-labelledby="materialLookupTitle"><div class="service-head"><div><h2 id="materialLookupTitle">Cari Bahan</h2></div><button type="button" class="modal-close" id="closeMaterialLookup">×</button></div><div class="service-body"><div class="material-lookup-filters"><label class="editor-modal-field">Nama Produk / Merek<input type="search" id="lookupName" placeholder="Cari Produk/Merek ..."></label><label class="editor-modal-field">Nama Produsen<input type="search" id="lookupProducer" placeholder="Nama Produsen"></label><label class="editor-modal-field">No Sertifikat<input type="search" id="lookupCertificate" placeholder="No Sertifikat"></label></div><button type="button" class="btn btn-primer btn-kecil" id="searchCertifiedMaterials">Cari Bahan</button><div class="workspace-table-wrap material-lookup-table-wrap"><table class="workspace-table"><thead><tr><th>No</th><th>Nama Bahan</th><th>Produsen</th><th>No. Sertifikat</th><th>Aksi</th></tr></thead><tbody id="certifiedMaterialResults"><tr><td colspan="5" class="workspace-table-empty">Cari bahan bersertifikat untuk melihat hasil.</td></tr></tbody></table></div></div></div></div>
+            <div class="service-modal material-lookup-modal" id="materialLookupModal" hidden><div class="service-dialog" role="dialog" aria-modal="true" aria-labelledby="materialLookupTitle"><div class="service-head"><div><h2 id="materialLookupTitle">Cari Bahan</h2><button type="button" class="btn btn-garis btn-kecil" id="replayMaterialLookupGuide">Panduan</button></div><button type="button" class="modal-close" id="closeMaterialLookup">×</button></div><div class="service-body"><p class="material-lookup-context" id="materialLookupContext"></p><div class="material-lookup-filters"><label class="editor-modal-field">Nama Produk / Merek<input type="search" id="lookupName" placeholder="Cari Produk/Merek ..."></label><label class="editor-modal-field">Nama Produsen<input type="search" id="lookupProducer" placeholder="Nama Produsen"></label><label class="editor-modal-field">No Sertifikat<input type="search" id="lookupCertificate" placeholder="No Sertifikat"></label></div><button type="button" class="btn btn-primer btn-kecil" id="searchCertifiedMaterials">Cari Bahan</button><div class="workspace-table-wrap material-lookup-table-wrap"><table class="workspace-table"><thead><tr><th>No</th><th>Nama Bahan</th><th>Produsen</th><th>No. Sertifikat</th><th>Aksi</th></tr></thead><tbody id="certifiedMaterialResults"><tr><td colspan="5" class="workspace-table-empty">Cari bahan bersertifikat untuk melihat hasil.</td></tr></tbody></table></div><div class="material-lookup-help" id="materialLookupHelp" hidden></div></div></div></div>
 
             <section class="workspace-card wizard" id="wizard" hidden>
                 <div class="workspace-card-head">
@@ -436,6 +437,7 @@
         var kbliFoodCatalog = @json(config('sihalal.kbli_makanan'));
         var productDetailsCatalog = @json(config('sihalal.rincian_produk_makanan'));
         var materialCatalogs = @json(config('sihalal.katalog_bahan'));
+         var materialRecommendations = @json(config('sihalal.rekomendasi_bahan'));
         var account = readJson('sim_sihalal') || {};
         var profile = readJson('sim_sihalal_profil') || {};
         var ossNib = readJson('sim_sihalal_nib') || {};
@@ -678,6 +680,10 @@
             document.getElementById('selfDeclareHeading').hidden = true;
             document.getElementById('simulationNotice').hidden = false;
             document.querySelector('.sim-banner').hidden = false;
+            window.configureSihalalTour('self-declare-draft', [
+                { popover: { title: 'Draf pengajuan dibuat', description: 'Pengajuan tersimpan sebagai draf. Buka Ubah untuk melengkapi data usaha, bahan, produk, proses produksi halal, dan pernyataan.' } },
+                { element: '#editApplication', popover: { title: 'Lengkapi draf', description: 'Masuk ke editor pengajuan. Panduan berikutnya akan menjelaskan urutan tab dan syarat untuk membukanya.' } }
+            ], true);
         }
 
         function showEditor(step) {
@@ -697,6 +703,7 @@
             renderEditor();
             var tab = typeof step === 'string' ? step : ({ 1: 'business', 2: 'application', 3: 'facilities', 4: 'materials', 5: 'products', 6: 'process' }[step] || 'business');
             setEditorTab(tab);
+            configureEditorGuide();
         }
 
         function setEditorTab(tab) {
@@ -923,26 +930,134 @@
 
         var editorMaterialLookupType = 'Bahan Bersertifikat';
 
+         function currentMaterialRecommendation() {
+             var application = state && state.data && state.data.application ? state.data.application : {};
+             var kbli = String((state && state.data && (state.data.kbli || application.kbli)) || '');
+             var productType = String(application.productType || '');
+             var byProduct = materialRecommendations[kbli] || {};
+             var names = byProduct[productType];
+             if (!Array.isArray(names)) {
+                 names = Object.keys(byProduct).reduce(function (allNames, key) {
+                     return allNames.concat(byProduct[key]);
+                 }, []);
+             }
+             return { kbli: kbli, productType: productType, names: Array.from(new Set(names || [])) };
+         }
+
+        function configureMaterialTypeGuide(autoStart) {
+            window.configureSihalalTour('material-add-type', [
+                { element: '#editorModalFields [data-modal-field="materialType"]', popover: { title: 'Pilih tipe bahan', description: 'Pilih sesuai status bahan yang akan dicatat: bersertifikat, tidak bersertifikat, atau registrasi sertifikat halal luar negeri.' } },
+                { element: '#replayMaterialGuide', popover: { title: 'Buka ulang guide popup', description: 'Gunakan tombol Panduan di popup Tambah Data Bahan untuk melihat petunjuk ini lagi.' } }
+            ], autoStart);
+        }
+
+        function configureMaterialEntryGuide(autoStart) {
+            window.configureSihalalTour('material-add-details', [
+                { element: '#editorModalFields [data-material-search="catalog"]', popover: { title: 'Cari rekomendasi bahan', description: 'Hasil rekomendasi mengikuti KBLI dan jenis produk yang dipilih di data pengajuan. Jika bahan tidak ditemukan setelah pencarian, panduan akan membantu memeriksa tipe bahan dan data OSS.' } },
+                { element: '#editorModalFields [data-material-search-action="search"]', popover: { title: 'Cari di katalog', description: 'Klik Cari untuk melihat hasil. Jika bahan tidak ada, guide khusus akan memberi arahan.' } },
+                { element: '#editorModalFields [data-modal-field="type"]', popover: { title: 'Tentukan penggunaan bahan', description: 'Setelah memilih bahan dari katalog, pilih apakah bahan digunakan sebagai Bahan, Kemasan, atau Cleaning Agent. Ini berbeda dari tipe sertifikasinya.' } },
+                { element: '#replayMaterialGuide', popover: { title: 'Buka ulang guide popup', description: 'Tombol Panduan ini dapat membuka kembali petunjuk form bahan.' } }
+            ], autoStart);
+        }
+
+        function configureMaterialLookupResultsGuide(autoStart) {
+            window.configureSihalalTour('material-search-results', [
+                 { element: '#lookupName', popover: { title: 'Cari produk atau merek', description: 'Ketik nama bahan atau mereknya di sini. Hasil pencarian mengikuti KBLI dan jenis produk yang dipilih.' } },
+                 { element: '#lookupProducer', popover: { title: 'Persempit dengan nama produsen', description: 'Isi nama produsen atau importir bila ingin mempersempit hasil. Kolom ini bisa dikosongkan.' } },
+                 { element: '#lookupCertificate', popover: { title: 'Cari nomor sertifikat', description: 'Gunakan nomor sertifikat bila tersedia. Kolom ini juga opsional.' } },
+                 { element: '#searchCertifiedMaterials', popover: { title: 'Jalankan pencarian', description: 'Tekan Cari Bahan setelah mengisi kata kunci dan filter yang diperlukan.' } },
+                 { element: '#certifiedMaterialResults', popover: { title: 'Pilih hasil yang sesuai', description: 'Pastikan nama bahan dan produsen atau importir cocok dengan bahan yang benar-benar digunakan.' } },
+                { element: '#replayMaterialLookupGuide', popover: { title: 'Buka ulang guide pencarian', description: 'Tombol Panduan di popup Cari Bahan bisa membuka lagi petunjuk untuk hasil yang sedang tampil.' } }
+            ], autoStart);
+        }
+
+        function configureMaterialsTabGuide(autoStart) {
+            window.configureSihalalTour('self-declare-materials', [
+                { element: '[data-editor-panel="materials"]', popover: { title: 'Isi data bahan', description: 'Catat bahan yang benar-benar dipakai. Lengkapi juga data kemasan dan cleaning agent untuk membuka tab Produk.' } },
+                { element: '[data-add-record="materials"]', popover: { title: 'Tambah bahan', description: 'Pilih tipe sertifikasi, cari bahan, lalu tentukan penggunaannya sebagai bahan, kemasan, atau cleaning agent.' } }
+            ], autoStart);
+        }
+
+        function configureEditorTabGuide(tab) {
+            var guides = {
+                business: ['self-declare-business', [
+                    { element: '#editorBusinessSummary', popover: { title: 'Periksa data pelaku usaha', description: 'Pastikan ringkasan usaha sesuai dengan profil dan NIB contoh yang dipilih.' } },
+                    { element: '#legalTable', popover: { title: 'Lengkapi aspek legal', description: 'Tambahkan dokumen usaha yang relevan untuk latihan.' } },
+                    { element: '#supervisorTable', popover: { title: 'Isi data Penyelia Halal', description: 'Masukkan data Penyelia Halal untuk melengkapi pengajuan.' } }
+                ]],
+                application: ['self-declare-application', [
+                    { element: '#applicationKbli', popover: { title: 'Periksa KBLI kegiatan usaha', description: 'Pilih KBLI yang benar-benar menggambarkan kegiatan usaha pada data OSS.' } },
+                    { element: '#applicationProductType', popover: { title: 'Pilih jenis produk', description: 'Pilihan produk mengikuti KBLI. Jika kegiatan atau produk tidak cocok, periksa data KBLI usaha.' } },
+                    { element: '#updateApplicationKbli', popover: { title: 'Perbarui pilihan dari OSS', description: 'Setelah memilih KBLI yang benar, klik Update Data OSS agar pilihan jenis produk dan rekomendasi bahan mengikuti data terbaru.' } }
+                ]],
+                facilities: ['self-declare-facilities', [
+                    { element: '#factoryTable', popover: { title: 'Isi tempat produksi', description: 'Tambahkan pabrik atau tempat produksi yang benar-benar digunakan.' } },
+                    { element: '#outletTable', popover: { title: 'Isi outlet usaha', description: 'Tambahkan outlet bila produk dijual melalui outlet usaha.' } }
+                ]],
+                process: ['self-declare-process', [
+                    { element: '#editorProcessName', popover: { title: 'Masukkan tahap proses', description: 'Ketik satu tahap proses produksi, misalnya persiapan bahan atau penggorengan.' } },
+                    { element: '#addEditorProcess', popover: { title: 'Tambahkan tahap', description: 'Klik Tambah untuk memasukkan tahap ke urutan proses produksi.' } },
+                    { element: '#editorProcessDescription', popover: { title: 'Uraikan proses produksi', description: 'Jelaskan alur produksi secara berurutan dan sesuai cara usaha benar-benar menghasilkan produk.' } },
+                    { element: '[data-editor-panel="process"] [data-save-editor]', popover: { title: 'Simpan proses', description: 'Simpan perubahan sebelum melanjutkan ke bagian Pernyataan.' } }
+                ]],
+                declaration: ['self-declare-declaration', [
+                    { element: '.editor-declaration-card', popover: { title: 'Periksa pernyataan', description: 'Baca data usaha dan seluruh pernyataan dengan teliti sebelum menyetujuinya.' } },
+                    { element: '#agreeEditorDeclaration', popover: { title: 'Setujui pernyataan', description: 'Klik Setuju setelah membaca. Tombol Download Ikrar akan muncul untuk mengunduh dokumen latihan.' } }
+                ]]
+            };
+            if (guides[tab]) {
+                window.configureSihalalTour(guides[tab][0], guides[tab][1], true);
+            }
+        }
+
         function searchCertifiedMaterials() {
             var nameQuery = document.getElementById('lookupName').value.trim().toLowerCase();
             var producerQuery = document.getElementById('lookupProducer').value.trim().toLowerCase();
             var certificateQuery = document.getElementById('lookupCertificate').value.trim().toLowerCase();
             var isUncertified = editorMaterialLookupType === 'Bahan Tidak Bersertifikat';
             var isForeign = editorMaterialLookupType === 'Bahan Registrasi Sertifikat Halal Luar Negeri';
-            var catalog = isUncertified ? uncertifiedMaterialCatalog : (isForeign ? foreignMaterialCatalog : certifiedMaterialCatalog);
-            var results = catalog.filter(function (item) {
+             var catalog = isUncertified ? uncertifiedMaterialCatalog : (isForeign ? foreignMaterialCatalog : certifiedMaterialCatalog);
+             var recommendation = currentMaterialRecommendation();
+             var recommendedNames = new Set(recommendation.names);
+             var context = document.getElementById('materialLookupContext');
+             var selectedActivity = catalogActivity(recommendation.kbli);
+             context.textContent = recommendation.kbli
+                 ? 'Rekomendasi bahan untuk KBLI ' + recommendation.kbli + (selectedActivity ? ' — ' + selectedActivity.nama : '') + (recommendation.productType ? ' · Produk: ' + recommendation.productType : '') + '. Bahan yang benar-benar dipakai tetap mengikuti resep dan proses usaha.'
+                 : 'Pilih KBLI di data pengajuan untuk melihat rekomendasi bahan yang sesuai.';
+             var visibleCatalog = catalog.filter(function (item) { return recommendedNames.has(item.name); });
+             var results = visibleCatalog.filter(function (item) {
                 var supplier = item.producer || item.importer || '';
                 return (!nameQuery || (item.name + ' ' + (item.brand || '')).toLowerCase().includes(nameQuery))
                     && (!producerQuery || supplier.toLowerCase().includes(producerQuery))
                     && (!certificateQuery || (item.certificate || '').toLowerCase().includes(certificateQuery));
             });
+            var noResultHelp = document.getElementById('materialLookupHelp');
             var body = document.getElementById('certifiedMaterialResults');
             var headings = isUncertified ? ['No', 'Nama Bahan', 'Kelompok', 'Aksi'] : ['No', 'Nama Bahan', isForeign ? 'Importir' : 'Produsen', 'No. Sertifikat', 'Aksi'];
             var header = document.querySelector('.material-lookup-table-wrap thead tr');
             header.replaceChildren();
             headings.forEach(function (heading) { var cell = document.createElement('th'); cell.textContent = heading; header.appendChild(cell); });
             body.replaceChildren();
-            if (!results.length) { var empty = document.createElement('tr'); var cell = document.createElement('td'); cell.colSpan = headings.length; cell.className = 'workspace-table-empty'; cell.textContent = 'Bahan tidak ditemukan.'; empty.appendChild(cell); body.appendChild(empty); updateMaterialLookupCount(0); return; }
+            if (!results.length) {
+                var empty = document.createElement('tr');
+                var cell = document.createElement('td');
+                cell.colSpan = headings.length;
+                cell.className = 'workspace-table-empty';
+                cell.textContent = 'Bahan tidak ditemukan di katalog simulasi.';
+                empty.appendChild(cell);
+                body.appendChild(empty);
+                 noResultHelp.textContent = 'Bahan belum ditemukan pada rekomendasi KBLI/produk ini. Coba kata kunci yang lebih umum, kosongkan filter produsen/nomor sertifikat, dan pastikan tipe bahan sudah benar. Jika tetap kosong, periksa KBLI dan jenis produk melalui Update Data OSS. Daftar ini katalog contoh simulasi; jangan pilih bahan pengganti yang tidak sesuai resep.';
+                noResultHelp.hidden = false;
+                updateMaterialLookupCount(0);
+                window.configureSihalalTour('material-not-found', [
+                    { element: '#certifiedMaterialResults', popover: { title: 'Bahan belum ada di katalog contoh', description: 'Hasil kosong hanya berarti bahan ini tidak tercatat pada katalog simulasi yang sedang dicari.' } },
+                     { element: '#materialLookupHelp', popover: { title: 'Periksa pencarian dan tipe bahan', description: 'Coba kata kunci yang lebih umum, kosongkan filter produsen atau nomor sertifikat, lalu pastikan kamu mencari pada tipe bahan yang benar.' } },
+                    { element: '#replayMaterialLookupGuide', popover: { title: 'Guide dapat dibuka lagi', description: 'Tombol Panduan di popup ini akan memunculkan kembali arahan bahan yang tidak ditemukan.' } },
+                      { element: '#closeMaterialLookup', popover: { title: 'Periksa kembali data OSS', description: 'Jika sudah mencari dengan benar tetapi tetap kosong, tutup popup Cari Bahan dan Tambah Data Bahan. Buka tab Pengajuan, cek apakah KBLI dan jenis produk sesuai usaha, lalu klik Update Data OSS. KBLI atau produk yang kurang sesuai bisa membuat rekomendasi meleset. Jika datanya benar tetapi bahan tetap tidak muncul, berarti contoh bahan itu belum ada di katalog simulasi; jangan pilih pengganti yang berbeda.' } }
+                ], true);
+                return;
+            }
+            noResultHelp.hidden = true;
             results.forEach(function (item, index) {
                 var row = document.createElement('tr');
                 var supplier = item.producer || item.importer || item.group || '-';
@@ -951,6 +1066,7 @@
                 var action = document.createElement('td'); var choose = document.createElement('button'); choose.type = 'button'; choose.textContent = 'Pilih'; choose.setAttribute('aria-label', 'Pilih bahan ' + item.name); choose.dataset.chooseMaterial = item.name; action.appendChild(choose); row.appendChild(action); body.appendChild(row);
             });
             updateMaterialLookupCount(results.length);
+            configureMaterialLookupResultsGuide(true);
         }
 
         function updateMaterialLookupCount(count) {
@@ -1112,6 +1228,7 @@
             document.getElementById('editorModalTitle').textContent = titles[collection];
             document.getElementById('editorModalDescription').textContent = collection === 'materialUploads' ? 'Unggah berkas bahan pendukung usaha.' : 'Lengkapi informasi sesuai dokumen usaha.';
             document.getElementById('downloadEditorTemplate').hidden = collection !== 'materialUploads';
+            document.getElementById('replayMaterialGuide').hidden = collection !== 'materials';
             document.getElementById('editorModalFields').replaceChildren();
             editorModalCollection = collection;
             if (collection === 'materials') {
@@ -1136,7 +1253,13 @@
             document.getElementById('editorModal').hidden = false;
         }
 
-        function closeEditorModal() { document.getElementById('editorModal').hidden = true; document.getElementById('editorModalForm').reset(); }
+        function closeEditorModal() {
+            document.getElementById('editorModal').hidden = true;
+            document.getElementById('editorModalForm').reset();
+            if (editorModalCollection === 'materials') {
+                configureMaterialsTabGuide(false);
+            }
+        }
 
         var editorModalCollection = '';
         var editorMappingProductIndex = null;
@@ -1196,6 +1319,19 @@
             return !profile.kategori || profile.kategori === 'UMK';
         }
 
+        function configureEditorGuide() {
+            window.configureSihalalTour('self-declare-editor', [
+                { popover: { title: 'Panduan pengajuan Self Declare', description: 'Isi bagian pengajuan secara berurutan. Beberapa tab baru aktif setelah syarat pada tab sebelumnya terpenuhi.' } },
+                { element: '[data-editor-tab="business"]', popover: { title: 'Pelaku Usaha', description: 'Pastikan informasi pelaku usaha dan penanggung jawab sudah benar.' } },
+                { element: '[data-editor-tab="application"]', popover: { title: 'Pengajuan dan KBLI', description: 'Pilih KBLI kegiatan usaha. Pilihan jenis produk mengikuti KBLI; jika produk yang dicari tidak tersedia, periksa KBLI di profil lalu perbarui data OSS.' } },
+                { element: '[data-editor-tab="facilities"]', popover: { title: 'Pabrik & Outlet', description: 'Isi lokasi dan informasi tempat produksi atau outlet yang digunakan.' } },
+                { element: '[data-editor-tab="materials"]', popover: { title: 'Bahan', description: 'Catat bahan, kemasan, dan cleaning agent yang benar-benar digunakan. Katalog memberi rekomendasi sesuai KBLI dan jenis produk, sedangkan bahan aktual harus mengikuti resep dan proses usaha.' } },
+                { element: '[data-editor-tab="products"]', popover: { title: 'Produk', description: 'Pilih klasifikasi dan jenis produk yang sesuai dengan kegiatan usaha, lalu petakan bahan yang digunakan pada tiap produk.' } },
+                { element: '[data-editor-tab="process"]', popover: { title: 'Proses Produksi Halal', description: 'Tab ini terbuka setelah data produk dan pemetaan bahan dilengkapi. Tuliskan tahapan proses produksi.' } },
+                { element: '[data-editor-tab="declaration"]', popover: { title: 'Pernyataan', description: 'Periksa pernyataan pelaku usaha, setujui, lalu unduh ikrar bila diperlukan sebelum mengirim pengajuan untuk pemeriksaan.' } }
+            ], true);
+        }
+
         function showInitialState() {
             if (!accountCanApply()) {
                 document.getElementById('roleNotice').hidden = false;
@@ -1208,7 +1344,14 @@
                 document.getElementById('startApplication').disabled = true;
             }
             renderSubmissionRows();
-            if (!state) return;
+            if (!state) {
+                window.configureSihalalTour('self-declare-list', [
+                    { popover: { title: 'Panduan Pengajuan Self Declare', description: 'Siapkan profil usaha dan data OSS terlebih dahulu. Setelah siap, buat pengajuan dan ikuti kuesioner untuk menentukan kelayakan jalur Self Declare.' } },
+                    { element: '#startApplication', popover: { title: 'Buat pengajuan', description: 'Klik tombol ini untuk memulai kuesioner. Jika profil belum memenuhi syarat, lengkapi profil atau data OSS terlebih dahulu.' } },
+                    { element: '#submissionRows', popover: { title: 'Pantau pengajuan', description: 'Draf dan pengajuan yang dikirim akan tampil pada daftar ini.' } }
+                ], true);
+                return;
+            }
             if (state.status === 'submitted') {
                 document.getElementById('emptyState').hidden = true;
                 document.getElementById('submittedState').hidden = false;
@@ -1316,7 +1459,18 @@
             document.getElementById('questionProgressBar').style.width = ((answered / 7) * 100) + '%';
         }
 
-        function openServiceModal() { var business = state && state.business ? state.business : (businesses.find(function (item) { return item.nib === activeNib; }) || businesses[0]); var select = document.getElementById('serviceKbli'); fillKbliSelect(select, business, ''); document.getElementById('wizard').hidden = true; document.getElementById('serviceModal').hidden = false; }
+        function openServiceModal() {
+            var business = state && state.business ? state.business : (businesses.find(function (item) { return item.nib === activeNib; }) || businesses[0]);
+            var select = document.getElementById('serviceKbli');
+            fillKbliSelect(select, business, '');
+            document.getElementById('wizard').hidden = true;
+            document.getElementById('serviceModal').hidden = false;
+            window.configureSihalalTour('self-declare-service', [
+                { element: '#serviceModal', popover: { title: 'Pilih layanan sertifikasi', description: 'Untuk latihan pengajuan baru, pilih layanan Baru.' } },
+                { element: '#serviceKbli', popover: { title: 'Pilih KBLI usaha', description: 'Daftar ini memakai KBLI yang tersimpan pada data OSS simulasi. Jika kegiatan yang sesuai belum ada, kembali ke profil usaha, tambahkan KBLI, lalu klik Update Data OSS.' } },
+                { element: '#chooseNewService', popover: { title: 'Lanjutkan pengajuan', description: 'Setelah memilih KBLI yang sesuai, klik Daftar untuk membuka draf Self Declare.' } }
+            ], true);
+        }
         function closeServiceModal() { document.getElementById('serviceModal').hidden = true; if (state && state.status === 'questionnaire') { document.getElementById('wizard').classList.add('questionnaire-mode'); document.getElementById('wizard').hidden = false; return; } document.getElementById('wizard').hidden = true; document.getElementById('emptyState').hidden = false; document.getElementById('selfDeclareHeading').hidden = false; }
         function cancelApplication() { if (state && state.number) { submissions = submissions.filter(function (item) { return item.number !== state.number; }); sessionStorage.setItem(submissionsKey, JSON.stringify(submissions)); } sessionStorage.removeItem(storageKey); state = null; document.getElementById('wizard').hidden = true; document.getElementById('serviceModal').hidden = true; document.getElementById('emptyState').hidden = false; document.getElementById('selfDeclareHeading').hidden = false; renderSubmissionRows(); }
 
@@ -1526,6 +1680,10 @@
             restoreForm();
             renderAll();
             showStep(0);
+            window.configureSihalalTour('self-declare-questionnaire', [
+                { element: '#questionProgress', popover: { title: 'Kuesioner kelayakan', description: 'Jawab seluruh tujuh pertanyaan berdasarkan kondisi usaha yang sebenarnya. Kuesioner ini menentukan apakah latihan dapat dilanjutkan melalui jalur Self Declare.' } },
+                { element: '#nextStep', popover: { title: 'Simpan dan lanjut', description: 'Setelah semua pertanyaan pada bagian ini dijawab, lanjutkan untuk memilih layanan dan KBLI.' } }
+            ], true);
         });
 
         document.getElementById('submissionSearch').addEventListener('input', renderSubmissionRows);
@@ -1666,12 +1824,37 @@
         document.getElementById('updateDetailKbli').addEventListener('click', function () { if (!state) return; var select = document.getElementById('detailKbli'); if (!select.value) { tampilkanToast('Pilih KBLI dari data kegiatan usaha terlebih dahulu.'); return; } state.data.kbli = select.value; state.data.application.kbli = select.value; var choices = (activityForBusiness(state.business, select.value) || {}).jenis_produk || []; if (choices.indexOf(state.data.application.productType) === -1) { state.data.application.productType = ''; state.data.productCategory = ''; } saveState(); renderDetails(); tampilkanToast('KBLI pengajuan diperbarui. Pilihan jenis produk mengikuti KBLI tersebut.'); });
         document.getElementById('updateApplicationKbli').addEventListener('click', function () { if (!state) return; var select = document.getElementById('applicationKbli'); if (!select.value) { tampilkanToast('Pilih KBLI dari kegiatan usaha terlebih dahulu.'); return; } state.data.kbli = select.value; state.data.application.kbli = select.value; state.data.application.productType = ''; state.data.productCategory = ''; fillProductTypeSelect(document.getElementById('applicationProductType'), select.value, ''); saveState(); renderDetails(); tampilkanToast('Data OSS diperbarui. Pilihan jenis produk disesuaikan dengan KBLI.'); });
         document.getElementById('editorBack').addEventListener('click', function () { saveState(); showDetails(); });
-        document.querySelectorAll('[data-editor-tab]').forEach(function (button) { button.addEventListener('click', function () { setEditorTab(button.dataset.editorTab); }); });
+        document.querySelectorAll('[data-editor-tab]').forEach(function (button) {
+            button.addEventListener('click', function () {
+                var tab = button.dataset.editorTab;
+                setEditorTab(tab);
+                configureEditorTabGuide(tab);
+                if (tab === 'materials' && document.querySelector('[data-editor-panel="materials"]').classList.contains('active')) {
+                    configureMaterialsTabGuide(true);
+                }
+                if (tab === 'products' && document.querySelector('[data-editor-panel="products"]').classList.contains('active')) {
+                    window.configureSihalalTour('self-declare-products', [
+                        { element: '#applicationProductType', popover: { title: 'Pilih jenis produk', description: 'Pilihan klasifikasi produk mengikuti KBLI usaha. Jika jenis produk yang sesuai belum muncul, kembali ke profil Pelaku Usaha, periksa atau tambahkan KBLI, lalu gunakan Update Data OSS.' } },
+                        { element: '#updateApplicationKbli', popover: { title: 'Muat ulang pilihan produk', description: 'Setelah memastikan KBLI sudah benar, klik Update Data OSS agar pilihan jenis produk disegarkan berdasarkan KBLI tersebut.' } },
+                        { element: '[data-add-record="products"]', popover: { title: 'Tambahkan produk dan petakan bahan', description: 'Setelah menambahkan produk, hubungkan bahan yang digunakan pada produk itu. Pemetaan ini menjadi syarat untuk mengisi proses produksi halal.' } }
+                    ], true);
+                }
+            });
+        });
         document.querySelectorAll('[data-edit-step]').forEach(function (button) { button.addEventListener('click', function () { var cardTitle = button.closest('article') ? button.closest('article').querySelector('h2') : null; var tab = cardTitle && /pabrik|outlet/i.test(cardTitle.textContent) ? 'facilities' : (cardTitle && /bahan/i.test(cardTitle.textContent) ? 'materials' : (cardTitle && /produk/i.test(cardTitle.textContent) ? 'products' : (cardTitle && /proses/i.test(cardTitle.textContent) ? 'process' : 'business'))); showEditor(tab); }); });
         document.querySelectorAll('[data-editor-group][data-editor-field]').forEach(function (input) { input.addEventListener('input', saveEditorField); input.addEventListener('change', saveEditorField); });
         document.querySelector('[data-editor-group="application"][data-editor-field="province"]').addEventListener('change', function () { var district = document.querySelector('[data-editor-group="application"][data-editor-field="district"]'); updateDistrictOptions(district, this.value, ''); saveEditorField({ currentTarget: this }); });
         document.getElementById('editorModalFields').addEventListener('change', function (event) {
-            if (event.target.dataset.modalField === 'materialType') { renderMaterialEditor(event.target.value); return; }
+            if (event.target.dataset.modalField === 'materialType') {
+                var selectedMaterialType = event.target.value;
+                renderMaterialEditor(selectedMaterialType);
+                if (selectedMaterialType) {
+                    configureMaterialEntryGuide(true);
+                } else {
+                    configureMaterialTypeGuide(false);
+                }
+                return;
+            }
             if (event.target.dataset.modalField === 'classification') { updateProductDetailsSelect(event.target.value, ''); return; }
             if (event.target.dataset.modalField === 'detail') { var classification = document.querySelector('#editorModalFields [data-modal-field="classification"]'); updateProductTypeHint(classification.value, event.target.value); return; }
             if (event.target.dataset.modalField !== 'province') return;
@@ -1705,6 +1888,9 @@
             saveState();
             renderEditorDeclaration();
             tampilkanToast('Pernyataan disetujui. Silakan unduh ikrar.');
+            window.configureSihalalTour('self-declare-download-pledge', [
+                { element: '#downloadEditorPledge', popover: { title: 'Unduh ikrar simulasi', description: 'Klik Download Ikrar untuk menyimpan dokumen latihan. Setelah itu, pastikan kelengkapan lain terpenuhi sebelum mengirim pengajuan.' } }
+            ], true);
         });
         document.getElementById('downloadEditorPledge').addEventListener('click', function () {
             if (!state.declaration || !state.declaration.agreed) return;
@@ -1714,7 +1900,15 @@
             tampilkanToast('Ikrar simulasi berhasil diunduh.');
         });
         document.querySelectorAll('[data-save-editor]').forEach(function (button) { button.addEventListener('click', saveEditorSection); });
-        document.querySelectorAll('[data-add-record]').forEach(function (button) { button.addEventListener('click', function () { openEditorModal(button.dataset.addRecord); }); });
+        document.querySelectorAll('[data-add-record]').forEach(function (button) {
+            button.addEventListener('click', function () {
+                var collection = button.dataset.addRecord;
+                openEditorModal(collection);
+                if (collection === 'materials') {
+                    configureMaterialTypeGuide(true);
+                }
+            });
+        });
         document.getElementById('editorProductTable').addEventListener('click', function (event) {
             var menuButton = event.target.closest('[data-product-menu]');
             if (!menuButton) return;
@@ -1765,7 +1959,9 @@
         document.getElementById('searchCertifiedMaterials').before(resetMaterialSearch);
         resetMaterialSearch.addEventListener('click', function () { document.getElementById('lookupName').value = ''; document.getElementById('lookupProducer').value = ''; document.getElementById('lookupCertificate').value = ''; searchCertifiedMaterials(); });
         document.getElementById('searchCertifiedMaterials').addEventListener('click', searchCertifiedMaterials);
-        document.getElementById('closeMaterialLookup').addEventListener('click', function () { document.getElementById('materialLookupModal').hidden = true; });
+        document.getElementById('closeMaterialLookup').addEventListener('click', function () { document.getElementById('materialLookupModal').hidden = true; configureMaterialEntryGuide(false); });
+        document.getElementById('replayMaterialGuide').addEventListener('click', function () { window.startSihalalTour(); });
+        document.getElementById('replayMaterialLookupGuide').addEventListener('click', function () { window.startSihalalTour(); });
         document.getElementById('certifiedMaterialResults').addEventListener('click', function (event) {
             var choose = event.target.closest('[data-choose-material]');
             if (!choose) return;
@@ -1773,13 +1969,14 @@
             var item = selectedCatalog.find(function (candidate) { return candidate.name === choose.dataset.chooseMaterial; });
             if (!item) return;
             var category = document.querySelector('#editorModalFields [data-modal-field="type"]');
-            if (category) category.value = item.group;
+             if (category) category.value = ['Bahan', 'Kemasan', 'Cleaning Agent'].indexOf(item.group) !== -1 ? item.group : 'Bahan';
             [['name', item.name], ['brand', item.brand], ['producer', item.producer], ['importer', item.importer], ['certificate', item.certificate], ['group', item.group]].forEach(function (entry) {
                 var input = document.querySelector('#editorModalFields [data-modal-field="' + entry[0] + '"]');
                 if (input) input.value = entry[1];
             });
             document.querySelector('#editorModalFields [data-material-search="catalog"]').value = item.name;
             document.getElementById('materialLookupModal').hidden = true;
+            configureMaterialEntryGuide(false);
         });
         document.getElementById('downloadEditorTemplate').addEventListener('click', function () { downloadText('template-bahan.csv', 'Template Daftar Bahan', 'Jenis Bahan,Nama Bahan,Merek,Produsen,Status'); });
         document.getElementById('editorModalForm').addEventListener('submit', function (event) {
