@@ -10,7 +10,7 @@ class EvaluasiController extends Controller
 {
     public function __invoke(): View
     {
-        $peserta = User::where('role', '!=', 'admin')
+        $peserta = User::where('role', User::ROLE_PESERTA)
             ->with('testResult')
             ->orderBy('name')
             ->get();

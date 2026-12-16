@@ -14,7 +14,7 @@ class JadwalController extends Controller
     {
         return [
             'tanggal' => ['required', 'date'],
-            'waktu' => ['required', 'string', 'max:255'],
+            'waktu' => ['required', 'date_format:H:i'],
             'kegiatan' => ['required', 'string', 'max:255'],
             'pic_narasumber' => ['required', 'string', 'max:255'],
         ];

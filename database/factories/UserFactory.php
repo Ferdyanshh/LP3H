@@ -53,7 +53,21 @@ class UserFactory extends Factory
     public function admin(): static
     {
         return $this->state(fn (array $attributes) => [
-            'role' => 'admin',
+            'role' => User::ROLE_SUPER_ADMIN,
+        ]);
+    }
+
+    public function adminPelatihan(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'role' => User::ROLE_ADMIN_PELATIHAN,
+        ]);
+    }
+
+    public function adminKeuangan(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'role' => User::ROLE_ADMIN_KEUANGAN,
         ]);
     }
 }

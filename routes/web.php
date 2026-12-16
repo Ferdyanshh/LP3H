@@ -4,10 +4,12 @@ use App\Http\Controllers\Admin\EvaluasiController;
 use App\Http\Controllers\Admin\JadwalController;
 use App\Http\Controllers\Admin\KeuanganController;
 use App\Http\Controllers\Admin\PenilaianController;
+use App\Http\Controllers\Admin\UserManagementController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\TesController;
 use App\Http\Controllers\UjiPraktikController;
+use App\Http\Controllers\UserProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'pages.index')->name('index');
@@ -17,14 +19,27 @@ Route::view('/kontak', 'pages.kontak')->name('kontak');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-    Route::post('/login', [AuthController::class, 'login'])->name('login.attempt');
+    Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1')->name('login.attempt');
     Route::get('/daftar', [AuthController::class, 'showRegister'])->name('daftar');
     Route::post('/daftar', [AuthController::class, 'register'])->name('daftar.store');
+
+    Route::get('/lupa-password', [AuthController::class, 'showLinkRequestForm'])->name('password.request');
+    Route::post('/lupa-password', [AuthController::class, 'sendResetLinkEmail'])
+        ->middleware('throttle:5,1')
+        ->name('password.email');
+    Route::get('/reset-password/{token}', [AuthController::class, 'showResetForm'])->name('password.reset');
+    Route::post('/reset-password', [AuthController::class, 'resetPassword'])
+        ->middleware('throttle:5,1')
+        ->name('password.update');
 });
 
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout_user');
+
+    Route::get('/profil', [UserProfileController::class, 'edit'])->name('profile.edit');
+    Route::put('/profil', [UserProfileController::class, 'update'])->name('profile.update');
+    Route::put('/profil/password', [UserProfileController::class, 'updatePassword'])->name('profile.password.update');
 
     Route::middleware('role:peserta')->group(function () {
         Route::view('/module', 'modul.index')->name('module');
@@ -71,7 +86,7 @@ Route::middleware('auth')->group(function () {
         });
     });
 
-    Route::middleware('role:admin')->group(function () {
+    Route::middleware('role:admin_pelatihan,super_admin,admin')->group(function () {
         Route::get('/evaluasi', EvaluasiController::class)->name('evaluasi');
 
         Route::get('/jadwal', [JadwalController::class, 'index'])->name('jadwal');
@@ -83,6 +98,9 @@ Route::middleware('auth')->group(function () {
         Route::get('/penilaian', [PenilaianController::class, 'index'])->name('penilaian');
         Route::post('/update_tugas_status', [PenilaianController::class, 'update'])->name('update_tugas_status');
 
+    });
+
+    Route::middleware('role:admin_keuangan,super_admin,admin')->group(function () {
         // Manajemen Keuangan Tagihan BPJPH
         Route::prefix('keuangan')->name('keuangan.')->group(function () {
             Route::get('/', [KeuanganController::class, 'index'])->name('index');
@@ -98,5 +116,14 @@ Route::middleware('auth')->group(function () {
             Route::post('/rekonsiliasi', [KeuanganController::class, 'rekonsiliasi'])->name('rekonsiliasi');
             Route::post('/rekonsiliasi/terapkan', [KeuanganController::class, 'terapkanRekonsiliasi'])->name('rekonsiliasi.terapkan');
         });
+    });
+
+    Route::middleware('role:super_admin')->prefix('admin/pengguna')->name('admin.pengguna.')->group(function () {
+        Route::get('/', [UserManagementController::class, 'index'])->name('index');
+        Route::put('/{user}', [UserManagementController::class, 'update'])->name('update');
+        Route::post('/{user}/password-reset', [UserManagementController::class, 'sendPasswordResetLink'])
+            ->middleware('throttle:5,1')
+            ->name('password-reset');
+        Route::delete('/{user}', [UserManagementController::class, 'destroy'])->name('destroy');
     });
 });

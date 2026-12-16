@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\KeuanganTagihan;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class KeuanganController extends Controller
@@ -101,7 +102,12 @@ class KeuanganController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'nomor_invoice' => 'required|string|max:100',
+            'nomor_invoice' => [
+                'required',
+                'string',
+                'max:100',
+                Rule::unique('keuangan_tagihan', 'nomor_invoice')->where('nama_pu', $request->input('nama_pu')),
+            ],
             'tanggal_invoice' => 'required|date',
             'nama_pu' => 'required|string|max:255',
             'nama_pendamping' => 'required|string|max:255',
@@ -131,7 +137,14 @@ class KeuanganController extends Controller
     public function update(Request $request, KeuanganTagihan $tagihan)
     {
         $validated = $request->validate([
-            'nomor_invoice' => 'required|string|max:100',
+            'nomor_invoice' => [
+                'required',
+                'string',
+                'max:100',
+                Rule::unique('keuangan_tagihan', 'nomor_invoice')
+                    ->where('nama_pu', $request->input('nama_pu'))
+                    ->ignore($tagihan->id),
+            ],
             'tanggal_invoice' => 'required|date',
             'nama_pu' => 'required|string|max:255',
             'nama_pendamping' => 'required|string|max:255',
@@ -167,14 +180,14 @@ class KeuanganController extends Controller
     public function updateStatus(Request $request, KeuanganTagihan $tagihan)
     {
         $statusBaru = $request->input('status_sihalal');
-        if (!in_array($statusBaru, ['Pengajuan', 'Terbayar'])) {
+        if (! in_array($statusBaru, ['Pengajuan', 'Terbayar'])) {
             return redirect()->back()->with('error', 'Status tidak valid.');
         }
 
         $tagihan->status_sihalal = $statusBaru;
         $tagihan->status_coe = $statusBaru;
 
-        if ($statusBaru === 'Terbayar' && !$tagihan->tanggal_masuk_lp3h) {
+        if ($statusBaru === 'Terbayar' && ! $tagihan->tanggal_masuk_lp3h) {
             $tagihan->tanggal_masuk_lp3h = now();
         }
 
@@ -189,12 +202,12 @@ class KeuanganController extends Controller
     public function updateFeeStatus(Request $request, KeuanganTagihan $tagihan)
     {
         $statusBaru = $request->input('status_fee_pendamping');
-        if (!in_array($statusBaru, ['Belum Ditransfer', 'Sudah Ditransfer'])) {
+        if (! in_array($statusBaru, ['Belum Ditransfer', 'Sudah Ditransfer'])) {
             return redirect()->back()->with('error', 'Status fee tidak valid.');
         }
 
         $tagihan->status_fee_pendamping = $statusBaru;
-        if ($statusBaru === 'Sudah Ditransfer' && !$tagihan->tanggal_transfer_pendamping) {
+        if ($statusBaru === 'Sudah Ditransfer' && ! $tagihan->tanggal_transfer_pendamping) {
             $tagihan->tanggal_transfer_pendamping = now();
         }
 
@@ -211,7 +224,7 @@ class KeuanganController extends Controller
         $ids = $request->input('ids', []);
         $action = $request->input('action');
 
-        if (empty($ids) || !is_array($ids)) {
+        if (empty($ids) || ! is_array($ids)) {
             return redirect()->back()->with('error', 'Silakan pilih minimal 1 tagihan.');
         }
 
@@ -221,7 +234,8 @@ class KeuanganController extends Controller
                 'status_coe' => 'Terbayar',
                 'tanggal_masuk_lp3h' => now(),
             ]);
-            return redirect()->back()->with('success', count($ids) . ' tagihan berhasil ditandai Terbayar.');
+
+            return redirect()->back()->with('success', count($ids).' tagihan berhasil ditandai Terbayar.');
         }
 
         if ($action === 'set_pengajuan') {
@@ -229,7 +243,8 @@ class KeuanganController extends Controller
                 'status_sihalal' => 'Pengajuan',
                 'status_coe' => 'Pengajuan',
             ]);
-            return redirect()->back()->with('success', count($ids) . ' tagihan dikembalikan ke status Pengajuan.');
+
+            return redirect()->back()->with('success', count($ids).' tagihan dikembalikan ke status Pengajuan.');
         }
 
         if ($action === 'set_fee_ditransfer') {
@@ -237,12 +252,14 @@ class KeuanganController extends Controller
                 'status_fee_pendamping' => 'Sudah Ditransfer',
                 'tanggal_transfer_pendamping' => now(),
             ]);
-            return redirect()->back()->with('success', 'Fee pendamping untuk ' . count($ids) . ' tagihan ditandai Sudah Ditransfer.');
+
+            return redirect()->back()->with('success', 'Fee pendamping untuk '.count($ids).' tagihan ditandai Sudah Ditransfer.');
         }
 
         if ($action === 'hapus') {
             KeuanganTagihan::whereIn('id', $ids)->delete();
-            return redirect()->back()->with('success', count($ids) . ' tagihan berhasil dihapus.');
+
+            return redirect()->back()->with('success', count($ids).' tagihan berhasil dihapus.');
         }
 
         return redirect()->back()->with('error', 'Aksi massal tidak valid.');
@@ -260,7 +277,7 @@ class KeuanganController extends Controller
 
         return response()->stream(function () {
             $file = fopen('php://output', 'w');
-            fputs($file, "\xEF\xBB\xBF");
+            fwrite($file, "\xEF\xBB\xBF");
             fputcsv($file, [
                 'Nomor Invoice',
                 'Tanggal Invoice',
@@ -322,7 +339,7 @@ class KeuanganController extends Controller
                     continue;
                 }
 
-                if (!$headers) {
+                if (! $headers) {
                     // Cari baris header
                     $normalized = array_map(function ($h) {
                         return strtolower(trim(preg_replace('/[^a-zA-Z0-9]/', '', $h)));
@@ -331,11 +348,12 @@ class KeuanganController extends Controller
                     if (in_array('nomorinvoice', $normalized) || in_array('invoice', $normalized) || in_array('namapu', $normalized)) {
                         $headers = $normalized;
                     }
+
                     continue;
                 }
 
                 $data = array_combine(array_slice($headers, 0, count($row)), array_slice($row, 0, count($headers)));
-                if (!$data) {
+                if (! $data) {
                     continue;
                 }
 
@@ -351,7 +369,7 @@ class KeuanganController extends Controller
                 $jumlahMasukRaw = $this->extractField($data, ['jumlahmasukkerekeninglp3h', 'jumlahmasuklp3h', 'feelembaga']);
                 $jumlahShRaw = $this->extractField($data, ['jumlahsh', 'sh', 'jumlahsertifikat']);
 
-                if (!$nomorInvoice || !$namaPu) {
+                if (! $nomorInvoice || ! $namaPu) {
                     continue;
                 }
 
@@ -428,14 +446,21 @@ class KeuanganController extends Controller
 
         foreach ($lines as $line) {
             $line = trim($line);
-            if (empty($line)) continue;
+            if (empty($line)) {
+                continue;
+            }
 
             $delimiter = ',';
-            if (substr_count($line, ';') > substr_count($line, ',')) $delimiter = ';';
-            elseif (substr_count($line, "\t") > substr_count($line, ',')) $delimiter = "\t";
+            if (substr_count($line, ';') > substr_count($line, ',')) {
+                $delimiter = ';';
+            } elseif (substr_count($line, "\t") > substr_count($line, ',')) {
+                $delimiter = "\t";
+            }
 
             $cols = str_getcsv($line, $delimiter);
-            if (count($cols) < 2) continue;
+            if (count($cols) < 2) {
+                continue;
+            }
 
             $firstColLower = strtolower($cols[0]);
             if (strpos($firstColLower, 'tanggal') !== false || strpos($firstColLower, 'date') !== false) {
@@ -448,30 +473,34 @@ class KeuanganController extends Controller
 
             foreach ($cols as $col) {
                 $trimmed = trim($col);
-                if (!$tgl && ($parsedTgl = $this->parseDate($trimmed))) {
+                if (! $tgl && ($parsedTgl = $this->parseDate($trimmed))) {
                     $tgl = $parsedTgl;
+
                     continue;
                 }
                 if ($nominal === null && preg_match('/^[0-9.,]+$/', $trimmed)) {
                     $parsedNum = $this->parseNumber($trimmed);
                     if ($parsedNum > 0) {
                         $nominal = $parsedNum;
+
                         continue;
                     }
                 }
                 if (strlen($trimmed) > 3) {
-                    $desc .= ' ' . $trimmed;
+                    $desc .= ' '.$trimmed;
                 }
             }
 
-            if (!$nominal) continue;
+            if (! $nominal) {
+                continue;
+            }
             $desc = trim($desc);
 
             $matchedTagihan = null;
 
             // Prioritas 1: Cocokkan nomor invoice di dalam berita/keterangan transfer
             foreach ($pendingTagihan as $idx => $tagihan) {
-                if (!empty($tagihan->nomor_invoice) && stripos($desc, $tagihan->nomor_invoice) !== false) {
+                if (! empty($tagihan->nomor_invoice) && stripos($desc, $tagihan->nomor_invoice) !== false) {
                     $matchedTagihan = $tagihan;
                     $pendingTagihan->forget($idx);
                     break;
@@ -479,7 +508,7 @@ class KeuanganController extends Controller
             }
 
             // Prioritas 2: Cocokkan nominal pas kas masuk LP3H (~Rp 22.073 per SH) atau total tagihan
-            if (!$matchedTagihan) {
+            if (! $matchedTagihan) {
                 foreach ($pendingTagihan as $idx => $tagihan) {
                     if (abs($tagihan->jumlah_masuk_lp3h - $nominal) < 5 || abs($tagihan->total_tagihan - $nominal) < 5) {
                         $matchedTagihan = $tagihan;
@@ -563,13 +592,13 @@ class KeuanganController extends Controller
 
         $headers = [
             'Content-Type' => 'text/csv; charset=UTF-8',
-            'Content-Disposition' => 'attachment; filename="Laporan_Keuangan_LP3H_' . date('Ymd_His') . '.csv"',
+            'Content-Disposition' => 'attachment; filename="Laporan_Keuangan_LP3H_'.date('Ymd_His').'.csv"',
         ];
 
         return response()->stream(function () use ($tagihans) {
             $file = fopen('php://output', 'w');
             // Tulis BOM UTF-8 agar Excel membuka dengan rapi
-            fputs($file, "\xEF\xBB\xBF");
+            fwrite($file, "\xEF\xBB\xBF");
 
             fputcsv($file, [
                 'Nomor Invoice',
@@ -617,19 +646,25 @@ class KeuanganController extends Controller
                 return trim($data[$key]);
             }
         }
+
         return null;
     }
 
     private function parseNumber(?string $val): ?float
     {
-        if (!$val) return null;
+        if (! $val) {
+            return null;
+        }
         $clean = preg_replace('/[^0-9.]/', '', str_replace(',', '.', $val));
+
         return is_numeric($clean) ? (float) $clean : null;
     }
 
     private function parseDate(?string $val): ?Carbon
     {
-        if (!$val) return null;
+        if (! $val) {
+            return null;
+        }
         try {
             return Carbon::parse($val);
         } catch (\Exception $e) {

@@ -1,0 +1,100 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\User;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Password;
+use Illuminate\Validation\Rule;
+use Illuminate\View\View;
+
+class UserManagementController extends Controller
+{
+    public function index(Request $request): View
+    {
+        $perPage = $request->integer('per_page', 10);
+        if (! in_array($perPage, [10, 20], true)) {
+            $perPage = 10;
+        }
+
+        $users = User::query()
+            ->when($request->filled('q'), function ($query) use ($request): void {
+                $search = $request->string('q')->trim()->toString();
+                $query->where(function ($userQuery) use ($search): void {
+                    $userQuery->where('name', 'like', "%{$search}%")
+                        ->orWhere('email', 'like', "%{$search}%")
+                        ->orWhere('no_telp', 'like', "%{$search}%");
+                });
+            })
+            ->orderBy('name')
+            ->paginate($perPage)
+            ->withQueryString();
+
+        return view('admin.pengguna.index', [
+            'users' => $users,
+            'perPage' => $perPage,
+        ]);
+    }
+
+    public function update(Request $request, User $user): RedirectResponse
+    {
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user->id)],
+            'no_telp' => ['nullable', 'string', 'max:20'],
+            'role' => ['required', Rule::in(array_keys(User::ROLES))],
+        ]);
+
+        if ($request->user()->is($user) && $data['role'] !== $user->role) {
+            return back()->withErrors(['role' => 'Role akun yang sedang digunakan tidak dapat diubah dari halaman ini.']);
+        }
+
+        if ($user->isSuperAdmin() && $data['role'] !== User::ROLE_SUPER_ADMIN
+            && User::where('role', User::ROLE_SUPER_ADMIN)->count() <= 1) {
+            return back()->withErrors(['role' => 'Sistem harus memiliki minimal satu Super Admin.']);
+        }
+
+        if (! $user->isSuperAdmin() && $data['role'] === User::ROLE_SUPER_ADMIN
+            && User::where('role', User::ROLE_SUPER_ADMIN)->exists()) {
+            return back()->withErrors(['role' => 'Sistem hanya memiliki satu akun Super Admin.']);
+        }
+
+        if ($data['email'] !== $user->email) {
+            $data['email_verified_at'] = null;
+        }
+
+        $user->forceFill($data)->save();
+
+        return back()->with('success', 'Data akun berhasil diperbarui. Kirim tautan reset setelah mengganti email atau membantu pemulihan akun.');
+    }
+
+    public function sendPasswordResetLink(User $user): RedirectResponse
+    {
+        $status = Password::sendResetLink(['email' => $user->email]);
+
+        return back()->with(
+            $status === Password::RESET_LINK_SENT ? 'success' : 'danger',
+            $status === Password::RESET_LINK_SENT
+                ? "Tautan reset dikirim ke {$user->email}."
+                : 'Tautan reset tidak dapat dikirim. Periksa konfigurasi email dan alamat akun.'
+        );
+    }
+
+    public function destroy(Request $request, User $user): RedirectResponse
+    {
+        if ($request->user()->is($user)) {
+            return back()->withErrors(['user' => 'Akun yang sedang digunakan tidak dapat dihapus.']);
+        }
+
+        if ($user->isSuperAdmin() && User::where('role', User::ROLE_SUPER_ADMIN)->count() <= 1) {
+            return back()->withErrors(['user' => 'Super Admin terakhir tidak dapat dihapus.']);
+        }
+
+        $name = $user->name;
+        $user->delete();
+
+        return back()->with('success', "Akun {$name} berhasil dihapus.");
+    }
+}
