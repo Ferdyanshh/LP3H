@@ -37,7 +37,7 @@
                 @forelse ($jadwalList as $jadwal)
                     <tr class="border-b">
                         <td class="border p-4">{{ $jadwal->tanggal->format('Y-m-d') }}</td>
-                        <td class="border p-4">{{ $jadwal->waktu }}</td>
+                        <td class="border p-4">{{ substr($jadwal->waktu, 0, 5) }}</td>
                         <td class="border p-4">{{ $jadwal->kegiatan }}</td>
                         <td class="border p-4">{{ $jadwal->pic_narasumber }}</td>
                         <td class="border p-4">
@@ -59,5 +59,6 @@
             </tbody>
         </table>
     </div>
+    <div class="mt-4">{{ $jadwalList->links() }}</div>
 </div>
 @endsection

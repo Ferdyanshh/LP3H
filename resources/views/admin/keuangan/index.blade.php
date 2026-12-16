@@ -25,7 +25,7 @@
                 Export CSV
             </a>
 
-            {{-- Dropdown Tambah Tagihan (Input Manual & Import Excel/CSV) --}}
+            {{-- Dropdown Tambah Tagihan (Input Manual & Import CSV) --}}
             <div class="relative">
                 <button type="button" id="btnDropdownTambah" onclick="toggleTambahDropdown(event)"
                         class="inline-flex items-center gap-2 bg-purple-700 hover:bg-purple-800 text-white px-4 py-2.5 rounded-lg text-sm font-bold shadow-sm transition focus:outline-none">
@@ -52,7 +52,7 @@
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
                         </div>
                         <div>
-                            <div class="text-sm font-bold text-gray-900">Import Excel / CSV</div>
+                            <div class="text-sm font-bold text-gray-900">Import CSV</div>
                             <div class="text-[11px] text-gray-500">Tarik & lepas file unduhan spreadsheet SiHalal</div>
                         </div>
                     </button>
@@ -60,6 +60,18 @@
             </div>
         </div>
     </div>
+
+    @if (session('import_error_count'))
+        <section class="mb-8 rounded-xl border bg-amber-50 p-5 text-sm text-amber-900" style="border-color: #fcd34d" role="status">
+            <h2 class="font-bold">{{ session('import_error_count') }} baris tidak diimpor</h2>
+            <p class="mt-1">Perbaiki data pada baris berikut lalu unggah ulang file. Maksimal 20 rincian pertama ditampilkan.</p>
+            <ul class="mt-3 list-inside list-disc space-y-1">
+                @foreach (session('import_errors', []) as $importError)
+                    <li>{{ $importError }}</li>
+                @endforeach
+            </ul>
+        </section>
+    @endif
 
     {{-- KPI Overview Cards --}}
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
@@ -149,6 +161,7 @@
             @if (!empty(session('reconcile_matches')))
                 <form method="POST" action="{{ route('keuangan.rekonsiliasi.terapkan') }}">
                     @csrf
+                    <input type="hidden" name="preview_token" value="{{ session('reconcile_preview_token') }}">
                     <div class="overflow-x-auto mb-4">
                         <table class="w-full text-left text-xs text-gray-700">
                             <thead class="bg-blue-50 text-blue-900 font-bold uppercase text-[11px]">
@@ -165,10 +178,7 @@
                                 @foreach (session('reconcile_matches') as $idx => $m)
                                     <tr class="hover:bg-blue-50/50">
                                         <td class="px-3 py-3 text-center">
-                                            <input type="checkbox" name="matches[{{ $idx }}][selected]" value="1" checked class="w-4 h-4 text-blue-600 rounded">
-                                            <input type="hidden" name="matches[{{ $idx }}][tagihan_id]" value="{{ $m['tagihan_id'] }}">
-                                            <input type="hidden" name="matches[{{ $idx }}][tanggal_mutasi]" value="{{ $m['tanggal_mutasi'] }}">
-                                            <input type="hidden" name="matches[{{ $idx }}][nominal_mutasi]" value="{{ $m['nominal_mutasi'] }}">
+                                            <input type="checkbox" name="selected[]" value="{{ $idx }}" checked class="w-4 h-4 text-blue-600 rounded">
                                         </td>
                                         <td class="px-3 py-3 font-semibold text-gray-900">
                                             {{ date('d/m/Y', strtotime($m['tanggal_mutasi'])) }}
@@ -413,7 +423,7 @@
                                     <td colspan="11" class="px-6 py-10 text-center text-gray-500">
                                         <svg class="w-12 h-12 mx-auto text-gray-300 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 14l6-6m-6 0l6 6m7-2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                                         <p class="font-semibold">Belum ada data tagihan keuangan yang sesuai filter.</p>
-                                        <p class="text-xs text-gray-400 mt-1">Gunakan tombol "Import Excel / CSV" untuk mengunggah spreadsheet atau "Tambah Tagihan" untuk input baru.</p>
+                                        <p class="text-xs text-gray-400 mt-1">Gunakan tombol "Import CSV" untuk mengunggah data tagihan atau "Tambah Tagihan" untuk input baru.</p>
                                     </td>
                                 </tr>
                             @endforelse
@@ -721,7 +731,7 @@
 <div id="modalImport" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 hidden">
     <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl space-y-4">
         <div class="flex items-center justify-between border-b pb-3">
-            <h3 class="text-base font-bold text-gray-900">Import Data Tagihan (Excel / CSV)</h3>
+            <h3 class="text-base font-bold text-gray-900">Import Data Tagihan (CSV)</h3>
             <button type="button" onclick="closeModal('modalImport')" class="text-gray-400 hover:text-gray-600 text-xl font-bold">&times;</button>
         </div>
 
@@ -733,6 +743,7 @@
             <p>
                 Sistem secara otomatis mendeteksi kolom dari hasil unduhan <strong>Export XLS SiHalal</strong> maupun Google Sheets <strong>"cek rekening LP3H 1"</strong> milik admin.
             </p>
+            <p>Nominal seperti <strong>525.000</strong> dan tanggal <strong>09/01/2026</strong> dibaca dengan format Indonesia. Baris yang datanya tidak valid dilewati dan alasannya ditampilkan setelah import.</p>
             <div class="pt-1 flex items-center justify-between border-t border-blue-200/80">
                 <span class="text-[11px] text-gray-600">Butuh format contoh?</span>
                 <a href="{{ route('keuangan.template') }}" class="inline-flex items-center gap-1 text-purple-700 hover:text-purple-900 font-bold underline text-xs">
@@ -745,26 +756,26 @@
         <form method="POST" action="{{ route('keuangan.import') }}" enctype="multipart/form-data" class="space-y-4 text-xs">
             @csrf
             <div>
-                <label class="block font-semibold text-gray-700 mb-1.5">Pilih / Tarik File Spreadsheet (.CSV / .TXT / .XLS)</label>
+                <label class="block font-semibold text-gray-700 mb-1.5">Pilih / Tarik File (.CSV / .TXT)</label>
                 
                 {{-- Interactive Drag & Drop Area --}}
                 <div id="dropzoneContainer"
                      class="border-2 border-dashed border-gray-300 hover:border-purple-600 rounded-xl p-6 text-center cursor-pointer bg-gray-50 hover:bg-purple-50 transition duration-200"
                      onclick="document.getElementById('fileInputImport').click()">
                     
-                    <input type="file" id="fileInputImport" name="file" accept=".csv, .txt, .xlsx, .xls" required class="hidden" onchange="handleFileSelect(this)">
+                    <input type="file" id="fileInputImport" name="file" accept=".csv, .txt" required class="hidden" onchange="handleFileSelect(this)">
 
                     <div id="dropzonePrompt" class="space-y-2">
                         <div class="w-12 h-12 bg-purple-100 text-purple-700 rounded-full flex items-center justify-center mx-auto">
                             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
                         </div>
                         <p class="font-bold text-gray-800 text-sm">
-                            Tarik & Lepaskan file Excel/CSV ke sini
+                            Tarik & Lepaskan file CSV ke sini
                         </p>
                         <p class="text-xs text-gray-500">
                             atau <span class="text-purple-700 font-bold underline">klik untuk mencari file</span> dari komputer
                         </p>
-                        <p class="text-[11px] text-gray-400">Format yang didukung: .csv, .xls, .xlsx, .txt (Maks 10 MB)</p>
+                        <p class="text-[11px] text-gray-400">Format yang didukung: .csv, .txt (Maks 10 MB)</p>
                     </div>
 
                     {{-- Selected File Display --}}
@@ -806,20 +817,20 @@
 
         <div class="bg-blue-50 border border-blue-200 rounded-lg p-3 text-xs text-blue-900 space-y-1">
             <p class="font-bold">Cara Kerja Otomatisasi:</p>
-            <p>Unggah file mutasi rekening koran bank atau tempel teks mutasi. Sistem akan mendeteksi dana kredit masuk dan langsung mencocokkannya dengan tagihan yang masih berstatus <strong>Pengajuan</strong> berdasarkan nominal pas net lembaga (misal: Rp 22.073, Rp 44.144, Rp 66.217) atau nomor invoice.</p>
+            <p>Unggah file CSV/TXT atau tempel teks mutasi. Sistem mencocokkan transaksi masuk dengan tagihan berstatus <strong>Pengajuan</strong>. Nomor invoice harus disertai nominal yang sesuai; pencocokan nominal otomatis hanya dilakukan bila hasilnya unik.</p>
         </div>
 
         <form method="POST" action="{{ route('keuangan.rekonsiliasi') }}" enctype="multipart/form-data" class="space-y-4 text-xs">
             @csrf
             <div>
-                <label class="block font-semibold text-gray-700 mb-1.5">Unggah / Tarik File Mutasi Bank (.CSV / .TXT / .XLS)</label>
+                <label class="block font-semibold text-gray-700 mb-1.5">Unggah / Tarik File Mutasi Bank (.CSV / .TXT)</label>
                 
                 {{-- Interactive Drag & Drop Area for Rekonsiliasi --}}
                 <div id="dropzoneContainerRekonsiliasi"
                      class="border-2 border-dashed border-gray-300 hover:border-blue-600 rounded-xl p-5 text-center cursor-pointer bg-gray-50 hover:bg-blue-50 transition duration-200"
                      onclick="document.getElementById('fileInputRekonsiliasi').click()">
                     
-                    <input type="file" id="fileInputRekonsiliasi" name="file_mutasi" accept=".csv, .txt, .xlsx, .xls" class="hidden" onchange="handleFileSelectRekonsiliasi(this)">
+                    <input type="file" id="fileInputRekonsiliasi" name="file_mutasi" accept=".csv, .txt" class="hidden" onchange="handleFileSelectRekonsiliasi(this)">
 
                     <div id="dropzonePromptRekonsiliasi" class="space-y-1.5">
                         <div class="w-10 h-10 bg-blue-100 text-blue-700 rounded-full flex items-center justify-center mx-auto">
@@ -831,7 +842,7 @@
                         <p class="text-[11px] text-gray-500">
                             atau <span class="text-blue-700 font-bold underline">klik untuk mencari file</span> dari komputer
                         </p>
-                        <p class="text-[10px] text-gray-400">Format yang didukung: .csv, .xls, .xlsx, .txt</p>
+                        <p class="text-[10px] text-gray-400">Format yang didukung: .csv, .txt</p>
                     </div>
 
                     {{-- Selected File Display --}}

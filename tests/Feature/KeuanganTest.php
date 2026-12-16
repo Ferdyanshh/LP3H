@@ -275,20 +275,49 @@ class KeuanganTest extends TestCase
 
         $response->assertRedirect(route('keuangan.index'));
         $response->assertSessionHas('reconcile_matches');
+        $previewToken = $response->getSession()->get('reconcile_preview_token');
+        $this->assertIsString($previewToken);
 
         // Step 2: Terapkan Rekonsiliasi
         $this->actingAs($admin)->post(route('keuangan.rekonsiliasi.terapkan'), [
-            'matches' => [
-                [
-                    'selected' => '1',
-                    'tagihan_id' => $t->id,
-                    'tanggal_mutasi' => '2026-05-15',
-                    'nominal_mutasi' => 22073,
-                ],
-            ],
+            'preview_token' => $previewToken,
+            'selected' => [0],
+            'matches' => [['tagihan_id' => $t->id, 'tanggal_mutasi' => '2020-01-01', 'nominal_mutasi' => 1]],
         ])->assertRedirect(route('keuangan.index'));
 
         $this->assertEquals('Terbayar', $t->fresh()->status_sihalal);
         $this->assertEquals('Terbayar', $t->fresh()->status_coe);
+        $this->assertSame('2026-05-15', $t->fresh()->tanggal_masuk_lp3h->format('Y-m-d'));
+        $this->assertSame(22073.0, (float) $t->fresh()->jumlah_masuk_lp3h);
+
+        $this->actingAs($admin)->post(route('keuangan.rekonsiliasi.terapkan'), [
+            'preview_token' => $previewToken,
+            'selected' => [0],
+        ])->assertUnprocessable();
+    }
+
+    public function test_admin_cannot_apply_another_users_reconciliation_preview(): void
+    {
+        $firstAdmin = User::factory()->admin()->create();
+        $secondAdmin = User::factory()->admin()->create();
+
+        $response = $this->actingAs($firstAdmin)->post(route('keuangan.rekonsiliasi'), [
+            'teks_mutasi' => '15/05/2026, CR, 22073, TRSF CR BPJPH INCENTIVE 20260999888',
+        ]);
+
+        $token = $response->getSession()->get('reconcile_preview_token');
+        $this->actingAs($secondAdmin)->post(route('keuangan.rekonsiliasi.terapkan'), [
+            'preview_token' => $token,
+            'selected' => [],
+        ])->assertUnprocessable();
+    }
+
+    public function test_admin_cannot_upload_excel_to_csv_import(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $file = UploadedFile::fake()->create('tagihan.xlsx', 10, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+
+        $this->actingAs($admin)->post(route('keuangan.import'), ['file' => $file])
+            ->assertSessionHasErrors('file');
     }
 }

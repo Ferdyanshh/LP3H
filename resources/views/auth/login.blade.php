@@ -23,6 +23,10 @@
             </div>
 
             <div class="mb-6">
+                <a href="{{ route('password.request') }}" class="text-sm text-purple-600 hover:text-purple-700">Lupa password?</a>
+            </div>
+
+            <div class="mb-6">
                 <button type="submit" class="w-full px-6 py-3 bg-purple-700 text-white rounded-full hover:bg-purple-800 transition-all font-medium">
                     Login
                 </button>

@@ -1,6 +1,6 @@
 
 @php
-    $warna = ['success' => 'bg-green-500', 'danger' => 'bg-red-500', 'error' => 'bg-red-500', 'warning' => 'bg-yellow-500'];
+    $warna = ['success' => 'bg-green-500', 'status' => 'bg-green-500', 'danger' => 'bg-red-500', 'error' => 'bg-red-500', 'warning' => 'bg-yellow-500'];
 @endphp
 
 @if (session()->hasAny(array_keys($warna)) || $errors->any())

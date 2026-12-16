@@ -8,7 +8,7 @@
     .sidebar { width: 280px; flex: none; background: var(--u800); color: #e9dcf0; padding: 22px 14px; position: sticky; top: 38px; align-self: flex-start;
         height: calc(100vh - 38px); overflow-y: auto; background-image: linear-gradient(180deg, var(--u800), var(--u900)); }
     .sb-logo { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 800; font-size: 22px; padding: 0 10px 18px; }
-    .sb-logo .kotak { width: 36px; height: 36px; border-radius: 10px; background: rgba(255,255,255,.14); display: grid; place-items: center; font-size: 14px; }
+    .sb-logo img { width: 28px; height: 40px; object-fit: contain; }
     .sb-judul { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: #a98bb8; padding: 18px 12px 8px; font-weight: 700; }
     .sb-item { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 10px; color: #f5ecfa; text-decoration: none; font-size: 14px; font-weight: 600; line-height: 1.35; }
     .sb-item:hover { background: rgba(255,255,255,.07); }
@@ -88,7 +88,7 @@
 
 <div class="layout">
     <aside class="sidebar" id="sidebar">
-        <div class="sb-logo"><span class="kotak">SH</span> SiHalal</div>
+        <div class="sb-logo"><img src="{{ asset('img/Logo-Halal-Pth.png') }}" alt=""> SiHalal</div>
 
         @foreach (config('sihalal.menu') as $grup)
             <div class="sb-judul">{{ $grup['judul'] }}</div>

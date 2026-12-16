@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'SiHalal') - Simulasi LP3H</title>
     <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/png" href="{{ asset('img/Logo-Halal.png') }}?v=2">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -57,7 +58,7 @@
     <div class="sim-banner">
         <div class="sim-banner-info">
             <span class="sim-banner-label">Mode Simulasi SiHalal</span>
-            <span>Simulasi tampilan dan alur SiHalal. Gunakan data fiktif.</span>
+            <span>Simulasi pelatihan. Gunakan data fiktif; isian hanya tersimpan di browser dan tidak dikirim ke BPJPH.</span>
         </div>
         <div class="sim-banner-actions">
             @if (request()->routeIs('simulasi.sihalal.login', 'simulasi.sihalal.daftar'))

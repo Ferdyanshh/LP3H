@@ -1,7 +1,7 @@
 <style>
     .ob-wrap { min-height: calc(100vh - 38px); display: flex; flex-direction: column; align-items: center; padding: 36px 16px 56px; }
     .ob-logo { display: flex; align-items: center; gap: 10px; color: var(--u700); font-weight: 800; font-size: 22px; margin-bottom: 22px; }
-    .ob-logo .kotak { width: 40px; height: 40px; border-radius: 10px; background: var(--u700); color: #fff; display: grid; place-items: center; font-size: 15px; }
+    .ob-logo img { width: 28px; height: 42px; object-fit: contain; }
     .ob-kartu { background: #fff; border-radius: 16px; box-shadow: 0 8px 30px rgba(61,22,81,.10); padding: 28px 32px; width: 100%; max-width: 640px; }
     .ob-kartu.sempit { max-width: 400px; }
     .ob-kartu.lebar { max-width: 780px; }

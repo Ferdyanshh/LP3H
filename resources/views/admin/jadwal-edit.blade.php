@@ -21,7 +21,7 @@
             <div class="mb-4">
                 <label for="waktu" class="block text-sm text-gray-600">Waktu</label>
                 <input type="time" id="waktu" name="waktu" class="w-full px-4 py-2 border-2 border-gray-300 rounded-md"
-                       value="{{ old('waktu', $jadwal->waktu) }}" required>
+                       value="{{ old('waktu', substr($jadwal->waktu, 0, 5)) }}" required>
             </div>
             <div class="mb-4">
                 <label for="kegiatan" class="block text-sm text-gray-600">Kegiatan</label>

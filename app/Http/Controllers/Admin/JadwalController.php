@@ -14,7 +14,7 @@ class JadwalController extends Controller
     {
         return [
             'tanggal' => ['required', 'date'],
-            'waktu' => ['required', 'string', 'max:255'],
+            'waktu' => ['required', 'date_format:H:i'],
             'kegiatan' => ['required', 'string', 'max:255'],
             'pic_narasumber' => ['required', 'string', 'max:255'],
         ];
@@ -23,7 +23,7 @@ class JadwalController extends Controller
     public function index(): View
     {
         return view('admin.jadwal', [
-            'jadwalList' => Jadwal::orderBy('tanggal')->orderBy('waktu')->get(),
+            'jadwalList' => Jadwal::orderBy('tanggal')->orderBy('waktu')->paginate(20)->withQueryString(),
         ]);
     }
 

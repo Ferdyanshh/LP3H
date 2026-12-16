@@ -38,7 +38,7 @@
 <div class="auth-wrap">
     <div class="auth-kiri">
         <div class="auth-kartu lebar">
-            <div class="logo-mark"><span class="kotak">SH</span> SiHalal</div>
+            <div class="logo-mark"><img src="{{ asset('img/Logo-Halal.png') }}" alt=""> SiHalal</div>
             <h1 class="judul">Akun Kamu Berhasil Terdaftar!</h1>
             <p class="sub">Terima kasih telah membuat akun di website SiHalal, untuk proses selanjutnya verifikasi menggunakan nomor handphone atau email yang telah terdaftar</p>
 

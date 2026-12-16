@@ -62,8 +62,8 @@
             <div class="mb-6">
                 <p class="font-semibold text-gray-800 mb-3">Dokumen Terlampir:</p>
                 <div class="flex flex-wrap gap-3">
-                    @forelse ($tugas->lampiran() as $path)
-                        <a href="{{ Storage::disk('public')->url($path) }}" target="_blank" rel="noopener"
+                    @forelse ($tugas->lampiran() as $field => $path)
+                        <a href="{{ route('tugas.attachment', [$tugas, $field]) }}"
                            class="inline-block px-5 py-2 bg-blue-50 border border-blue-300 text-blue-700 rounded-full text-sm font-medium hover:bg-blue-100 transition">
                             {{ basename($path) }}
                             <svg xmlns="http://www.w3.org/2000/svg" class="inline w-4 h-4 ml-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
@@ -92,5 +92,6 @@
     @empty
         <p class="text-center text-gray-500 mt-10">Tidak ada tugas menunggu verifikasi.</p>
     @endforelse
+    <div>{{ $tugasList->links() }}</div>
 </div>
 @endsection

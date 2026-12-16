@@ -2,7 +2,7 @@
     .workspace-layout { display: flex; min-height: calc(100vh - 38px); }
     .workspace-sidebar { width: 276px; flex: none; padding: 22px 14px; color: #f5ecfa; background: linear-gradient(180deg, var(--u800), var(--u900)); position: sticky; top: 38px; align-self: flex-start; height: calc(100vh - 38px); overflow-y: auto; }
     .workspace-logo { display: flex; align-items: center; gap: 10px; padding: 0 10px 20px; color: #fff; font-size: 22px; font-weight: 800; }
-    .workspace-logo span { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 10px; background: rgba(255,255,255,.14); font-size: 14px; }
+    .workspace-logo-mark { width: 28px; height: 40px; object-fit: contain; }
     .workspace-menu-title { padding: 18px 12px 8px; color: #bca5c7; font-size: 11px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; }
     .workspace-menu-item { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 10px; color: #f5ecfa; text-decoration: none; font-size: 14px; font-weight: 600; line-height: 1.35; }
     .workspace-menu-item:hover, .workspace-menu-item.active { background: var(--u700); color: #fff; }

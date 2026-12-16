@@ -220,7 +220,7 @@
             { element: '#addFactoryButton', popover: { title: 'Tempat produksi', description: 'Tambahkan data pabrik atau lokasi produksi yang digunakan.' } },
             { element: '#addOutletButton', popover: { title: 'Outlet', description: 'Tambahkan outlet jika usaha menggunakannya.' } },
             { element: '#addSupervisorButton', popover: { title: 'Penyelia halal', description: 'Masukkan data penyelia halal dan dokumen pendukung yang diminta untuk skenario usaha.' } },
-            { element: '[data-text="kbli"]', popover: { title: 'KBLI', description: 'Periksa KBLI usaha. Untuk menambah atau memperbarui kegiatan, kembali ke halaman Pelaku Usaha dan buka Update Data OSS.' } },
+            { element: '[data-text="kbli"]', popover: { title: 'KBLI', description: 'Periksa KBLI usaha. Untuk menambah atau memperbarui kegiatan, kembali ke halaman Pelaku Usaha dan buka menu pemutakhiran data OSS.' } },
             { element: '.edit-heading a', popover: { title: 'Kembali ke profil', description: 'Setelah data disimpan, kembali ke profil untuk memeriksa hasil dan memperbarui data OSS jika KBLI berubah.' } }
         ], true);
     })();
