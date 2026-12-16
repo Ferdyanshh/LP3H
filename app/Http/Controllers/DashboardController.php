@@ -22,12 +22,12 @@ class DashboardController extends Controller
         $skorMaks = collect(config('soal.soal'))->sum('poin');
 
         $jadwalList = $isParticipant || $canManageTraining
-            ? Jadwal::orderBy('tanggal')->orderBy('waktu')->get()
+            ? Jadwal::orderBy('tanggal')->orderBy('waktu')->limit(5)->get()
             : collect();
 
         $tugasList = $canManageTraining
-            ? Tugas::latest('tanggal_submit')->get()
-            : ($isParticipant ? $user->tugas()->latest('tanggal_submit')->get() : collect());
+            ? Tugas::latest('tanggal_submit')->limit(5)->get()
+            : ($isParticipant ? $user->tugas()->latest('tanggal_submit')->limit(5)->get() : collect());
 
         $trainingSummary = $canManageTraining ? [
             'peserta' => User::where('role', User::ROLE_PESERTA)->count(),

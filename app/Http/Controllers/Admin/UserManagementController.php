@@ -4,9 +4,10 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Services\PasswordResetOtpService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Password;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -61,24 +62,35 @@ class UserManagementController extends Controller
             return back()->withErrors(['role' => 'Sistem hanya memiliki satu akun Super Admin.']);
         }
 
-        if ($data['email'] !== $user->email) {
+        $emailChanged = $data['email'] !== $user->email;
+        if ($emailChanged) {
             $data['email_verified_at'] = null;
         }
 
         $user->forceFill($data)->save();
 
-        return back()->with('success', 'Data akun berhasil diperbarui. Kirim tautan reset setelah mengganti email atau membantu pemulihan akun.');
+        if ($emailChanged) {
+            try {
+                $user->sendEmailVerificationNotification();
+            } catch (\Throwable $exception) {
+                Log::error('Email verification delivery failed.', ['user_id' => $user->id]);
+            }
+        }
+
+        return back()->with('success', $emailChanged
+            ? 'Data akun diperbarui. Email verifikasi telah dikirim ke alamat baru.'
+            : 'Data akun berhasil diperbarui.');
     }
 
-    public function sendPasswordResetLink(User $user): RedirectResponse
+    public function sendPasswordResetLink(User $user, PasswordResetOtpService $passwordResetOtp): RedirectResponse
     {
-        $status = Password::sendResetLink(['email' => $user->email]);
+        $sent = $passwordResetOtp->send($user);
 
         return back()->with(
-            $status === Password::RESET_LINK_SENT ? 'success' : 'danger',
-            $status === Password::RESET_LINK_SENT
-                ? "Tautan reset dikirim ke {$user->email}."
-                : 'Tautan reset tidak dapat dikirim. Periksa konfigurasi email dan alamat akun.'
+            $sent ? 'success' : 'warning',
+            $sent
+                ? "Kode OTP reset password dikirim ke {$user->email}."
+                : 'Kode belum dikirim. Pastikan konfigurasi email benar dan jeda kirim ulang sudah lewat.'
         );
     }
 

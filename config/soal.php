@@ -2,6 +2,8 @@
 
 return [
     'kkm' => 80,
+    'max_attempts' => 3,
+    'max_total_attempts' => 10,
     'soal' => [
         1 => [
             'pertanyaan' => 'Yang dimaksud dengan sertifikasi self declare adalah',

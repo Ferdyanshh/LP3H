@@ -5,16 +5,18 @@ namespace App\Http\Controllers;
 use App\Models\Tugas;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class UjiPraktikController extends Controller
 {
     private const FILE_FIELDS = [
-        'dokumenNIB' => 'dokumen_nib',
-        'dokumenSJPH' => 'dokumen_sjph',
-        'screenshotOSS' => 'screenshot_oss',
-        'screenshotSiHalal' => 'screenshot_sihalal',
-        'laporanTugas' => 'laporan_tugas',
+        'dokumenNIB' => ['column' => 'dokumen_nib', 'rules' => ['required', 'file', 'mimes:pdf', 'extensions:pdf', 'max:5120']],
+        'dokumenSJPH' => ['column' => 'dokumen_sjph', 'rules' => ['required', 'file', 'mimes:pdf', 'extensions:pdf', 'max:5120']],
+        'screenshotOSS' => ['column' => 'screenshot_oss', 'rules' => ['required', 'image', 'mimes:jpg,jpeg,png', 'extensions:jpg,jpeg,png', 'max:5120']],
+        'screenshotSiHalal' => ['column' => 'screenshot_sihalal', 'rules' => ['required', 'image', 'mimes:jpg,jpeg,png', 'extensions:jpg,jpeg,png', 'max:5120']],
+        'laporanTugas' => ['column' => 'laporan_tugas', 'rules' => ['required', 'file', 'mimes:pdf', 'extensions:pdf', 'max:5120']],
     ];
 
     public function create(): View
@@ -35,8 +37,8 @@ class UjiPraktikController extends Controller
             'kendala' => ['nullable', 'string'],
             'catatanTambahan' => ['nullable', 'string'],
         ];
-        foreach (array_keys(self::FILE_FIELDS) as $field) {
-            $rules[$field] = ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:5120'];
+        foreach (self::FILE_FIELDS as $field => $file) {
+            $rules[$field] = $file['rules'];
         }
 
         $data = $request->validate($rules);
@@ -55,9 +57,9 @@ class UjiPraktikController extends Controller
             'user_id' => $request->user()->id,
         ];
 
-        foreach (self::FILE_FIELDS as $field => $kolom) {
+        foreach (self::FILE_FIELDS as $field => $file) {
             if ($request->hasFile($field)) {
-                $tugas[$kolom] = $request->file($field)->store('tugas', 'public');
+                $tugas[$file['column']] = $request->file($field)->store('tugas', 'local');
             }
         }
 
@@ -66,5 +68,20 @@ class UjiPraktikController extends Controller
         return redirect()
             ->route('input_tugas')
             ->with('success', 'Tugas berhasil dikirim dan sedang menunggu verifikasi.');
+    }
+
+    public function download(Request $request, Tugas $tugas, string $field): StreamedResponse
+    {
+        $user = $request->user();
+        abort_unless($user->canManageTraining() || $tugas->user_id === $user->id, 403);
+
+        $allowedColumns = array_column(self::FILE_FIELDS, 'column');
+        abort_unless(in_array($field, $allowedColumns, true), 404);
+
+        $path = $tugas->{$field};
+        abort_unless(is_string($path) && str_starts_with($path, 'tugas/'), 404);
+        abort_unless(Storage::disk('local')->exists($path), 404);
+
+        return Storage::disk('local')->download($path, basename($path));
     }
 }

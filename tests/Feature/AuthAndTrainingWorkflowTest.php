@@ -27,8 +27,8 @@ class AuthAndTrainingWorkflowTest extends TestCase
             'pendidikan_terakhir' => 'SMA',
             'pekerjaan' => 'Pelaku Usaha',
             'ktp' => UploadedFile::fake()->create('ktp.pdf', 100, 'application/pdf'),
-            'password' => 'password123',
-            'password_confirmation' => 'password123',
+            'password' => 'Passphrase-12345',
+            'password_confirmation' => 'Passphrase-12345',
         ]);
 
         $response->assertRedirect(route('login'));
@@ -121,7 +121,9 @@ class AuthAndTrainingWorkflowTest extends TestCase
     public function test_participant_can_submit_practical_task_with_supported_attachments(): void
     {
         Storage::fake('public');
+        Storage::fake('local');
         $participant = User::factory()->peserta()->create();
+        $imageContent = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/7v8AAAAASUVORK5CYII=', true);
 
         $response = $this->actingAs($participant)->post(route('input_tugas.store'), [
             'namaPendamping' => 'Pendamping Uji',
@@ -133,8 +135,8 @@ class AuthAndTrainingWorkflowTest extends TestCase
             'deskripsiTugas' => 'Mengisi data simulasi.',
             'dokumenNIB' => UploadedFile::fake()->create('nib.pdf', 100, 'application/pdf'),
             'dokumenSJPH' => UploadedFile::fake()->create('sjph.pdf', 100, 'application/pdf'),
-            'screenshotOSS' => UploadedFile::fake()->create('oss.png', 100, 'image/png'),
-            'screenshotSiHalal' => UploadedFile::fake()->create('sihalal.png', 100, 'image/png'),
+            'screenshotOSS' => UploadedFile::fake()->createWithContent('oss.png', $imageContent),
+            'screenshotSiHalal' => UploadedFile::fake()->createWithContent('sihalal.png', $imageContent),
             'laporanTugas' => UploadedFile::fake()->create('laporan.pdf', 100, 'application/pdf'),
         ]);
 
@@ -149,8 +151,15 @@ class AuthAndTrainingWorkflowTest extends TestCase
         $task = Tugas::query()->firstOrFail();
         $this->assertCount(5, $task->lampiran());
         foreach ($task->lampiran() as $path) {
-            Storage::disk('public')->assertExists($path);
+            Storage::disk('local')->assertExists($path);
+            Storage::disk('public')->assertMissing($path);
         }
+
+        $this->actingAs($participant)->get(route('tugas.attachment', [$task, 'dokumen_nib']))->assertOk();
+        $otherParticipant = User::factory()->peserta()->create();
+        $this->actingAs($otherParticipant)->get(route('tugas.attachment', [$task, 'dokumen_nib']))->assertForbidden();
+        $financeAdmin = User::factory()->adminKeuangan()->create();
+        $this->actingAs($financeAdmin)->get(route('tugas.attachment', [$task, 'dokumen_nib']))->assertForbidden();
     }
 
     public function test_practical_task_rejects_invalid_attachment_and_missing_required_contact(): void

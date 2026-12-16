@@ -1,5 +1,5 @@
 <aside class="workspace-sidebar" id="workspaceSidebar">
-    <div class="workspace-logo"><span>SH</span> SiHalal</div>
+    <div class="workspace-logo"><img src="{{ asset('img/Logo-Halal-Pth.png') }}" alt="" class="workspace-logo-mark"> SiHalal</div>
 
     @foreach (config('sihalal.menu') as $grup)
         <div class="workspace-menu-title">{{ $grup['judul'] }}</div>

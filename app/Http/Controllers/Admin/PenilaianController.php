@@ -16,7 +16,8 @@ class PenilaianController extends Controller
         return view('admin.penilaian', [
             'tugasList' => Tugas::where('status', Tugas::STATUS_MENUNGGU)
                 ->orderBy('tanggal_submit')
-                ->get(),
+                ->paginate(20)
+                ->withQueryString(),
         ]);
     }
 

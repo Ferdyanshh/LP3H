@@ -56,7 +56,7 @@
 
             <div class="mb-6">
                 <label for="password" class="block text-sm text-gray-600">Password</label>
-                <input type="password" id="password" name="password" placeholder="Minimal 8 karakter"
+                <input type="password" id="password" name="password" placeholder="Minimal 12 karakter" minlength="12"
                        class="w-full px-4 py-2 border-2 border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-600 focus:border-transparent" required>
             </div>
 

@@ -23,7 +23,7 @@ class JadwalController extends Controller
     public function index(): View
     {
         return view('admin.jadwal', [
-            'jadwalList' => Jadwal::orderBy('tanggal')->orderBy('waktu')->get(),
+            'jadwalList' => Jadwal::orderBy('tanggal')->orderBy('waktu')->paginate(20)->withQueryString(),
         ]);
     }
 

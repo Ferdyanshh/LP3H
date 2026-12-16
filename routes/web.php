@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\PenilaianController;
 use App\Http\Controllers\Admin\UserManagementController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\EmailVerificationController;
 use App\Http\Controllers\TesController;
 use App\Http\Controllers\UjiPraktikController;
 use App\Http\Controllers\UserProfileController;
@@ -21,27 +22,43 @@ Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1')->name('login.attempt');
     Route::get('/daftar', [AuthController::class, 'showRegister'])->name('daftar');
-    Route::post('/daftar', [AuthController::class, 'register'])->name('daftar.store');
+    Route::post('/daftar', [AuthController::class, 'register'])->middleware('throttle:5,1')->name('daftar.store');
 
     Route::get('/lupa-password', [AuthController::class, 'showLinkRequestForm'])->name('password.request');
-    Route::post('/lupa-password', [AuthController::class, 'sendResetLinkEmail'])
+    Route::post('/lupa-password', [AuthController::class, 'sendResetOtp'])
         ->middleware('throttle:5,1')
         ->name('password.email');
-    Route::get('/reset-password/{token}', [AuthController::class, 'showResetForm'])->name('password.reset');
-    Route::post('/reset-password', [AuthController::class, 'resetPassword'])
+    Route::get('/lupa-password/otp', [AuthController::class, 'showOtpForm'])->name('password.otp.form');
+    Route::post('/lupa-password/otp', [AuthController::class, 'resetPasswordWithOtp'])
+        ->middleware('throttle:10,1')
+        ->name('password.otp.reset');
+    Route::post('/lupa-password/otp/kirim-ulang', [AuthController::class, 'resendResetOtp'])
         ->middleware('throttle:5,1')
-        ->name('password.update');
+        ->name('password.otp.resend');
 });
 
 Route::middleware('auth')->group(function () {
-    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/email/verifikasi', [EmailVerificationController::class, 'notice'])->name('verification.notice');
+    Route::get('/email/verifikasi/{id}/{hash}', [EmailVerificationController::class, 'verify'])
+        ->middleware(['signed', 'throttle:6,1'])
+        ->name('verification.verify');
+    Route::post('/email/verifikasi/kirim-ulang', [EmailVerificationController::class, 'resend'])
+        ->middleware('throttle:6,1')
+        ->name('verification.send');
+    Route::post('/email/verifikasi/lewati-demo', [EmailVerificationController::class, 'skipLocalDemo'])
+        ->middleware('throttle:6,1')
+        ->name('verification.skip-local-demo');
+
+    Route::get('/dashboard', [DashboardController::class, 'index'])->middleware('verified')->name('dashboard');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout_user');
 
     Route::get('/profil', [UserProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/profil', [UserProfileController::class, 'update'])->name('profile.update');
     Route::put('/profil/password', [UserProfileController::class, 'updatePassword'])->name('profile.password.update');
+    Route::get('/tugas/{tugas}/lampiran/{field}', [UjiPraktikController::class, 'download'])
+        ->name('tugas.attachment');
 
-    Route::middleware('role:peserta')->group(function () {
+    Route::middleware(['verified', 'role:peserta'])->group(function () {
         Route::view('/module', 'modul.index')->name('module');
         Route::view('/module1', 'modul.modul1')->name('module1');
         Route::view('/module2', 'modul.modul2')->name('module2');
@@ -86,8 +103,9 @@ Route::middleware('auth')->group(function () {
         });
     });
 
-    Route::middleware('role:admin_pelatihan,super_admin,admin')->group(function () {
+    Route::middleware(['verified', 'role:admin_pelatihan,super_admin,admin'])->group(function () {
         Route::get('/evaluasi', EvaluasiController::class)->name('evaluasi');
+        Route::post('/evaluasi/{user}/percobaan-tambahan', [EvaluasiController::class, 'grantExtraAttempt'])->name('evaluasi.attempts.grant');
 
         Route::get('/jadwal', [JadwalController::class, 'index'])->name('jadwal');
         Route::post('/jadwal', [JadwalController::class, 'store'])->name('jadwal.store');
@@ -100,7 +118,7 @@ Route::middleware('auth')->group(function () {
 
     });
 
-    Route::middleware('role:admin_keuangan,super_admin,admin')->group(function () {
+    Route::middleware(['verified', 'role:admin_keuangan,super_admin,admin'])->group(function () {
         // Manajemen Keuangan Tagihan BPJPH
         Route::prefix('keuangan')->name('keuangan.')->group(function () {
             Route::get('/', [KeuanganController::class, 'index'])->name('index');
@@ -118,7 +136,7 @@ Route::middleware('auth')->group(function () {
         });
     });
 
-    Route::middleware('role:super_admin')->prefix('admin/pengguna')->name('admin.pengguna.')->group(function () {
+    Route::middleware(['verified', 'role:super_admin'])->prefix('admin/pengguna')->name('admin.pengguna.')->group(function () {
         Route::get('/', [UserManagementController::class, 'index'])->name('index');
         Route::put('/{user}', [UserManagementController::class, 'update'])->name('update');
         Route::post('/{user}/password-reset', [UserManagementController::class, 'sendPasswordResetLink'])

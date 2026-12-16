@@ -4,7 +4,7 @@
     .auth-kartu { background: #fff; border-radius: 20px; box-shadow: 0 8px 30px rgba(61,22,81,.10); padding: 32px; width: 100%; max-width: 440px; }
     .auth-kartu.lebar { box-shadow: none; background: transparent; padding: 8px 0; }
     .logo-mark { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 20px; color: var(--u700); font-weight: 800; font-size: 20px; }
-    .logo-mark span.kotak { width: 38px; height: 38px; border-radius: 10px; background: var(--u700); color: #fff; display: grid; place-items: center; font-size: 15px; }
+    .logo-mark img { width: 28px; height: 42px; object-fit: contain; }
     h1.judul { margin: 0 0 6px; font-size: 26px; line-height: 1.25; color: var(--u900); font-weight: 800; }
     h1.judul em { font-style: normal; color: var(--u600); }
     .sub { margin: 0 0 22px; color: var(--abu); font-size: 13px; }

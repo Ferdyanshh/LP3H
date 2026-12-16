@@ -8,7 +8,7 @@
 
 @section('body')
 <div class="ob-wrap">
-    <div class="ob-logo"><span class="kotak">SH</span> SiHalal</div>
+    <div class="ob-logo"><img src="{{ asset('img/Logo-Halal.png') }}" alt=""> SiHalal</div>
 
     <div class="ob-kartu lebar">
         <div class="ob-kepala">

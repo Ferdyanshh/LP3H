@@ -4,18 +4,19 @@ namespace Tests\Feature;
 
 use App\Models\KeuanganTagihan;
 use App\Models\User;
-use Illuminate\Auth\Notifications\ResetPassword;
+use App\Notifications\PasswordResetOtpNotification;
+use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
-use Illuminate\Support\Facades\Password;
+use Illuminate\Support\Facades\URL;
 use Tests\TestCase;
 
 class AuthRecoveryAndRolesTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_user_can_request_and_complete_password_reset(): void
+    public function test_user_can_request_and_complete_password_reset_with_email_otp(): void
     {
         Notification::fake();
         $user = User::factory()->peserta()->create(['email' => 'peserta@example.test']);
@@ -24,17 +25,86 @@ class AuthRecoveryAndRolesTest extends TestCase
             ->assertRedirect()
             ->assertSessionHas('status');
 
-        Notification::assertSentTo($user, ResetPassword::class);
+        $code = null;
+        Notification::assertSentOnDemand(PasswordResetOtpNotification::class, function ($notification, array $channels, $notifiable) use (&$code, $user): bool {
+            $code = $notification->code;
 
-        $token = Password::createToken($user);
-        $this->post(route('password.update'), [
-            'token' => $token,
-            'email' => $user->email,
-            'password' => 'new-password-123',
-            'password_confirmation' => 'new-password-123',
+            return $channels === ['mail'] && $notifiable->routeNotificationFor('mail') === $user->email;
+        });
+
+        $this->get(route('password.otp.form'))->assertOk()->assertSee('Verifikasi kode OTP');
+        $this->from(route('password.otp.form'))->post(route('password.otp.reset'), [
+            'code' => $code,
+            'password' => 'New-secure-password-123',
+            'password_confirmation' => 'New-secure-password-123',
         ])->assertRedirect(route('login'));
 
-        $this->assertTrue(Hash::check('new-password-123', $user->fresh()->password));
+        $this->assertTrue(Hash::check('New-secure-password-123', $user->fresh()->password));
+        $this->assertDatabaseMissing('password_reset_otps', ['email' => $user->email]);
+    }
+
+    public function test_password_reset_otp_is_not_sent_to_unknown_email(): void
+    {
+        Notification::fake();
+
+        $this->post(route('password.email'), ['email' => 'unknown@example.test'])
+            ->assertRedirect(route('password.otp.form'))
+            ->assertSessionHas('status');
+
+        Notification::assertNothingSent();
+        $this->assertDatabaseCount('password_reset_otps', 0);
+    }
+
+    public function test_password_reset_otp_expires_and_allows_only_five_attempts(): void
+    {
+        Notification::fake();
+        $user = User::factory()->peserta()->create(['email' => 'attempts@example.test']);
+        $this->post(route('password.email'), ['email' => $user->email])->assertRedirect(route('password.otp.form'));
+        $code = null;
+        Notification::assertSentOnDemand(PasswordResetOtpNotification::class, function ($notification) use (&$code): bool {
+            $code = $notification->code;
+
+            return true;
+        });
+
+        $invalidCode = $code === '000000' ? '000001' : '000000';
+        for ($attempt = 0; $attempt < 5; $attempt++) {
+            $this->from(route('password.otp.form'))->post(route('password.otp.reset'), [
+                'code' => $invalidCode,
+                'password' => 'New-secure-password-123',
+                'password_confirmation' => 'New-secure-password-123',
+            ])->assertSessionHasErrors('code');
+        }
+
+        $this->from(route('password.otp.form'))->post(route('password.otp.reset'), [
+            'code' => $code,
+            'password' => 'New-secure-password-123',
+            'password_confirmation' => 'New-secure-password-123',
+        ])->assertSessionHasErrors('code');
+
+        $this->assertDatabaseHas('password_reset_otps', ['email' => $user->email]);
+    }
+
+    public function test_password_reset_otp_cannot_be_used_after_ten_minutes(): void
+    {
+        Notification::fake();
+        $user = User::factory()->peserta()->create(['email' => 'expired@example.test']);
+        $this->post(route('password.email'), ['email' => $user->email])->assertRedirect(route('password.otp.form'));
+        $code = null;
+        Notification::assertSentOnDemand(PasswordResetOtpNotification::class, function ($notification) use (&$code): bool {
+            $code = $notification->code;
+
+            return true;
+        });
+
+        $this->travel(11)->minutes();
+        $this->from(route('password.otp.form'))->post(route('password.otp.reset'), [
+            'code' => $code,
+            'password' => 'New-secure-password-123',
+            'password_confirmation' => 'New-secure-password-123',
+        ])->assertSessionHasErrors('code');
+
+        $this->assertDatabaseHas('password_reset_otps', ['email' => $user->email]);
     }
 
     public function test_user_can_update_own_profile_and_change_password_with_current_password(): void
@@ -56,14 +126,13 @@ class AuthRecoveryAndRolesTest extends TestCase
             'email' => 'nama.baru@example.test',
             'email_verified_at' => null,
         ]);
-
         $this->put(route('profile.password.update'), [
             'current_password' => 'old-password-123',
-            'password' => 'new-password-123',
-            'password_confirmation' => 'new-password-123',
+            'password' => 'New-password-12345',
+            'password_confirmation' => 'New-password-12345',
         ])->assertRedirect();
 
-        $this->assertTrue(Hash::check('new-password-123', $user->fresh()->password));
+        $this->assertTrue(Hash::check('New-password-12345', $user->fresh()->password));
     }
 
     public function test_successful_login_records_last_login_timestamp(): void
@@ -79,6 +148,28 @@ class AuthRecoveryAndRolesTest extends TestCase
         ])->assertRedirect(route('dashboard'));
 
         $this->assertNotNull($user->fresh()->last_login_at);
+    }
+
+    public function test_unverified_user_must_verify_email_before_access_and_can_verify_signed_link(): void
+    {
+        Notification::fake();
+        $user = User::factory()->peserta()->unverified()->create(['email' => 'verify@example.test']);
+
+        $this->actingAs($user)->get(route('dashboard'))
+            ->assertRedirect(route('verification.notice'));
+        $this->get(route('verification.notice'))->assertOk()->assertSee($user->email);
+
+        $this->post(route('verification.send'))->assertRedirect();
+        Notification::assertSentTo($user, VerifyEmail::class);
+
+        $signedUrl = URL::temporarySignedRoute(
+            'verification.verify',
+            now()->addMinutes(30),
+            ['id' => $user->id, 'hash' => sha1($user->email)]
+        );
+
+        $this->get($signedUrl)->assertRedirect(route('dashboard'));
+        $this->assertNotNull($user->fresh()->email_verified_at);
     }
 
     public function test_admin_roles_only_open_their_assigned_sections_and_super_admin_can_manage_users(): void
@@ -136,11 +227,15 @@ class AuthRecoveryAndRolesTest extends TestCase
             'role' => User::ROLE_ADMIN_PELATIHAN,
             'email_verified_at' => null,
         ]);
+        $participant->refresh();
 
         $this->post(route('admin.pengguna.password-reset', $participant))
-            ->assertRedirect();
+            ->assertRedirect()
+            ->assertSessionHas('success');
 
-        Notification::assertSentTo($participant->fresh(), ResetPassword::class);
+        Notification::assertSentOnDemand(PasswordResetOtpNotification::class, function ($notification, array $channels, $notifiable) use ($participant): bool {
+            return $channels === ['mail'] && $notifiable->routeNotificationFor('mail') === $participant->email;
+        });
     }
 
     public function test_super_admin_cannot_delete_themselves_or_the_last_super_admin(): void

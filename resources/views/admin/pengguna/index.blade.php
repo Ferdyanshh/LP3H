@@ -5,12 +5,12 @@
 @section('content')
 @push('styles')
 <style>
-    .users-table { min-width: 900px; }
+    .users-table { min-width: 780px; }
     #editUserDialog::backdrop { background: rgba(17, 24, 39, 0.55); }
 </style>
 @endpush
 
-<main class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
+<main class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
     <a href="{{ route('dashboard') }}" class="inline-flex items-center gap-2 text-sm font-medium text-purple-700 transition hover:text-purple-900">
         <span aria-hidden="true">←</span> Kembali ke dashboard
     </a>
@@ -66,11 +66,10 @@
             <table class="users-table w-full divide-y divide-gray-200">
                 <thead class="bg-gray-50">
                     <tr>
-                        <th scope="col" class="px-6 py-3.5 text-left text-xs font-bold uppercase tracking-wider text-gray-500">Nama pengguna</th>
-                        <th scope="col" class="px-6 py-3.5 text-left text-xs font-bold uppercase tracking-wider text-gray-500">Role</th>
-                        <th scope="col" class="px-6 py-3.5 text-left text-xs font-bold uppercase tracking-wider text-gray-500">Email akun</th>
-                        <th scope="col" class="px-6 py-3.5 text-left text-xs font-bold uppercase tracking-wider text-gray-500">Terakhir login</th>
-                        <th scope="col" class="px-6 py-3.5 text-right text-xs font-bold uppercase tracking-wider text-gray-500">Aksi</th>
+                        <th scope="col" class="px-5 py-3.5 text-left text-xs font-bold uppercase tracking-wider text-gray-500">Pengguna</th>
+                        <th scope="col" class="px-5 py-3.5 text-left text-xs font-bold uppercase tracking-wider text-gray-500">Hak akses</th>
+                        <th scope="col" class="px-5 py-3.5 text-left text-xs font-bold uppercase tracking-wider text-gray-500">Terakhir login</th>
+                        <th scope="col" class="px-5 py-3.5 text-right text-xs font-bold uppercase tracking-wider text-gray-500">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-gray-100">
@@ -84,20 +83,26 @@
                             };
                         @endphp
                         <tr class="transition hover:bg-gray-50">
-                            <td class="px-6 py-4">
+                            <td class="px-5 py-4">
                                 <div class="flex min-w-0 items-center gap-3">
-                                    <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-purple-100 text-sm font-bold text-purple-800" aria-hidden="true">{{ mb_strtoupper(mb_substr($user->name, 0, 1)) }}</span>
+                                    @if ($user->profile_photo_path)
+                                        <img src="{{ asset('storage/'.$user->profile_photo_path) }}" alt="" class="h-11 w-11 shrink-0 rounded-full border border-gray-200 object-cover">
+                                    @else
+                                        <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-purple-100 text-sm font-bold text-purple-800" aria-hidden="true">{{ mb_strtoupper(mb_substr($user->name, 0, 1)) }}</span>
+                                    @endif
                                     <span class="min-w-0">
                                         <span class="block truncate font-semibold text-gray-900">{{ $user->name }}</span>
-                                        <span class="mt-1 block text-xs text-gray-500">{{ $user->no_telp ?: 'Telepon belum diisi' }}</span>
+                                        <span class="mt-1 block truncate text-sm text-gray-500">{{ $user->email }}</span>
+                                        @if ($user->no_telp)
+                                            <span class="mt-0.5 block text-xs text-gray-400">{{ $user->no_telp }}</span>
+                                        @endif
                                     </span>
                                 </div>
                             </td>
-                            <td class="px-6 py-4">
+                            <td class="px-5 py-4">
                                 <span class="inline-flex whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold ring-1 ring-inset {{ $roleClasses }}">{{ $user->roleLabel() }}</span>
                             </td>
-                            <td class="px-6 py-4 text-sm text-gray-700">{{ $user->email }}</td>
-                            <td class="px-6 py-4 whitespace-nowrap">
+                            <td class="whitespace-nowrap px-5 py-4">
                                 @if ($user->last_login_at)
                                     <span class="block text-sm font-medium text-gray-800">{{ $user->last_login_at->format('d M Y') }}</span>
                                     <span class="mt-0.5 block text-xs text-gray-500">{{ $user->last_login_at->format('H:i') }}</span>
@@ -105,7 +110,7 @@
                                     <span class="text-sm text-gray-400">Belum tercatat</span>
                                 @endif
                             </td>
-                            <td class="px-6 py-4">
+                            <td class="px-5 py-4">
                                 <div class="flex justify-end gap-2">
                                     <button type="button" data-edit-user data-name="{{ $user->name }}" data-email="{{ $user->email }}" data-phone="{{ $user->no_telp }}" data-role="{{ $user->role }}" data-update-url="{{ route('admin.pengguna.update', $user) }}" data-reset-url="{{ route('admin.pengguna.password-reset', $user) }}"
                                             class="rounded-lg border border-purple-200 bg-white px-3.5 py-2 text-sm font-semibold text-purple-800 transition hover:border-purple-400 hover:bg-purple-50 focus:outline-none focus:ring-4 focus:ring-purple-100">Update</button>
@@ -118,7 +123,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="px-6 py-16 text-center">
+                            <td colspan="4" class="px-6 py-16 text-center">
                                 <p class="font-semibold text-gray-800">Pengguna tidak ditemukan</p>
                                 <p class="mt-1 text-sm text-gray-500">Coba kata kunci lain atau hapus pencarian.</p>
                             </td>
@@ -181,7 +186,7 @@
             </div>
             <form id="resetPasswordForm" method="POST" class="mt-4 shrink-0 sm:mt-0">
                 @csrf
-                <button class="w-full rounded-lg border border-purple-300 bg-white px-4 py-2.5 text-sm font-semibold text-purple-800 transition hover:bg-purple-50 sm:w-auto">Kirim tautan reset</button>
+                <button class="w-full rounded-lg border border-purple-300 bg-white px-4 py-2.5 text-sm font-semibold text-purple-800 transition hover:bg-purple-50 sm:w-auto">Kirim kode OTP reset</button>
             </form>
         </section>
     </div>

@@ -25,12 +25,23 @@
         <p class="text-lg text-gray-700">
             Sekarang waktunya untuk mengerjakan {{ $label }} sebagai evaluasi {{ $jenis === 'pre' ? 'awal' : 'akhir' }} Anda.
         </p>
+        <div class="max-w-2xl mx-auto mt-6 rounded-xl bg-white p-5 text-left shadow-md">
+            <p class="font-semibold text-gray-900">Batas percobaan: {{ $maxAttempts }} kali</p>
+            <p class="mt-1 text-gray-700">Percobaan terpakai: {{ $attemptCount }} dari {{ $maxAttempts }}. Sisa: {{ $remainingAttempts }}.</p>
+            <p class="mt-1 text-gray-700">Nilai terbaik yang dicatat: {{ $bestScore === null ? 'Belum ada' : $bestScore . ' / ' . $skorMaks . ' poin' }}.</p>
+            <p class="mt-2 text-sm text-gray-500">Nilai terbaik digunakan sebagai nilai {{ $label }}. Urutan soal diacak pada setiap percobaan.</p>
+        </div>
+        @if ($remainingAttempts > 0)
         <button type="button" id="startTestBtn"
                 class="inline-block mt-4 px-8 py-3 bg-purple-700 text-white text-lg rounded-full hover:bg-purple-800 transition-all">
             Mulai {{ $label }}
         </button>
+        @else
+        <p class="max-w-2xl mx-auto mt-5 rounded-lg bg-amber-50 p-4 text-amber-900">Batas percobaan sudah tercapai. Hubungi Admin Pelatihan jika perlu membuka ulang tes.</p>
+        @endif
     </div>
 
+    @if ($remainingAttempts > 0)
     <div id="questions-container" class="question-container bg-white p-8 rounded-xl shadow-lg mt-10">
         <h2 class="text-3xl font-semibold text-center text-gray-900 mb-6">{{ $label }} Pelatihan</h2>
 
@@ -58,6 +69,23 @@
             <p id="score" class="text-2xl font-bold text-purple-700"></p>
         </div>
     </div>
+    @endif
+
+    @if ($attempts->isNotEmpty())
+        <section class="mt-8 rounded-xl bg-white p-6 shadow-lg">
+            <h2 class="text-xl font-semibold text-gray-900">Riwayat {{ $label }}</h2>
+            <div class="mt-4 overflow-x-auto">
+                <table class="min-w-full border-collapse text-left text-sm">
+                    <thead><tr class="border-b text-gray-600"><th class="p-3">Percobaan</th><th class="p-3">Skor</th><th class="p-3">Waktu</th></tr></thead>
+                    <tbody>
+                        @foreach ($attempts->sortBy('attempt_number') as $attempt)
+                            <tr class="border-b"><td class="p-3">{{ $attempt->attempt_number }}</td><td class="p-3">{{ $attempt->score }} / {{ $attempt->max_score }}</td><td class="p-3">{{ $attempt->created_at->format('d M Y H:i') }}</td></tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    @endif
 </div>
 @endsection
 
@@ -69,6 +97,7 @@
     const questionsContainer = document.getElementById('questions-container');
     const submitBtn = document.getElementById('submitBtn');
 
+    if (startBtn && questionsContainer && submitBtn) {
     startBtn.addEventListener('click', function () {
         questionsContainer.classList.remove('question-container');
         questionsContainer.classList.add('fade-in');
@@ -92,11 +121,14 @@
             body: new FormData(form)
         })
         .then(function (response) {
-            if (!response.ok) throw new Error('HTTP ' + response.status);
-            return response.json();
+            return response.json().then(function (data) {
+                if (!response.ok) throw new Error(data.message || 'Jawaban belum dapat disimpan.');
+                return data;
+            });
         })
         .then(function (data) {
             document.getElementById('score').textContent = data.score + ' / ' + data.max + ' Poin';
+            document.getElementById('resultContainer').insertAdjacentHTML('beforeend', '<p class="mt-2 text-gray-600">Percobaan ke-' + data.attempt + '. Nilai terbaik: ' + data.best + ' poin. Sisa percobaan: ' + data.remaining + '.</p>');
             document.getElementById('resultContainer').style.display = 'block';
             form.style.display = 'none';
             window.scrollTo(0, 0);
@@ -104,8 +136,9 @@
         .catch(function (error) {
             console.error('Error:', error);
             submitBtn.disabled = false;
-            alert('Terjadi kesalahan saat mengirim jawaban.');
+            alert(error.message || 'Terjadi kesalahan saat mengirim jawaban.');
         });
     });
+    }
 </script>
 @endpush

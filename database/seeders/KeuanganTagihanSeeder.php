@@ -9,6 +9,10 @@ class KeuanganTagihanSeeder extends Seeder
 {
     public function run(): void
     {
+        if (! app()->environment(['local', 'testing'])) {
+            return;
+        }
+
         $data = [
             // Tahun 2026 (Sesuai Spreadsheet riil video menit 11:00)
             [

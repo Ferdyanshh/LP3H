@@ -2,15 +2,18 @@
 
 namespace App\Models;
 
+use Illuminate\Auth\MustVerifyEmail as MustVerifyEmailTrait;
+use Illuminate\Auth\Notifications\VerifyEmail;
+use Illuminate\Contracts\Auth\MustVerifyEmail as MustVerifyEmailContract;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-class User extends Authenticatable
+class User extends Authenticatable implements MustVerifyEmailContract
 {
-    use HasFactory, Notifiable;
+    use HasFactory, MustVerifyEmailTrait, Notifiable;
 
     public const ROLE_SUPER_ADMIN = 'super_admin';
 
@@ -37,6 +40,7 @@ class User extends Authenticatable
         'pendidikan_terakhir',
         'pekerjaan',
         'ktp_path',
+        'profile_photo_path',
     ];
 
     protected $hidden = [
@@ -83,9 +87,23 @@ class User extends Authenticatable
         return self::ROLES[$this->role] ?? ($this->role === 'admin' ? 'Admin' : 'User');
     }
 
+    public function sendEmailVerificationNotification(): void
+    {
+        if (app()->environment('production') && config('mail.default') === 'log') {
+            throw new \RuntimeException('Email notifications are disabled because the production mailer is configured to log.');
+        }
+
+        $this->notify(new VerifyEmail);
+    }
+
     public function testResult(): HasOne
     {
         return $this->hasOne(TestResult::class);
+    }
+
+    public function testAttempts(): HasMany
+    {
+        return $this->hasMany(TestAttempt::class);
     }
 
     public function tugas(): HasMany

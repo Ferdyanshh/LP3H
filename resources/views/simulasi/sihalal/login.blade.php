@@ -10,7 +10,7 @@
 <div class="auth-wrap">
     <div class="auth-kiri">
         <div class="auth-kartu">
-            <div class="logo-mark"><span class="kotak">SH</span> SiHalal</div>
+            <div class="logo-mark"><img src="{{ asset('img/Logo-Halal.png') }}" alt=""> SiHalal</div>
             <h1 class="judul">Selamat Datang di <em>SiHalal</em></h1>
             <p class="sub">Login untuk mengakses fitur pada web SiHalal</p>
 
