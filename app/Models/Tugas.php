@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Casts\SafeEncryptedString;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -42,6 +43,7 @@ class Tugas extends Model
     {
         return [
             'tanggal_submit' => 'datetime',
+            'nomor_hp' => SafeEncryptedString::class,
         ];
     }
 

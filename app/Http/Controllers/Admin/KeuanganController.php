@@ -134,7 +134,7 @@ class KeuanganController extends Controller
 
         if ($validated['status_sihalal'] === 'Pengajuan') {
             $validated['tanggal_masuk_lp3h'] = null;
-            $validated['jumlah_masuk_lp3h'] = null;
+            $validated['jumlah_masuk_lp3h'] = KeuanganTagihan::estimasiNetLembaga($jumlahSh);
         }
         if ($validated['status_fee_pendamping'] === 'Belum Ditransfer') {
             $validated['tanggal_transfer_pendamping'] = null;
@@ -174,7 +174,7 @@ class KeuanganController extends Controller
         $validated['tahun'] = Carbon::parse($validated['tanggal_invoice'])->year;
         if ($validated['status_sihalal'] === 'Pengajuan') {
             $validated['tanggal_masuk_lp3h'] = null;
-            $validated['jumlah_masuk_lp3h'] = null;
+            $validated['jumlah_masuk_lp3h'] = KeuanganTagihan::estimasiNetLembaga((int) $validated['jumlah_sh']);
         }
         if ($validated['status_fee_pendamping'] === 'Belum Ditransfer') {
             $validated['tanggal_transfer_pendamping'] = null;
@@ -207,6 +207,7 @@ class KeuanganController extends Controller
         }
 
         $tagihan->status_sihalal = $statusBaru;
+        $tagihan->status_coe = $statusBaru;
 
         if ($statusBaru === 'Terbayar' && ! $tagihan->tanggal_masuk_lp3h) {
             $tagihan->tanggal_masuk_lp3h = now();
@@ -265,21 +266,25 @@ class KeuanganController extends Controller
                 return redirect()->back()->with('error', 'Sebagian tagihan belum memiliki jumlah masuk LP3H. Lengkapi datanya sebelum menandai Terbayar.');
             }
 
-            $tagihans->each(function (KeuanganTagihan $tagihan): void {
-                $tagihan->status_sihalal = 'Terbayar';
-                $tagihan->tanggal_masuk_lp3h ??= now();
-                $tagihan->save();
+            DB::transaction(function () use ($tagihans): void {
+                $tagihans->each(function (KeuanganTagihan $tagihan): void {
+                    $tagihan->status_sihalal = 'Terbayar';
+                    $tagihan->tanggal_masuk_lp3h ??= now();
+                    $tagihan->save();
+                });
             });
 
             return redirect()->back()->with('success', count($ids).' tagihan berhasil ditandai Terbayar.');
         }
 
         if ($action === 'set_pengajuan') {
-            KeuanganTagihan::whereIn('id', $ids)->get()->each(function (KeuanganTagihan $tagihan): void {
-                $tagihan->status_sihalal = 'Pengajuan';
-                $tagihan->tanggal_masuk_lp3h = null;
-                $tagihan->jumlah_masuk_lp3h = null;
-                $tagihan->save();
+            DB::transaction(function () use ($ids): void {
+                KeuanganTagihan::whereIn('id', $ids)->get()->each(function (KeuanganTagihan $tagihan): void {
+                    $tagihan->status_sihalal = 'Pengajuan';
+                    $tagihan->tanggal_masuk_lp3h = null;
+                    $tagihan->jumlah_masuk_lp3h = null;
+                    $tagihan->save();
+                });
             });
 
             return redirect()->back()->with('success', count($ids).' tagihan dikembalikan ke status Pengajuan.');
@@ -291,17 +296,21 @@ class KeuanganController extends Controller
                 return redirect()->back()->with('error', 'Sebagian tagihan belum memiliki nominal fee. Lengkapi datanya sebelum menandai Sudah Ditransfer.');
             }
 
-            $tagihans->each(function (KeuanganTagihan $tagihan): void {
-                $tagihan->status_fee_pendamping = 'Sudah Ditransfer';
-                $tagihan->tanggal_transfer_pendamping ??= now();
-                $tagihan->save();
+            DB::transaction(function () use ($tagihans): void {
+                $tagihans->each(function (KeuanganTagihan $tagihan): void {
+                    $tagihan->status_fee_pendamping = 'Sudah Ditransfer';
+                    $tagihan->tanggal_transfer_pendamping ??= now();
+                    $tagihan->save();
+                });
             });
 
             return redirect()->back()->with('success', 'Fee pendamping untuk '.count($ids).' tagihan ditandai Sudah Ditransfer.');
         }
 
         if ($action === 'hapus') {
-            KeuanganTagihan::whereIn('id', $ids)->delete();
+            DB::transaction(function () use ($ids): void {
+                KeuanganTagihan::whereIn('id', $ids)->delete();
+            });
 
             return redirect()->back()->with('success', count($ids).' tagihan berhasil dihapus.');
         }
@@ -381,120 +390,145 @@ class KeuanganController extends Controller
         }
 
         $headers = null;
-        while (($row = fgetcsv($handle, 5000, $delimiter)) !== false) {
-            $rowNumber++;
-            if (empty(array_filter($row, fn ($value): bool => trim((string) $value) !== ''))) {
-                continue;
-            }
-
-            if ($headers === null) {
-                $normalized = array_map(fn ($header): string => strtolower(trim(preg_replace('/[^a-zA-Z0-9]/', '', (string) $header))), $row);
-                if (in_array('nomorinvoice', $normalized, true) || in_array('invoice', $normalized, true) || in_array('namapu', $normalized, true)) {
-                    $headers = $normalized;
+        $recordsToPersist = [];
+        try {
+            while (($row = fgetcsv($handle, 5000, $delimiter)) !== false) {
+                $rowNumber++;
+                if (empty(array_filter($row, fn ($value): bool => trim((string) $value) !== ''))) {
+                    continue;
                 }
 
-                continue;
-            }
+                if ($headers === null) {
+                    $normalized = array_map(fn ($header): string => strtolower(trim(preg_replace('/[^a-zA-Z0-9]/', '', (string) $header))), $row);
+                    if (in_array('nomorinvoice', $normalized, true) || in_array('invoice', $normalized, true) || in_array('namapu', $normalized, true)) {
+                        $headers = $normalized;
+                    }
 
-            if (count($headers) !== count($row)) {
-                $errors[] = "Baris {$rowNumber}: jumlah kolom tidak sesuai header.";
+                    continue;
+                }
 
-                continue;
-            }
+                if (count($headers) !== count($row)) {
+                    $errors[] = "Baris {$rowNumber}: jumlah kolom tidak sesuai header.";
 
-            $data = array_combine($headers, $row);
+                    continue;
+                }
 
-            $nomorInvoice = $this->extractField($data, ['nomorinvoice', 'invoice', 'notagihan', 'nomortagihan']);
-            $namaPu = $this->extractField($data, ['namapu', 'pu', 'pelakuusaha', 'namapelakuusaha']);
-            $namaPendamping = $this->extractField($data, ['namapendamping', 'pendamping', 'pph']);
-            $tanggalInvoice = $this->parseDate($this->extractField($data, ['tanggalinvoice', 'tanggal', 'tgl']));
-            $totalTagihan = $this->parseNumber($this->extractField($data, ['totaltagihan', 'total', 'tagihan']));
-            $statusSihalalRaw = $this->extractField($data, ['statuspembayarandisihalal', 'statussihalal', 'status']);
-            $statusCoeRaw = $this->extractField($data, ['statuspembayarandiemailcoe', 'statuscoe']);
-            $tglMasukRaw = $this->extractField($data, ['tanggalmasukkerekeninglp3h', 'tanggalmasuklp3h', 'tanggalcair']);
-            $jumlahMasukRaw = $this->extractField($data, ['jumlahmasukkerekeninglp3h', 'jumlahmasuklp3h', 'feelembaga']);
-            $jumlahShRaw = $this->extractField($data, ['jumlahsh', 'sh', 'jumlahsertifikat']);
-            $jumlahShParsed = $this->parseNumber($jumlahShRaw);
-            $jumlahSh = $jumlahShParsed !== null && floor($jumlahShParsed) === $jumlahShParsed ? (int) $jumlahShParsed : null;
-            $statusSihalal = $this->parsePaymentStatus($statusSihalalRaw);
-            $statusCoe = $this->parsePaymentStatus($statusCoeRaw);
-            $tglMasukLp3h = $tglMasukRaw === null ? null : $this->parseDate($tglMasukRaw);
-            $jumlahMasukLp3h = $jumlahMasukRaw === null ? null : $this->parseNumber($jumlahMasukRaw);
+                $data = array_combine($headers, $row);
 
-            $rowErrors = [];
-            if (! $nomorInvoice) {
-                $rowErrors[] = 'nomor invoice kosong';
-            }
-            if (! $namaPu) {
-                $rowErrors[] = 'nama pelaku usaha kosong';
-            }
-            if (! $tanggalInvoice) {
-                $rowErrors[] = 'tanggal invoice kosong atau formatnya tidak dikenali';
-            }
-            if ($totalTagihan === null) {
-                $rowErrors[] = 'total tagihan kosong atau format nominalnya tidak dikenali';
-            }
-            if ($jumlahSh === null || $jumlahSh < 1) {
-                $rowErrors[] = 'jumlah SH harus berupa bilangan bulat minimal 1';
-            }
-            if ($statusSihalal === null) {
-                $rowErrors[] = 'status SiHalal tidak dikenali';
-            }
-            if ($statusCoeRaw !== null && $statusCoe === null) {
-                $rowErrors[] = 'status CoE tidak dikenali';
-            }
-            if ($tglMasukRaw !== null && ! $tglMasukLp3h) {
-                $rowErrors[] = 'tanggal masuk LP3H tidak dikenali';
-            }
-            if ($jumlahMasukRaw !== null && $jumlahMasukLp3h === null) {
-                $rowErrors[] = 'jumlah masuk LP3H tidak dikenali';
-            }
-            if ($statusSihalal === 'Terbayar' && (! $tglMasukLp3h || $jumlahMasukLp3h === null)) {
-                $rowErrors[] = 'status Terbayar memerlukan tanggal dan jumlah masuk LP3H';
-            }
+                $nomorInvoice = $this->extractField($data, ['nomorinvoice', 'invoice', 'notagihan', 'nomortagihan']);
+                $namaPu = $this->extractField($data, ['namapu', 'pu', 'pelakuusaha', 'namapelakuusaha']);
+                $namaPendamping = $this->extractField($data, ['namapendamping', 'pendamping', 'pph']);
+                $tanggalInvoice = $this->parseDate($this->extractField($data, ['tanggalinvoice', 'tanggal', 'tgl']));
+                $totalTagihan = $this->parseNumber($this->extractField($data, ['totaltagihan', 'total', 'tagihan']));
+                $statusSihalalRaw = $this->extractField($data, ['statuspembayarandisihalal', 'statussihalal', 'status']);
+                $statusCoeRaw = $this->extractField($data, ['statuspembayarandiemailcoe', 'statuscoe']);
+                $tglMasukRaw = $this->extractField($data, ['tanggalmasukkerekeninglp3h', 'tanggalmasuklp3h', 'tanggalcair']);
+                $jumlahMasukRaw = $this->extractField($data, ['jumlahmasukkerekeninglp3h', 'jumlahmasuklp3h', 'feelembaga']);
+                $jumlahShRaw = $this->extractField($data, ['jumlahsh', 'sh', 'jumlahsertifikat']);
+                $jumlahShParsed = $this->parseNumber($jumlahShRaw);
+                $jumlahSh = $jumlahShParsed !== null && floor($jumlahShParsed) === $jumlahShParsed ? (int) $jumlahShParsed : null;
+                $statusSihalal = $this->parsePaymentStatus($statusSihalalRaw);
+                $statusCoe = $this->parsePaymentStatus($statusCoeRaw);
+                $tglMasukLp3h = $tglMasukRaw === null ? null : $this->parseDate($tglMasukRaw);
+                $jumlahMasukLp3h = $jumlahMasukRaw === null ? null : $this->parseNumber($jumlahMasukRaw);
 
-            if ($rowErrors !== []) {
-                $errors[] = "Baris {$rowNumber}: ".implode('; ', array_unique($rowErrors)).'.';
+                $rowErrors = [];
+                if (! $nomorInvoice) {
+                    $rowErrors[] = 'nomor invoice kosong';
+                }
+                if (! $namaPu) {
+                    $rowErrors[] = 'nama pelaku usaha kosong';
+                }
+                if (! $tanggalInvoice) {
+                    $rowErrors[] = 'tanggal invoice kosong atau formatnya tidak dikenali';
+                }
+                if ($totalTagihan === null) {
+                    $rowErrors[] = 'total tagihan kosong atau format nominalnya tidak dikenali';
+                }
+                if ($jumlahSh === null || $jumlahSh < 1) {
+                    $rowErrors[] = 'jumlah SH harus berupa bilangan bulat minimal 1';
+                }
+                if ($statusSihalal === null) {
+                    $rowErrors[] = 'status SiHalal tidak dikenali';
+                }
+                if ($statusCoeRaw !== null && $statusCoe === null) {
+                    $rowErrors[] = 'status CoE tidak dikenali';
+                }
+                if ($tglMasukRaw !== null && ! $tglMasukLp3h) {
+                    $rowErrors[] = 'tanggal masuk LP3H tidak dikenali';
+                }
+                if ($jumlahMasukRaw !== null && $jumlahMasukLp3h === null) {
+                    $rowErrors[] = 'jumlah masuk LP3H tidak dikenali';
+                }
+                if ($statusSihalal === 'Terbayar' && (! $tglMasukLp3h || $jumlahMasukLp3h === null)) {
+                    $rowErrors[] = 'status Terbayar memerlukan tanggal dan jumlah masuk LP3H';
+                }
 
-                continue;
-            }
+                if ($rowErrors !== []) {
+                    $errors[] = "Baris {$rowNumber}: ".implode('; ', array_unique($rowErrors)).'.';
 
-            $existing = KeuanganTagihan::query()
-                ->where('nomor_invoice', $nomorInvoice)
-                ->where('nama_pu', $namaPu)
-                ->first();
-            $resolvedStatusCoe = $statusCoeRaw !== null
-                ? $statusCoe
-                : ($existing?->status_coe ?? 'Pengajuan');
+                    continue;
+                }
 
-            $attributes = [
-                'tanggal_invoice' => $tanggalInvoice,
-                'nama_pendamping' => $namaPendamping ?: ($existing?->nama_pendamping ?? 'Pendamping LP3H'),
-                'total_tagihan' => $totalTagihan,
-                'status_sihalal' => $statusSihalal,
-                'status_coe' => $resolvedStatusCoe,
-                'tanggal_masuk_lp3h' => $statusSihalal === 'Terbayar' ? $tglMasukLp3h : null,
-                'jumlah_masuk_lp3h' => $statusSihalal === 'Terbayar' ? $jumlahMasukLp3h : null,
-                'jumlah_sh' => $jumlahSh,
-                'tahun' => $tanggalInvoice->year,
-            ];
-
-            if ($existing) {
-                $existing->update($attributes);
-                $updatedCount++;
-            } else {
-                KeuanganTagihan::create([
-                    ...$attributes,
+                $recordsToPersist[] = [
                     'nomor_invoice' => $nomorInvoice,
                     'nama_pu' => $namaPu,
-                    'status_fee_pendamping' => 'Belum Ditransfer',
-                    'nominal_fee_pendamping' => KeuanganTagihan::estimasiFeePendamping($jumlahSh),
-                ]);
-                $importedCount++;
+                    'nama_pendamping' => $namaPendamping,
+                    'tanggal_invoice' => $tanggalInvoice,
+                    'total_tagihan' => $totalTagihan,
+                    'status_sihalal' => $statusSihalal,
+                    'status_coe' => $statusCoe,
+                    'status_coe_provided' => $statusCoeRaw !== null,
+                    'tgl_masuk_lp3h' => $tglMasukLp3h,
+                    'jumlah_masuk_lp3h' => $jumlahMasukLp3h,
+                    'jumlah_sh' => $jumlahSh,
+                ];
             }
+        } finally {
+            fclose($handle);
         }
 
-        fclose($handle);
+        if ($recordsToPersist !== []) {
+            DB::transaction(function () use ($recordsToPersist, &$importedCount, &$updatedCount): void {
+                foreach ($recordsToPersist as $record) {
+                    $existing = KeuanganTagihan::query()
+                        ->where('nomor_invoice', $record['nomor_invoice'])
+                        ->where('nama_pu', $record['nama_pu'])
+                        ->first();
+                    $resolvedStatusCoe = $record['status_coe_provided']
+                        ? $record['status_coe']
+                        : ($existing?->status_coe ?? 'Pengajuan');
+
+                    $attributes = [
+                        'tanggal_invoice' => $record['tanggal_invoice'],
+                        'nama_pendamping' => $record['nama_pendamping'] ?: ($existing?->nama_pendamping ?? 'Pendamping LP3H'),
+                        'total_tagihan' => $record['total_tagihan'],
+                        'status_sihalal' => $record['status_sihalal'],
+                        'status_coe' => $resolvedStatusCoe,
+                        'tanggal_masuk_lp3h' => $record['status_sihalal'] === 'Terbayar' ? $record['tgl_masuk_lp3h'] : null,
+                        'jumlah_masuk_lp3h' => $record['status_sihalal'] === 'Terbayar'
+                            ? $record['jumlah_masuk_lp3h']
+                            : KeuanganTagihan::estimasiNetLembaga($record['jumlah_sh']),
+                        'jumlah_sh' => $record['jumlah_sh'],
+                        'tahun' => $record['tanggal_invoice']->year,
+                    ];
+
+                    if ($existing) {
+                        $existing->update($attributes);
+                        $updatedCount++;
+                    } else {
+                        KeuanganTagihan::create([
+                            ...$attributes,
+                            'nomor_invoice' => $record['nomor_invoice'],
+                            'nama_pu' => $record['nama_pu'],
+                            'status_fee_pendamping' => 'Belum Ditransfer',
+                            'nominal_fee_pendamping' => KeuanganTagihan::estimasiFeePendamping($record['jumlah_sh']),
+                        ]);
+                        $importedCount++;
+                    }
+                }
+            });
+        }
 
         if ($headers === null) {
             $errors[] = 'Header CSV tidak ditemukan. Gunakan template CSV LP3H atau file ekspor SiHalal yang didukung.';
@@ -703,6 +737,7 @@ class KeuanganController extends Controller
 
                 $tagihan->update([
                     'status_sihalal' => 'Terbayar',
+                    'status_coe' => 'Terbayar',
                     'tanggal_masuk_lp3h' => $item['tanggal_mutasi'],
                     'jumlah_masuk_lp3h' => $item['nominal_mutasi'],
                 ]);

@@ -35,8 +35,9 @@ class AuthAndTrainingWorkflowTest extends TestCase
         $this->assertDatabaseHas('users', [
             'email' => 'peserta@example.test',
             'role' => 'peserta',
-            'alamat' => 'Bandung',
         ]);
+        $user = User::where('email', 'peserta@example.test')->firstOrFail();
+        $this->assertSame('Bandung', $user->alamat);
         $this->assertDatabaseCount('users', 1);
     }
 
@@ -99,14 +100,25 @@ class AuthAndTrainingWorkflowTest extends TestCase
             ->all();
         $maximumScore = collect($questions)->sum('poin');
 
+        $wrongAnswers = collect($questions)
+            ->mapWithKeys(function (array $question, int $number): array {
+                $wrongOption = collect(array_keys($question['opsi']))
+                    ->first(fn (string $option): bool => $option !== $question['kunci']);
+
+                return ["q{$number}" => $wrongOption];
+            })
+            ->all();
+
+        $this->actingAs($participant)->get(route('pre_test'))->assertOk();
         $this->actingAs($participant)
             ->postJson(route('submit_pre_test'), $correctAnswers)
             ->assertOk()
             ->assertJsonPath('status', 'success')
             ->assertJsonPath('score', $maximumScore);
 
-        $this->actingAs($participant)
-            ->postJson(route('submit_post_test'), [])
+        $this->actingAs($participant->fresh())->get(route('post_test'))->assertOk();
+        $this->actingAs($participant->fresh())
+            ->postJson(route('submit_post_test'), $wrongAnswers)
             ->assertOk()
             ->assertJsonPath('score', 0);
 

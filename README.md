@@ -1,58 +1,122 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# LP3H — Sistem Pelatihan & Pendampingan Pendamping Proses Produk Halal (P3H)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web berbasis **Laravel 13** untuk pengelolaan pelatihan calon Pendamping Proses Produk Halal (P3H), meliputi pembelajaran modul, pre-test & post-test, uji praktik & simulasi NIB/SiHalal, penilaian & evaluasi peserta, hingga manajemen keuangan tagihan BPJPH.
 
-## About Laravel
+## Fitur Utama
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Portal Publik & Autentikasi**
+  - Halaman profil, informasi layanan, dan kontak.
+  - Registrasi, login, verifikasi email, dan reset password berbasis OTP dengan rate limiting.
+  - Kontrol akses berbasis peran (`peserta`, `admin_pelatihan`, `admin_keuangan`, `super_admin`).
+- **Area Peserta (`peserta`)**
+  - Pembelajaran **Modul 1–3**, **Pre-Test**, dan **Post-Test**.
+  - **Uji Praktik**: katalog bahan, daftar KBLI, panduan & input tugas (dengan enkripsi lampiran/data sensitif).
+  - **Simulasi Interaktif**: simulasi pendaftaran & pengajuan **NIB (OSS)** serta **SiHalal (Self-Declare)**.
+- **Area Admin Pelatihan (`admin_pelatihan` / `super_admin`)**
+  - Manajemen jadwal pelatihan.
+  - Penilaian tugas uji praktik peserta.
+  - Evaluasi hasil tes & pemberian kesempatan percobaan tambahan.
+- **Area Admin Keuangan (`admin_keuangan` / `super_admin`)**
+  - Manajemen tagihan BPJPH, status pembayaran & fee, import/export data, serta rekonsiliasi massal.
+- **Manajemen Pengguna (`super_admin`)**
+  - Pengelolaan akun pengguna, peran, dan reset password.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Tech Stack
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **Backend**: PHP `^8.3`, Laravel `^13.17`
+- **Frontend**: Blade, Tailwind CSS `^4.0`, Vite `^8.0`
+- **Database**: MySQL `8.4` (Docker) / SQLite atau MySQL (Lokal)
+- **Containerization**: Docker & Docker Compose (PHP-FPM + Nginx + MySQL)
+- **Testing**: PHPUnit `^12.5` (Feature/Unit) & Playwright `^1.66` (E2E)
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Persyaratan
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Setup Lokal
+- PHP >= 8.3 & Composer
+- Node.js & npm
+- Database (SQLite / MySQL)
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+### Setup Docker
+- Docker & Docker Compose
 
-## Agentic Development
+---
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Cara Menjalankan
+
+### 1. Setup Lokal
 
 ```bash
-composer require laravel/boost --dev
+# 1. Clone repository
+git clone <url-repository-anda>
+cd LP3H
 
-php artisan boost:install
+# 2. Jalankan script setup Composer (install dependencies, buat .env, generate key, migrate, npm install & build)
+composer setup
+
+# 3. Jalankan server pengembangan (Laravel + Vite)
+composer dev
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Atau jalankan secara manual jika ingin mengatur database terlebih dahulu:
 
-## Contributing
+```bash
+composer install
+cp .env.example .env
+php artisan key:generate
+# Sesuaikan konfigurasi DB_* di .env
+php artisan migrate
+npm install
+npm run build
+php artisan serve
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 2. Setup Docker
 
-## Code of Conduct
+```bash
+# 1. Salin file environment Docker
+cp .env.docker.example .env.docker
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Sesuaikan nilai di `.env.docker` (terutama `APP_KEY`, `DB_PASSWORD`, dan `DB_ROOT_PASSWORD`). Anda bisa generate `APP_KEY` dengan `php artisan key:generate --show` jika PHP terpasang, atau setelah container berjalan.
 
-## Security Vulnerabilities
+```bash
+# 2. Build dan jalankan container (app, nginx, db)
+docker compose up -d --build
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+# 3. Jalankan migrasi database di dalam container app
+docker compose exec app php artisan migrate --force
+```
 
-## License
+Aplikasi akan tersedia di `http://localhost:8080` (atau sesuai `APP_PORT` di `.env.docker`).
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+---
+
+## Menjalankan Pengujian (Testing)
+
+### PHPUnit (Feature & Unit Tests)
+
+```bash
+composer test
+# atau
+php artisan test
+```
+
+### Playwright (End-to-End Tests)
+
+```bash
+# Jalankan seluruh E2E test
+npm run test:e2e
+
+# Jalankan dengan UI mode interaktif
+npm run test:e2e:ui
+```
+
+Konfigurasi E2E berada di `playwright.config.js` dan menjalankan server uji melalui `tests/e2e/start-server.mjs`.
+
+---
+
+## Lisensi
+
+Proyek ini menggunakan lisensi [MIT](https://opensource.org/licenses/MIT).

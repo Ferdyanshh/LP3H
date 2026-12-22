@@ -1,0 +1,69 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: app
+    container_name: lp3h_app
+    restart: unless-stopped
+    env_file:
+      - path: .env.docker
+        required: false
+    environment:
+      DB_CONNECTION: mysql
+      DB_HOST: db
+      DB_PORT: 3306
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      # Persist both private storage (KTP, OSS, SiHalal) and public uploads
+      - storage_data:/var/www/html/storage/app
+    networks:
+      - lp3h_network
+
+  nginx:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: nginx
+    container_name: lp3h_nginx
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8080}:80"
+    depends_on:
+      - app
+    volumes:
+      - storage_data:/var/www/html/storage/app:ro
+    networks:
+      - lp3h_network
+
+  db:
+    image: mysql:8.4
+    container_name: lp3h_db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE:-lp3h_db}
+      MYSQL_USER: ${DB_USERNAME:-lp3h_user}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-lp3h_secret}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-lp3h_root_secret}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - lp3h_network
+
+volumes:
+  mysql_data:
+    driver: local
+  storage_data:
+    driver: local
+
+networks:
+  lp3h_network:
+    driver: bridge

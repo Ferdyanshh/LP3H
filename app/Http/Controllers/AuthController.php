@@ -124,7 +124,7 @@ class AuthController extends Controller
             'password' => ['required', 'string', 'min:12', 'confirmed'],
         ]);
 
-        $ktpPath = $request->file('ktp')->store('ktp');
+        $ktpPath = $request->file('ktp')->store('ktp', 'local');
 
         $user = new User([
             'name' => $data['name'],

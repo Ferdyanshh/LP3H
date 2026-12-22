@@ -2,6 +2,7 @@
 .DS_Store
 .env
 .env.backup
+.env.docker
 .env.production
 .phpactor.json
 .phpunit.result.cache
@@ -13,8 +14,12 @@
 /.vscode
 /.zed
 /auth.json
+/berkas_pendukung/
 /node_modules
 /public/build
+/playwright-report/
+/test-results/
+/database/e2e.sqlite
 /public/fonts-manifest.dev.json
 /public/hot
 /public/storage
